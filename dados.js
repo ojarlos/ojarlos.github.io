@@ -43,6 +43,10 @@ const DADOS = {
   ],
 
   // categoria: "Animes", "Séries", "Livros" ou "Produtos"
+  resident: [
+    { titulo: "Resident Evil 2 Remake", ano: 2019, nota: "Exemplo: troque ou apague pelo painel.", lore: "", playlist: "", puzzlesLink: "", capa: "",
+      puzzles: "Estátua do leão (saguão)\nExemplo: escreva aqui a solução pelo painel.\n\nCofre do escritório\nExemplo: escreva aqui a combinação." }
+  ],
   recomendacoes: [
     { categoria: "Animes", titulo: "My Hero Academia", texto: "Exemplo: troque pelo painel de admin.", link: "" },
     { categoria: "Séries", titulo: "Invencível", texto: "Exemplo: troque pelo painel de admin.", link: "" }

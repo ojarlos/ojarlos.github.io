@@ -161,6 +161,29 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .ind p{margin:0;color:var(--soft);font-size:16px}
 .ind a{margin-top:auto;padding-top:8px;color:var(--gold);font-weight:700}
 
+/* Resident Evil */
+.re{display:grid;gap:20px}
+.reTopo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center}
+.reTopo .art{font-size:56px}
+.reTopo small{font-weight:700;font-size:14px;color:var(--red)}
+.reTopo h3{font-size:clamp(44px,6vw,72px);line-height:.95;margin:4px 0 8px}
+.reTopo p{margin:0;color:var(--soft);font-size:17px;max-width:60ch}
+.reVids{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.reCard{display:flex;flex-direction:column;gap:14px;padding:22px;background:var(--panel);border:1px solid var(--line)}
+.reCard h4{margin:0;font:400 30px/1 "Bebas Neue",sans-serif;letter-spacing:.5px;display:flex;align-items:center;gap:10px}
+.reCard h4 i{width:10px;height:10px;background:var(--c,var(--red));box-shadow:0 0 12px var(--c,var(--red))}
+.reCard .vid{position:relative;aspect-ratio:16/9;background:#000}
+.reCard .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reCard a.ver{color:var(--gold);font-weight:700}
+.reCard .falta{margin:0;color:var(--soft);font-size:15px}
+.puz{border-top:1px solid var(--line)}
+.puz summary{display:flex;justify-content:space-between;gap:12px;padding:14px 2px;font-weight:700;cursor:pointer;list-style:none;min-height:44px;align-items:center}
+.puz summary::-webkit-details-marker{display:none}
+.puz summary::after{content:"+";color:var(--red);font-size:22px;line-height:1}
+.puz[open] summary::after{content:"–"}
+.puz div{padding:0 2px 16px;color:var(--soft);white-space:pre-line}
+@media(max-width:760px){.reTopo{grid-template-columns:minmax(0,1fr)}}
+
 /* nome com "o" minúsculo */
 .pre{font-family:Barlow,sans-serif;font-weight:500;font-style:italic;text-transform:lowercase;font-size:.62em;color:var(--red);margin-right:.04em}
 .logo .pre{font-size:.75em}
@@ -235,7 +258,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <header><div class="wrap">
   <a class="logo" href="#inicio" id="logo">JARLOS<span>.</span></a>
   <nav aria-label="Seções" id="nav">
-    <a href="#inicio">Início</a><a href="#fila">Fila</a><a href="#zerados">Zerados</a><a href="#rpg">Mesas de RPG</a><a href="#recomendacoes">Recomendações</a>
+    <a href="#inicio">Início</a><a href="#fila">Fila</a><a href="#zerados">Zerados</a><a href="#resident">Resident Evil</a><a href="#rpg">Mesas de RPG</a><a href="#recomendacoes">Recomendações</a>
   </nav>
 </div></header>
 
@@ -274,6 +297,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="cab"><span class="rot">Jogos zerados</span><h2>Missões cumpridas</h2><p>Cada jogo que chegou aos créditos finais.</p></div>
     <div class="stats" id="stats"></div>
     <div class="grade" id="listaZerados"></div>
+  </div></section>
+
+  <section class="view pag" id="v-resident" hidden><div class="wrap">
+    <div class="cab"><span class="rot">Resident Evil</span><h2>Arquivos da Umbrella</h2><p>A lore completa, o gameplay e a solução dos puzzles de cada Resident.</p></div>
+    <div class="tabs" id="reTabs" role="toolbar" aria-label="Escolher o Resident"></div>
+    <div id="reJogo"></div>
   </div></section>
 
   <section class="view pag" id="v-rpg" hidden><div class="wrap">
@@ -425,6 +454,47 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <article class="ind cut" style="--c:${corCat[r.categoria] || "var(--gold)"}"><small>${esc(r.categoria)}</small><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p>${seguro(r.link) ? `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">Ver mais ↗</a>` : ""}</article>`).join("") || `<p class="vazio">Nada por aqui ainda.</p>`;
   };
 
+  // ---------- Resident Evil ----------
+  let reAtual = ""; try { reAtual = localStorage.getItem("jarlos-re") || ""; } catch (e) {}
+  let resident = [];
+  const ytEmbed = u => {
+    let x; try { x = new URL(u); } catch (e) { return ""; }
+    const h = x.hostname.replace(/^(www|m|music)\./, "");
+    if (!/^(youtube\.com|youtu\.be|youtube-nocookie\.com)$/.test(h)) return "";
+    const lista = x.searchParams.get("list");
+    let id = h === "youtu.be" ? x.pathname.slice(1) : x.searchParams.get("v") || (x.pathname.match(/^\/(?:embed|live|shorts)\/([\w-]+)/) || [])[1];
+    id = /^[\w-]{6,}$/.test(id || "") ? id : "";
+    if (id) return `https://www.youtube-nocookie.com/embed/${id}${lista ? "?list=" + encodeURIComponent(lista) : ""}`;
+    return lista ? `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(lista)}` : "";
+  };
+  const reVideo = (titulo, cor, link, botao, falta) => {
+    const u = seguro(link), e = u && ytEmbed(u);
+    return `<section class="reCard cut" style="--c:${cor}"><h4><i></i>${esc(titulo)}</h4>
+      ${e ? `<div class="vid"><iframe src="${esc(e)}" title="${esc(titulo)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` : ""}
+      ${u ? `<a class="ver" href="${esc(u)}" target="_blank" rel="noopener">${esc(botao)} ↗</a>` : `<p class="falta">${esc(falta)}</p>`}</section>`;
+  };
+  const desenharRe = () => {
+    const lista = resident.filter(r => r.titulo);
+    if (!lista.length) { $("reTabs").innerHTML = ""; $("reJogo").innerHTML = `<p class="vazio">Nenhum Resident cadastrado ainda.</p>`; return; }
+    let r = lista.find(x => x.titulo === reAtual) || lista[0];
+    $("reTabs").innerHTML = lista.map(x => `<button class="tab cut" type="button" data-re="${esc(x.titulo)}" aria-pressed="${x === r}">${esc(x.titulo)}</button>`).join("");
+    const puzzles = String(r.puzzles || "").split(/\n\s*\n/).map(b => b.trim()).filter(Boolean).map(b => { const [t, ...resto] = b.split("\n"); return [t.trim(), resto.join("\n").trim()]; });
+    const pl = seguro(r.puzzlesLink);
+    $("reJogo").innerHTML = `<article class="re">
+      <div class="reTopo">${art(r)}<div><small>${esc(r.ano || "")}</small><h3>${esc(r.titulo)}</h3>${r.nota ? `<p>${esc(r.nota)}</p>` : ""}</div></div>
+      <div class="reVids">${reVideo("Lore completa", "var(--red)", r.lore, "Ver no YouTube", "O vídeo da lore ainda não saiu.")}${reVideo("Gameplay completo", "var(--blue)", r.playlist, "Abrir a playlist no YouTube", "A playlist ainda não está pronta.")}</div>
+      <section class="reCard cut" style="--c:var(--gold)"><h4><i></i>Solução dos puzzles</h4>
+        ${puzzles.map(([t, d]) => `<details class="puz"><summary>${esc(t)}</summary><div>${esc(d || "Solução ainda não escrita.")}</div></details>`).join("")}
+        ${pl ? `<a class="ver" href="${esc(pl)}" target="_blank" rel="noopener">Ver todos os puzzles ↗</a>` : ""}
+        ${!puzzles.length && !pl ? `<p class="falta">Os puzzles deste ainda não foram adicionados.</p>` : ""}
+      </section></article>`;
+  };
+  $("reTabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    reAtual = b.dataset.re; try { localStorage.setItem("jarlos-re", reAtual); } catch (e) {}
+    desenharRe(); carregarCapas();
+  });
+
   const render = D0 => {
     const D = avancar(D0).D;
     const nome = D.nome || "oJarlos";
@@ -490,6 +560,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
     recs = D.recomendacoes || [];
     desenharRecs();
+    resident = D.resident || [];
+    desenharRe();
     carregarCapas();
   };
 
@@ -542,6 +614,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     jogandoAgora: {t: "Jogando agora", item: "jogo", dica: "O primeiro é a missão atual; os outros aparecem como 'também na live'.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["progresso", "Progresso (%)", "number"], ["nota", "Comentário curto"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     fila: {t: "Fila de jogos", item: "jogo", dica: "Use as setas para mudar a ordem. O primeiro é o próximo.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["motivo", "Motivo (ex.: pedido do chat)"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     zerados: {t: "Jogos zerados", item: "jogo", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
+    resident: {t: "Resident Evil", item: "Resident", dica: "Cada Resident vira um botão na aba. Nos puzzles, separe cada um com uma linha em branco: a primeira linha é o nome do puzzle e as de baixo, a solução.", c: [["titulo", "Jogo (ex.: Resident Evil 2 Remake)"], ["ano", "Ano de lançamento", "number"], ["nota", "Comentário curto"], ["lore", "Vídeo da lore completa (link do YouTube)", "url"], ["playlist", "Playlist do gameplay (link do YouTube)", "url"], ["puzzlesLink", "Vídeo ou página com os puzzles (opcional)", "url"], ["puzzles", "Solução dos puzzles", "area"], ["capa", "Imagem do jogo (16:9)", "img"]]},
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
@@ -767,7 +840,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const hot = window.claude?.hot;
 
   // ---------- navegação por abas ----------
-  const views = ["inicio", "fila", "zerados", "rpg", "recomendacoes", "admin"];
+  const views = ["inicio", "fila", "zerados", "resident", "rpg", "recomendacoes", "admin"];
   const ir = () => {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
     views.forEach(x => $("v-" + x).hidden = x !== v);
