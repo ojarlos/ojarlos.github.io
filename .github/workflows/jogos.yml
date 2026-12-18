@@ -35,12 +35,16 @@ jobs:
           PSN_NPSSO: ${{ secrets.PSN_NPSSO }}
         run: node scripts/atualizar-jogos.mjs || echo "falhou=1" >> "$GITHUB_OUTPUT"
 
+      - name: Buscar capas do que está sem imagem
+        run: node scripts/capas.mjs || echo "::warning::Não consegui buscar as capas desta vez."
+
       - name: Salvar no site
         run: |
-          if git diff --quiet -- auto/jogos.json; then echo "Sem mudanças."; exit 0; fi
+          git add -N auto/capas.json 2>/dev/null || true
+          if git diff --quiet -- auto/jogos.json auto/capas.json; then echo "Sem mudanças."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add auto/jogos.json
+          git add auto/jogos.json auto/capas.json
           git commit -m "Atualiza jogos da Steam e PlayStation"
           git push
 

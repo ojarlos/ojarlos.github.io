@@ -52,6 +52,7 @@ const DADOS = {
       resumo: "Exemplo de ficha. Edite ou apague pelo painel de admin.", imagem: "" }
   ],
   ideias: [],
+  cupons: [],
   recomendacoes: [
     { categoria: "Animes", titulo: "My Hero Academia", texto: "Exemplo: troque pelo painel de admin.", link: "" },
     { categoria: "Séries", titulo: "Invencível", texto: "Exemplo: troque pelo painel de admin.", link: "" }

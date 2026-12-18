@@ -164,6 +164,9 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .ind h3{font-size:34px}
 .ind p{margin:0;color:var(--soft);font-size:16px}
 .ind a{margin-top:auto;padding-top:8px;color:var(--gold);font-weight:700}
+.indTxt{display:flex;flex-direction:column;gap:8px;flex:1}
+.ind.comPoster{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+.ind .poster{width:96px;aspect-ratio:2/3;object-fit:cover;background:#060a13;box-shadow:0 8px 20px rgba(0,0,0,.4)}
 
 /* votação e sugestões da galera */
 .voto{padding:24px;margin-bottom:28px;background:linear-gradient(120deg,rgba(77,141,255,.14),var(--panel) 55%);border:1px solid rgba(77,141,255,.35)}
@@ -212,6 +215,21 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .ideia p{margin:0;color:var(--soft);font-size:15px;white-space:pre-line}
 .ideia .autor{margin-top:auto;padding-top:6px;font-size:13px;color:var(--soft)}
 @media(max-width:560px){.ficha{grid-template-columns:84px minmax(0,1fr)}.ficha .foto{width:84px;font-size:32px}}
+
+/* cupons */
+.cupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.cupom{display:flex;flex-direction:column;gap:12px;padding:24px;background:linear-gradient(160deg,rgba(245,185,66,.1),var(--panel) 45%);border:1px solid var(--line)}
+.cTopo{display:flex;align-items:center;gap:14px}
+.cLogo{position:relative;flex:none;width:56px;height:56px;display:grid;place-items:center;background:#060a13;overflow:hidden;font:400 28px "Bebas Neue",sans-serif;color:var(--gold)}
+.cLogo img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:contain}
+.cupom h3{font-size:30px;line-height:1}
+.cupom small{color:var(--soft);font-size:13px}
+.cDesc{font:400 44px/1 "Bebas Neue",sans-serif;color:var(--gold)}
+.cupom p{margin:0;color:var(--soft);font-size:15px}
+.cCodigo{display:flex;border:1px dashed rgba(245,185,66,.6)}
+.cCodigo code{flex:1;display:flex;align-items:center;padding:0 14px;min-height:48px;font:700 18px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--ink);overflow-wrap:anywhere}
+.cCodigo button{min-width:96px;border:0;background:var(--gold);color:#0b0f1a;font:700 15px Barlow,sans-serif;cursor:pointer}
+.cIr{margin-top:auto;color:var(--gold);font-weight:700}
 
 /* Resident Evil */
 .re{display:grid;gap:20px}
@@ -340,7 +358,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <header><div class="wrap">
   <a class="logo" href="#inicio" id="logo">JARLOS<span>.</span></a>
   <nav aria-label="Seções" id="nav">
-    <a href="#inicio">Início</a><a href="#fila">Fila</a><a href="#zerados">Zerados</a><a href="#resident">Resident Evil</a><a href="#rpg">Mesas de RPG</a><a href="#recomendacoes">Recomendações</a>
+    <a href="#inicio">Início</a><a href="#fila">Fila</a><a href="#zerados">Zerados</a><a href="#resident">Resident Evil</a><a href="#rpg">Mesas de RPG</a><a href="#recomendacoes">Recomendações</a><a href="#cupons" id="navCupons" hidden>Cupons</a>
   </nav>
 </div></header>
 
@@ -396,6 +414,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="rpgParte" data-parte="jogador" hidden><div class="mesas" id="mesasJogador"></div></div>
     <div class="rpgParte" data-parte="fichas" hidden><div id="listaFichas"></div></div>
     <div class="rpgParte" data-parte="ideias" hidden><div class="ideias" id="listaIdeias"></div><div class="sug cut" data-sug="História" data-grupo="rpg" hidden></div></div>
+  </div></section>
+
+  <section class="view pag" id="v-cupons" hidden><div class="wrap">
+    <div class="cab"><span class="rot">Cupons</span><h2>Equipamento com desconto</h2><p>Cupons das lojas e plataformas que eu uso. Copie o código e use na hora de pagar.</p></div>
+    <div class="cupons" id="listaCupons"></div>
   </div></section>
 
   <section class="view pag" id="v-recomendacoes" hidden><div class="wrap">
@@ -482,7 +505,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const [a, b] = paleta[hash(j.titulo) % paleta.length];
     const bg = `radial-gradient(circle at 70% 20%,${a}cc,transparent 60%),linear-gradient(165deg,${a},${b} 75%)`;
     const ini = String(j.titulo || "").split(/[\s:]+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("");
-    const c = String(j.capa || "").trim();
+    const c = String(j.capa || "").trim() || capaAuto("jogo", j.titulo);
     const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="" onerror="this.remove()">` : "";
     return `<div class="art cut" style="background:${bg}">${img || (label ? esc(ini) : "")}</div>`;
   };
@@ -503,6 +526,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       try { const r = await fetch(u, {cache: "no-store"}); if (r.ok) return await r.json(); } catch (e) {}
     }
     return null;
+  };
+  // capas achadas sozinhas pela tarefa do GitHub (auto/capas.json)
+  let CAPAS = {};
+  const capaAuto = (tipo, t) => CAPAS[`${tipo}:${norm(t)}`] || "";
+  const carregarCapasAuto = async () => {
+    for (const u of ["https://raw.githubusercontent.com/ojarlos/ojarlos.github.io/main/auto/capas.json", "auto/capas.json"]) {
+      try { const r = await fetch(u, {cache: "no-store"}); if (r.ok) return (await r.json()).capas || {}; } catch (e) {}
+    }
+    return {};
   };
   const autoRecente = t => (auto?.recentes || []).find(r => norm(r.titulo) === norm(t));
   const comAuto = (g, a) => a ? {...g, progresso: a.progresso ?? g.progresso, horas: a.horas, conquistas: a.conquistas, plataforma: g.plataforma || a.plataforma, capa: g.capa || a.capa} : g;
@@ -542,9 +574,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     if (!cats.includes(atual)) atual = "Tudo";
     $("tabs").innerHTML = cats.map(c => `<button class="tab cut" type="button" data-c="${esc(c)}" aria-pressed="${c === atual}">${esc(c)}</button>`).join("");
     $("listaRecs").innerHTML = recs.filter(r => atual === "Tudo" || r.categoria === atual).map(r => `
-      <article class="ind cut" style="--c:${corCat[r.categoria] || "var(--gold)"}"><small>${esc(r.categoria)}</small><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p>${seguro(r.link) ? `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">Ver mais ↗</a>` : ""}</article>`).join("") || `<p class="vazio">Nada por aqui ainda.</p>`;
+      <article class="ind cut${capaAuto(r.categoria, r.titulo) ? " comPoster" : ""}" style="--c:${corCat[r.categoria] || "var(--gold)"}">${capaAuto(r.categoria, r.titulo) ? `<img class="poster" src="${esc(capaAuto(r.categoria, r.titulo))}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('comPoster');this.remove()">` : ""}<div class="indTxt"><small>${esc(r.categoria)}</small><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p>${seguro(r.link) ? `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">Ver mais ↗</a>` : ""}</div></article>`).join("") || `<p class="vazio">Nada por aqui ainda.</p>`;
   };
 
+  document.addEventListener("click", async e => {
+    const b = e.target.closest("[data-copiar]"); if (!b) return;
+    try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = "Copiado!"; }
+    catch (er) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selecionado"; }
+    setTimeout(() => b.textContent = "Copiar", 2000);
+  });
   // ---------- quartel-general: partes ----------
   const pdfLink = v => { v = String(v || "").trim(); if (!v) return "";
     if (/^(pdf:|data:application\/pdf)/.test(v)) return `<a class="verFicha" href="#rpg" data-pdf="${esc(v)}">Ver ficha completa (PDF) ↗</a>`;
@@ -690,6 +728,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     desenharRecs();
     resident = D.resident || [];
     desenharRe();
+    const cupons = (D.cupons || []).filter(c => c.loja && (c.codigo || seguro(c.link)));
+    $("navCupons").hidden = !cupons.length;
+    $("listaCupons").innerHTML = cupons.map((c, i) => {
+      const l = String(c.logo || "").trim(), ic = !l && icone({link: c.link, nome: c.loja});
+      const logo = l.startsWith("capa:") ? `<img data-capa="${esc(l.slice(5))}" alt="">` : imgSrc(l) ? `<img src="${esc(imgSrc(l))}" alt="">` : ic?.img ? `<img src="${esc(ic.img)}" alt="">` : esc(String(c.loja).slice(0, 1));
+      return `<article class="cupom cut"><div class="cTopo"><span class="cLogo cut">${logo}</span><div><h3>${esc(c.loja)}</h3>${c.validade ? `<small>Válido até ${esc(c.validade)}</small>` : ""}</div></div>
+        ${c.desconto ? `<b class="cDesc">${esc(c.desconto)}</b>` : ""}${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
+        ${c.codigo ? `<div class="cCodigo"><code>${esc(c.codigo)}</code><button type="button" data-copiar="${esc(c.codigo)}">Copiar</button></div>` : ""}
+        ${seguro(c.link) ? `<a class="cIr" href="${esc(seguro(c.link))}" target="_blank" rel="noopener">${c.codigo ? "Ir para a loja" : "Pegar o desconto"} ↗</a>` : ""}</article>`;
+    }).join("") || `<p class="vazio">Nenhum cupom no momento.</p>`;
     desenharVotos();
     carregarCapas();
   };
@@ -826,6 +874,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }
     render(dados);
     carregarComunidade();
+    carregarCapasAuto().then(c => { CAPAS = c; if (Object.keys(c).length) { render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); } } });
     if (!fb) carregarSugs();
     if (fb) fb.quem(u => { const antes = usuario; usuario = u && !u.isAnonymous ? u : null; if (usuario && !antes) carregarSugs(); desenharAdmin(); });
     carregarAuto().then(a => { if (!a) return; auto = a; render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); autoAvancar(); desenharForm(); } });
@@ -842,6 +891,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
     fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["sistema", "Sistema (ex.: Mutants & Masterminds)"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"], ["pdf", "Ficha completa em PDF (até 6 MB)", "pdf"]]},
     ideias: {t: "Ideias da galera (RPG)", item: "ideia", dica: "Aparecem na parte 'Ideias da galera' do quartel-general. As que você aprova nas sugestões entram aqui.", c: [["tipo", "Tipo", ["História", "Personagem", "Vilão", "Plot"]], ["titulo", "Título"], ["texto", "Ideia", "area"], ["autor", "Quem mandou"]]},
+    cupons: {t: "Cupons de desconto", item: "cupom", dica: "A aba Cupons só aparece no site quando tem pelo menos um cupom. Sem logo, o site usa a das redes conhecidas (MesaQuest etc.) ou a inicial da loja.", c: [["loja", "Loja ou site"], ["desconto", "Desconto (ex.: 10% OFF)"], ["codigo", "Código do cupom"], ["link", "Link da loja", "url"], ["validade", "Válido até (opcional)"], ["descricao", "Detalhes (opcional)", "area"], ["logo", "Logo da loja (quadrada, opcional)", "img:avatar"]]},
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
   let usuario = null, rasc = null, sujo = false, sugs = null, sugApagar = new Set(), abertos = new Set();
@@ -940,7 +990,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       ["jogos", "Jogos", "Missão atual, fila e jogos zerados.", blocoLista("jogandoAgora") + blocoLista("fila") + blocoLista("zerados"), 0],
       ["resident", "Resident Evil", "Lore, gameplay e puzzles de cada Resident.", blocoLista("resident"), 0],
       ["rpg", "RPG", "Mesas, fichas dos heróis e ideias da galera.", blocoLista("mesas") + blocoLista("fichas") + blocoLista("ideias"), 0],
-      ["recs", "Recomendações", "Animes, séries, livros e produtos.", blocoLista("recomendacoes"), 0]
+      ["recs", "Recomendações", "Animes, séries, livros e produtos.", blocoLista("recomendacoes"), 0],
+      ["cupons", "Cupons", "Códigos de desconto das lojas parceiras.", blocoLista("cupons"), 0]
     ];
     if (!secoes.some(x => x[0] === secao)) secao = "perfil";
     $("adminForm").innerHTML = `<div class="painel"><nav class="pMenu" aria-label="Seções do painel">${secoes.map(([id, t, , , n]) => `<button type="button" data-secao="${id}" aria-current="${id === secao}">${t}${n ? `<i>${n}</i>` : ""}</button>`).join("")}</nav>
@@ -1171,7 +1222,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const hot = window.claude?.hot;
 
   // ---------- navegação por abas ----------
-  const views = ["inicio", "fila", "zerados", "resident", "rpg", "recomendacoes", "admin"];
+  const views = ["inicio", "fila", "zerados", "resident", "rpg", "recomendacoes", "cupons", "admin"];
   const ir = () => {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
     views.forEach(x => $("v-" + x).hidden = x !== v);
