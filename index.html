@@ -133,6 +133,10 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .stats span{color:var(--soft);font-size:15px;font-weight:500}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 20px}
 .jogo .art{margin-bottom:12px;font-size:40px;transition:transform .25s}
+.jogo .capaZ{position:relative}
+.platina{position:absolute;top:8px;right:8px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:rgba(8,13,24,.82);border:1px solid rgba(200,216,236,.55);box-shadow:0 0 12px rgba(160,190,230,.45);transition:transform .25s}
+.jogo:hover .platina{transform:translateY(-4px)}
+.platina svg{width:26px;height:26px}
 .jogo:hover .art{transform:translateY(-4px)}
 .jogo b{display:block;font-weight:700;line-height:1.25}
 .jogo span{color:var(--soft);font-size:14px}
@@ -404,6 +408,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const ord = {rec: 0, and: 1, enc: 2};
   const corCat = {"Animes": "var(--red)", "Séries": "var(--blue)", "Livros": "var(--gold)", "Produtos": "var(--teal)"};
   let recs = [], atual = "Tudo";
+  // selo de platina (troféu em tons de platina) nos jogos platinados na PlayStation
+  const TROFEU = `<span class="platina" title="Platinado" aria-label="Platinado"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="gPlat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".5" stop-color="#b9c9dc"/><stop offset="1" stop-color="#7f93ad"/></linearGradient></defs><path fill="url(#gPlat)" d="M7 3h10v2h3.5v2.5c0 2.6-1.9 4.7-4.4 5A5.5 5.5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1a5.5 5.5 0 0 1-3.1-3.4c-2.5-.3-4.4-2.4-4.4-5V5H7V3Zm0 4H5.5v.5c0 1.3.8 2.4 1.9 2.8A6 6 0 0 1 7 8.5V7Zm10 0v1.5c0 .6-.1 1.2-.3 1.8 1.1-.4 1.8-1.5 1.8-2.8V7H17Z"/></svg></span>`;
   // dados automáticos (Steam e PlayStation), gerados a cada 3 horas pela tarefa do GitHub
   let auto = null;
   const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -550,7 +556,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const horas = z.reduce((s, j) => s + (+j.horas || 0), 0);
     $("stats").innerHTML = [[z.length, "jogos zerados"], [horas.toLocaleString("pt-BR"), "horas de jogo"], [z.filter(j => +j.ano === ano).length, `zerados em ${ano}`]]
       .map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
-    $("listaZerados").innerHTML = z.map(j => `<div class="jogo">${art(j)}<b>${esc(j.titulo)}</b><span>${esc(j.ano)}${j.horas ? " · " + esc(j.horas) + "h" : ""}${j.nota !== "" && j.nota != null ? ` · <span class="nota">${esc(j.nota)}/10</span>` : ""}</span></div>`).join("");
+    const platinado = j => (az[j.auto] || (auto?.zerados || []).find(x => norm(x.titulo) === norm(j.titulo)))?.motivo === "Platina";
+    $("listaZerados").innerHTML = z.map(j => `<div class="jogo"><div class="capaZ">${art(j)}${platinado(j) ? TROFEU : ""}</div><b>${esc(j.titulo)}</b><span>${esc(j.ano)}${j.horas ? " · " + esc(j.horas) + "h" : ""}${j.nota !== "" && j.nota != null ? ` · <span class="nota">${esc(j.nota)}/10</span>` : ""}</span></div>`).join("");
 
     $("listaMesas").innerHTML = [...(D.mesas || [])].sort((a, b) => ord[cls(a.status)] - ord[cls(b.status)]).map(m => `
       <article class="mesa cut" style="--c:${corSt[cls(m.status)]}"><span class="st"><i></i>${esc(m.status)}</span>
