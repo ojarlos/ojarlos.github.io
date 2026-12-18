@@ -48,7 +48,7 @@ const DADOS = {
       puzzles: "Estátua do leão (saguão)\nExemplo: escreva aqui a solução pelo painel.\n\nCofre do escritório\nExemplo: escreva aqui a combinação." }
   ],
   fichas: [
-    { heroi: "Herói de exemplo", jogador: "Fulano", mesa: "Mesa de exemplo", nivel: 1, poderes: "Superforça, Voo",
+    { heroi: "Herói de exemplo", sistema: "Sistema de supers", jogador: "Fulano", mesa: "Mesa de exemplo", nivel: 1, poderes: "Superforça, Voo",
       resumo: "Exemplo de ficha. Edite ou apague pelo painel de admin.", imagem: "" }
   ],
   ideias: [],

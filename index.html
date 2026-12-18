@@ -192,6 +192,9 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 
 /* quartel-general: fichas e ideias */
 .fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.grupoSis+.grupoSis{margin-top:40px}
+.sisTit{display:flex;align-items:baseline;gap:12px;font-size:34px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.sisTit small{font:600 14px Barlow,sans-serif;color:var(--soft)}
 .ficha{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:20px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
 .ficha::before{content:"";position:absolute;left:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:var(--blue);opacity:.16;filter:blur(30px)}
 .ficha .foto{position:relative;width:120px;aspect-ratio:1;display:grid;place-items:center;font:400 44px "Bebas Neue",sans-serif;color:#fff;overflow:hidden}
@@ -391,7 +394,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="tabs" id="rpgTabs" role="toolbar" aria-label="Partes do quartel-general"></div>
     <div class="rpgParte" data-parte="mestre"><div class="mesas" id="mesasMestre"></div></div>
     <div class="rpgParte" data-parte="jogador" hidden><div class="mesas" id="mesasJogador"></div></div>
-    <div class="rpgParte" data-parte="fichas" hidden><div class="fichas" id="listaFichas"></div></div>
+    <div class="rpgParte" data-parte="fichas" hidden><div id="listaFichas"></div></div>
     <div class="rpgParte" data-parte="ideias" hidden><div class="ideias" id="listaIdeias"></div><div class="sug cut" data-sug="História" data-grupo="rpg" hidden></div></div>
   </div></section>
 
@@ -668,14 +671,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const mesas = [...(D.mesas || [])].sort((a, b) => ord[cls(a.status)] - ord[cls(b.status)]), jogo = m => /jogador/i.test(m.papel || "");
     $("mesasMestre").innerHTML = mesas.filter(m => !jogo(m)).map(mesaHtml).join("") || `<p class="vazio">Nenhuma mesa que eu mestro no momento.</p>`;
     $("mesasJogador").innerHTML = mesas.filter(jogo).map(mesaHtml).join("") || `<p class="vazio">Não estou jogando em nenhuma mesa no momento.</p>`;
-    $("listaFichas").innerHTML = (D.fichas || []).filter(f => f.heroi).map(f => {
+    const sisDe = f => String(f.sistema || "").trim() || String((D.mesas || []).find(m => m.nome && m.nome === f.mesa)?.sistema || "").trim() || "Outros sistemas";
+    const grupos = new Map(); (D.fichas || []).filter(f => f.heroi).forEach(f => { const k = sisDe(f); grupos.set(k, [...(grupos.get(k) || []), f]); });
+    const fichaHtml = f => {
       const [a, b] = paleta[hash(f.heroi) % paleta.length], c = String(f.imagem || "").trim();
       const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="" onerror="this.remove()">` : "";
       const poderes = String(f.poderes || "").split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
       return `<article class="ficha cut"><div class="foto cut" style="background:linear-gradient(165deg,${a},${b})">${esc(String(f.heroi).slice(0, 1))}${img}</div>
         <div><h3>${esc(f.heroi)}</h3><span class="quem">${[f.jogador && `Jogador: ${esc(f.jogador)}`, f.mesa && esc(f.mesa), f.nivel !== "" && f.nivel != null && `<b>Nível ${esc(f.nivel)}</b>`].filter(Boolean).join(" · ")}</span>
         ${poderes.length ? `<div class="poderes">${poderes.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}${f.resumo ? `<p>${esc(f.resumo)}</p>` : ""}${pdfLink(f.pdf)}</div></article>`;
-    }).join("") || `<p class="vazio">Nenhuma ficha cadastrada ainda.</p>`;
+    };
+    $("listaFichas").innerHTML = [...grupos].map(([sis, fs]) => `<section class="grupoSis"><h3 class="sisTit">${esc(sis)} <small>${fs.length} ficha${fs.length > 1 ? "s" : ""}</small></h3><div class="fichas">${fs.map(fichaHtml).join("")}</div></section>`).join("") || `<p class="vazio">Nenhuma ficha cadastrada ainda.</p>`;
     $("listaIdeias").innerHTML = (D.ideias || []).filter(x => x.titulo).map(x => `<article class="ideia cut" style="--c:${COR_IDEIA[x.tipo] || "var(--gold)"}"><small>${esc(x.tipo || "Ideia")}</small><h3>${esc(x.titulo)}</h3>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}${x.autor ? `<span class="autor">Ideia de ${esc(x.autor)}</span>` : ""}</article>`).join("")
       || `<p class="vazio">${comunidadeOk ? "Nenhuma ideia aprovada ainda. Mande a primeira!" : "Nenhuma ideia por aqui ainda."}</p>`;
     desenharRpgTabs(D);
@@ -834,7 +840,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     zerados: {t: "Jogos zerados", item: "jogo", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     resident: {t: "Resident Evil", item: "Resident", dica: "Cada Resident vira um botão na aba. Nos puzzles, separe cada um com uma linha em branco: a primeira linha é o nome do puzzle e as de baixo, a solução.", c: [["titulo", "Jogo (ex.: Resident Evil 2 Remake)"], ["ano", "Ano de lançamento", "number"], ["nota", "Comentário curto"], ["lore", "Vídeo da lore completa (link do YouTube)", "url"], ["playlist", "Playlist do gameplay (link do YouTube)", "url"], ["puzzlesLink", "Vídeo ou página com os puzzles (opcional)", "url"], ["puzzles", "Solução dos puzzles", "area"], ["capa", "Imagem do jogo (16:9)", "img"]]},
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
-    fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"], ["pdf", "Ficha completa em PDF (até 6 MB)", "pdf"]]},
+    fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["sistema", "Sistema (ex.: Mutants & Masterminds)"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"], ["pdf", "Ficha completa em PDF (até 6 MB)", "pdf"]]},
     ideias: {t: "Ideias da galera (RPG)", item: "ideia", dica: "Aparecem na parte 'Ideias da galera' do quartel-general. As que você aprova nas sugestões entram aqui.", c: [["tipo", "Tipo", ["História", "Personagem", "Vilão", "Plot"]], ["titulo", "Título"], ["texto", "Ideia", "area"], ["autor", "Quem mandou"]]},
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
