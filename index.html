@@ -381,7 +381,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const nome = D.nome || "oJarlos";
     $("nome").innerHTML = marca(nome);
     $("logo").innerHTML = `${marca(nome)}<span>.</span>`;
-    document.title = `${nome} ao vivo`;
+    document.title = `${nome} | Lives, RPG e recomendações`;
     $("bio").textContent = D.bio || "";
     resolver(D.fundo).then(src => {
       const r = document.documentElement.style;
