@@ -1,5 +1,5 @@
 // A cada 10 minutos: vê se o canal está ao vivo, pega os últimos vídeos e shorts,
-// grava em auto/youtube.json (o site lê) e avisa no Discord o que mudou.
+// grava em auto/youtube.json (o site lê) e avisa no Discord vídeos novos, zerados e votações (a live já é avisada por outro bot).
 //
 // Segredos (Settings > Secrets and variables > Actions):
 //   YOUTUBE_API_KEY  chave da YouTube Data API v3 (console.cloud.google.com)
@@ -65,11 +65,7 @@ else try {
     videos: lista.filter(v => !v.short && !v.live).slice(0, 8), shorts: lista.filter(v => v.short).slice(0, 8)
   };
   // avisos no Discord
-  if (live && avisos.live !== live.id) {
-    await discord(`🔴 **oJarlos está ao vivo!**`, {title: live.snippet.title, url: `https://www.youtube.com/watch?v=${live.id}`, color: 0xff4157, image: {url: thumb(live)}});
-    avisos.live = live.id;
-  }
-  if (!live && avisos.live) avisos.live = "";
+  // aviso de live no Discord fica com o bot que o Jarlos já usa lá
   const vistos = new Set(avisos.videos);
   if (avisos.videos.length) for (const v of lista.filter(v => !vistos.has(v.id) && !v.live).reverse())
     await discord(v.short ? "📱 **Short novo no canal!**" : "🎬 **Vídeo novo no canal!**", {title: v.titulo, url: `https://www.youtube.com/watch?v=${v.id}`, color: 0x4d8dff, image: {url: v.thumb}});
