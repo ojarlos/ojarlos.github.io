@@ -1,7 +1,254 @@
 {
-  "atualizado": "2026-12-18T21:33:07.842Z",
-  "steamVarrido": false,
+  "atualizado": "2026-12-18T21:39:27.722Z",
+  "steamVarrido": true,
   "recentes": [
+    {
+      "id": "steam:339340",
+      "titulo": "Resident Evil 0",
+      "plataforma": "PC",
+      "horas": 12,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/header.jpg",
+      "progresso": 53,
+      "conquistas": "25/47",
+      "ultimaVez": "2026-12-18T20:56:46.000Z",
+      "lista": [
+        {
+          "id": "ACHIEVEMENT_All_Started",
+          "nome": "Train Complete",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_In_The_Sky",
+          "nome": "Training Facility Complete",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Crazy",
+          "nome": "Laboratory Complete",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Abyss",
+          "nome": "Factory Complete",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Monster",
+          "nome": "Treatment Plant Complete",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Rank_S",
+          "nome": "S is for S.T.A.R.S.",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_STARS",
+          "nome": "From Zero to Hero",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Material",
+          "nome": "Who's Got the Herb?",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Hand_To_Mouth",
+          "nome": "Save Your Prayers",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Weak",
+          "nome": "Allergic to First Aid Spray",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_To_Walk",
+          "nome": "This is Serious Business",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Illegal_Ride",
+          "nome": "Taking the Sting Out",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Cul_De_Sac",
+          "nome": "Centurion Disciplinarian",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Unbecoming",
+          "nome": "Die, Devil Bird!",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Crazy_Wandering",
+          "nome": "Proto Tyrant Down",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_The_Ends_Of_Crazy",
+          "nome": "Proto Tyrant Down Again",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Revenge",
+          "nome": "Hey, Queenie! Feast on this!",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Miss",
+          "nome": "That's Officer Chambers to You",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Wandering",
+          "nome": "Zero In",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Sacred_Fire",
+          "nome": "Burned Alive",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Do_Not_Touch",
+          "nome": "Dead, Dead, Deadski",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Impovisation",
+          "nome": "This is How You Recycle",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_The_Mood",
+          "nome": "Fashion Plate",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Fellow",
+          "nome": "Here I Come to Save the Day",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Joker",
+          "nome": "Guns are Too Quick",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Do_Not_Walk",
+          "nome": "Misdirected Hostility",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_King_Shot_Down",
+          "nome": "Alley-oop!",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Not_Play",
+          "nome": "Sit, Boy, Sit! Good Dog",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Force",
+          "nome": "Custom to Bust 'Em",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Afficacy",
+          "nome": "Green is the Color",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Hellfire",
+          "nome": "How 'Bout a Light, Bud?",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Fileophile",
+          "nome": "Fileophile",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Apprentice",
+          "nome": "Apprentice of Unlocking",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Whiz",
+          "nome": "I Have the Touch",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Body_Capital",
+          "nome": "Find Time to Combine",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_With",
+          "nome": "I Could Shoot, You Know",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Henchmen",
+          "nome": "Winged Spawn of Satan",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Dress",
+          "nome": "Welcome to Team Wesker",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Wich_Practice",
+          "nome": "Calm the Zombie Nerves",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Maiden",
+          "nome": "I'm a Medic, Not a Bodybuilder",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_Heaven",
+          "nome": "On Leather Wings",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_New_Hell",
+          "nome": "Trying Out New Things",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Bell_Fight_Back",
+          "nome": "A Weird Interest in Leeches",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Continuation",
+          "nome": "Leech-Shaped Hole in my Heart",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Baggage",
+          "nome": "Who Needs Partners?",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_Sweeper",
+          "nome": "Distracted from the Hunt",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_God",
+          "nome": "20/20 Vision",
+          "ok": false
+        }
+      ]
+    },
     {
       "id": "psn:NPWR21085_00",
       "titulo": "Grand Theft Auto VI",
@@ -10,7 +257,279 @@
       "progresso": 44,
       "conquistas": "26/55",
       "ultimaVez": "2026-12-08T03:11:04.060000Z",
-      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/1c8e3e304f0bad2d99ffed828ad460ebe5949608cb82a5dd.png"
+      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/1c8e3e304f0bad2d99ffed828ad460ebe5949608cb82a5dd.png",
+      "lista": [
+        {
+          "id": "1",
+          "nome": "Vivendo no paraíso",
+          "ok": true
+        },
+        {
+          "id": "2",
+          "nome": "Paraíso perdido",
+          "ok": true
+        },
+        {
+          "id": "3",
+          "nome": "T***, rabeta, droga e grana",
+          "ok": true
+        },
+        {
+          "id": "4",
+          "nome": "Vice City, baby!",
+          "ok": true
+        },
+        {
+          "id": "5",
+          "nome": "No topo do mundo",
+          "ok": true
+        },
+        {
+          "id": "6",
+          "nome": "Tem que saber a hora de sair",
+          "ok": true
+        },
+        {
+          "id": "7",
+          "nome": "Confia",
+          "ok": true
+        },
+        {
+          "id": "8",
+          "nome": "Fechando a conta",
+          "ok": true
+        },
+        {
+          "id": "9",
+          "nome": "Questões de família",
+          "ok": true
+        },
+        {
+          "id": "10",
+          "nome": "DWNGRADE",
+          "ok": true
+        },
+        {
+          "id": "11",
+          "nome": "Extraviado",
+          "ok": true
+        },
+        {
+          "id": "12",
+          "nome": "Empoderado",
+          "ok": true
+        },
+        {
+          "id": "13",
+          "nome": "Longa estrada",
+          "ok": false
+        },
+        {
+          "id": "14",
+          "nome": "Manobras e crânios rachados",
+          "ok": false
+        },
+        {
+          "id": "15",
+          "nome": "Pau pra toda obra",
+          "ok": false
+        },
+        {
+          "id": "16",
+          "nome": "O atirador",
+          "ok": false
+        },
+        {
+          "id": "17",
+          "nome": "Top Fun",
+          "ok": false
+        },
+        {
+          "id": "18",
+          "nome": "Sempre no corre",
+          "ok": false
+        },
+        {
+          "id": "19",
+          "nome": "Pega na minha vara",
+          "ok": false
+        },
+        {
+          "id": "20",
+          "nome": "Meia-lua e soco",
+          "ok": false
+        },
+        {
+          "id": "21",
+          "nome": "Rumo à reabilitação",
+          "ok": true
+        },
+        {
+          "id": "22",
+          "nome": "Não foi acidente de barco",
+          "ok": true
+        },
+        {
+          "id": "23",
+          "nome": "Estrada solitária",
+          "ok": true
+        },
+        {
+          "id": "24",
+          "nome": "Estranhos e doidos",
+          "ok": false
+        },
+        {
+          "id": "25",
+          "nome": "Oferta e procura",
+          "ok": false
+        },
+        {
+          "id": "26",
+          "nome": "Spin On This!",
+          "ok": true
+        },
+        {
+          "id": "27",
+          "nome": "Pensamentos positivos",
+          "ok": false
+        },
+        {
+          "id": "28",
+          "nome": "Presa fácil",
+          "ok": false
+        },
+        {
+          "id": "29",
+          "nome": "Não toca no meu baralho",
+          "ok": false
+        },
+        {
+          "id": "30",
+          "nome": "Só no WAiNK",
+          "ok": false
+        },
+        {
+          "id": "31",
+          "nome": "Só mais uma coisa",
+          "ok": false
+        },
+        {
+          "id": "32",
+          "nome": "Pressão a dois",
+          "ok": true
+        },
+        {
+          "id": "33",
+          "nome": "Banho de loja",
+          "ok": true
+        },
+        {
+          "id": "34",
+          "nome": "Autos achados",
+          "ok": true
+        },
+        {
+          "id": "35",
+          "nome": "Pontaria focada",
+          "ok": false
+        },
+        {
+          "id": "36",
+          "nome": "Prenda-me se for capaz",
+          "ok": false
+        },
+        {
+          "id": "37",
+          "nome": "Tanquinho invejável",
+          "ok": false
+        },
+        {
+          "id": "38",
+          "nome": "Mão leve",
+          "ok": false
+        },
+        {
+          "id": "39",
+          "nome": "Sacou, vazou",
+          "ok": false
+        },
+        {
+          "id": "40",
+          "nome": "Jogada ensaiada clássica",
+          "ok": false
+        },
+        {
+          "id": "41",
+          "nome": "O Estado da Curtição",
+          "ok": false
+        },
+        {
+          "id": "42",
+          "nome": "Fazendo a limpa",
+          "ok": true
+        },
+        {
+          "id": "43",
+          "nome": "No início…",
+          "ok": false
+        },
+        {
+          "id": "44",
+          "nome": "Infração capital",
+          "ok": true
+        },
+        {
+          "id": "45",
+          "nome": "Bora pro boliche",
+          "ok": true
+        },
+        {
+          "id": "46",
+          "nome": "Recorde pessoal",
+          "ok": true
+        },
+        {
+          "id": "47",
+          "nome": "Melhor fazer do que falar",
+          "ok": false
+        },
+        {
+          "id": "48",
+          "nome": "Azar, eu acho",
+          "ok": false
+        },
+        {
+          "id": "49",
+          "nome": "A verdade está lá fora",
+          "ok": true
+        },
+        {
+          "id": "50",
+          "nome": "Strike",
+          "ok": false
+        },
+        {
+          "id": "51",
+          "nome": "Lavou, tá novo",
+          "ok": true
+        },
+        {
+          "id": "52",
+          "nome": "Eu mereço",
+          "ok": true
+        },
+        {
+          "id": "53",
+          "nome": "Tudo reservado",
+          "ok": false
+        },
+        {
+          "id": "54",
+          "nome": "Tá na mão",
+          "ok": false
+        }
+      ]
     },
     {
       "id": "psn:NPWR10793_00",
@@ -20,7 +539,557 @@
       "progresso": 100,
       "conquistas": "48/48",
       "ultimaVez": "2026-12-08T01:53:08.040000Z",
-      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202010/2822/uZRKxtYmR20dl372YaOmJDdW.png"
+      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202010/2822/uZRKxtYmR20dl372YaOmJDdW.png",
+      "lista": []
+    },
+    {
+      "id": "steam:1145360",
+      "titulo": "Hades",
+      "plataforma": "PC",
+      "horas": 1,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1145360/header.jpg",
+      "progresso": 6,
+      "conquistas": "3/49",
+      "ultimaVez": "2026-12-06T23:17:45.000Z",
+      "lista": [
+        {
+          "id": "AchClearTartarus",
+          "nome": "Escapou do Tártaro",
+          "ok": true
+        },
+        {
+          "id": "AchClearAsphodel",
+          "nome": "Escapou de Asfódelo",
+          "ok": true
+        },
+        {
+          "id": "AchClearElysium",
+          "nome": "Escapou do Elísio",
+          "ok": true
+        },
+        {
+          "id": "AchClearElysiumEM",
+          "nome": "Campeão do Elísio",
+          "ok": false
+        },
+        {
+          "id": "AchClearHeatGate",
+          "nome": "Sem Cebola, Por Favor",
+          "ok": false
+        },
+        {
+          "id": "AchClearAnyRun",
+          "nome": "Não há escapatória?",
+          "ok": false
+        },
+        {
+          "id": "AchClearRun4thAspect",
+          "nome": "Arma do Destino",
+          "ok": false
+        },
+        {
+          "id": "AchBeatCharon",
+          "nome": "Crédito do Caronte",
+          "ok": false
+        },
+        {
+          "id": "AchBronzeSkellyTrophy",
+          "nome": "A Bugiganga Inútil",
+          "ok": false
+        },
+        {
+          "id": "AchSilverSkellyTrophy",
+          "nome": "As Últimas Lamentações do Zé",
+          "ok": false
+        },
+        {
+          "id": "AchFoundKeepsakes",
+          "nome": "Algo de todos",
+          "ok": false
+        },
+        {
+          "id": "AchLeveledKeepsakes",
+          "nome": "Amizade Eterna",
+          "ok": false
+        },
+        {
+          "id": "AchFoundSummon",
+          "nome": "Colecionável Raro",
+          "ok": false
+        },
+        {
+          "id": "AchFoundAllSummons",
+          "nome": "Colecionador",
+          "ok": false
+        },
+        {
+          "id": "AchMaxedAnyAspect",
+          "nome": "Vínculo de Sangue",
+          "ok": false
+        },
+        {
+          "id": "ActUnlockedAllAspects",
+          "nome": "Armas Infernais",
+          "ok": false
+        },
+        {
+          "id": "AchPickedManyBoons",
+          "nome": "Abençoado pelos Deuses",
+          "ok": false
+        },
+        {
+          "id": "AchPurgedLegendBoon",
+          "nome": "Obrigado, Só Que Não",
+          "ok": false
+        },
+        {
+          "id": "AchPickedManyHammers",
+          "nome": "Ferramentas do Arquiteto",
+          "ok": false
+        },
+        {
+          "id": "AchUnlockedAllWeapons",
+          "nome": "Coletor de Armas",
+          "ok": false
+        },
+        {
+          "id": "AchForgedBond",
+          "nome": "Amigos Íntimos",
+          "ok": false
+        },
+        {
+          "id": "AchOlympiansCodex",
+          "nome": "Bem versado",
+          "ok": false
+        },
+        {
+          "id": "AchManyBrokerTrades",
+          "nome": "Negociante Diúrno e Noturno",
+          "ok": false
+        },
+        {
+          "id": "AchManyCosmetics",
+          "nome": "Reformando a Casa",
+          "ok": false
+        },
+        {
+          "id": "AchManyQuests",
+          "nome": "Predestinado",
+          "ok": false
+        },
+        {
+          "id": "AchFishFromEachBiome",
+          "nome": "Habitantes do rio",
+          "ok": false
+        },
+        {
+          "id": "AchOrpheusSingsAgain",
+          "nome": "Vontade de Cantar",
+          "ok": false
+        },
+        {
+          "id": "AchMirrorAllUnlocked",
+          "nome": "O Espelho de Nix",
+          "ok": false
+        },
+        {
+          "id": "AchNyxChaosReunion",
+          "nome": "Noite e Escuridão",
+          "ok": false
+        },
+        {
+          "id": "AchMeetChthonicGods",
+          "nome": "Colegas Ctônicos",
+          "ok": false
+        },
+        {
+          "id": "AchAresKills",
+          "nome": "Sede do Deus da Guerra",
+          "ok": false
+        },
+        {
+          "id": "AchSisyphusLiberation",
+          "nome": "Fim do Tormento",
+          "ok": false
+        },
+        {
+          "id": "AchSingersReunion",
+          "nome": "Músico e Musa",
+          "ok": false
+        },
+        {
+          "id": "AchMyrmidonReunion",
+          "nome": "Separados pela Morte",
+          "ok": false
+        },
+        {
+          "id": "AchMirrorUpgradeClears",
+          "nome": "Reflexões Sombrias",
+          "ok": false
+        },
+        {
+          "id": "AchPactUpgradesClears",
+          "nome": "Condições Difíceis",
+          "ok": false
+        },
+        {
+          "id": "AchWeaponClears",
+          "nome": "Mestre das Armas",
+          "ok": false
+        },
+        {
+          "id": "AchEliteAttributeKills",
+          "nome": "Benefícios Reduzidos",
+          "ok": false
+        },
+        {
+          "id": "AchAccessAdminChamber",
+          "nome": "Ao Trabalho",
+          "ok": false
+        },
+        {
+          "id": "AchReachedEnding",
+          "nome": "O Segredo de Familia",
+          "ok": false
+        },
+        {
+          "id": "AchReachedEpilogue",
+          "nome": "Entrar pra História",
+          "ok": false
+        },
+        {
+          "id": "AchWellShopItems",
+          "nome": "Bem Abastecido",
+          "ok": false
+        },
+        {
+          "id": "AchBuffedButterfly",
+          "nome": "Espinho de Tânato",
+          "ok": false
+        },
+        {
+          "id": "AchBuffedPlume",
+          "nome": "Pressa de Hermes",
+          "ok": false
+        },
+        {
+          "id": "AchCrushedThanatos",
+          "nome": "Ceifador",
+          "ok": false
+        },
+        {
+          "id": "AchGreaterCall",
+          "nome": "Amigos em Lugares de Honra",
+          "ok": false
+        },
+        {
+          "id": "AchGreaterCallSpurned",
+          "nome": "Péssima escolha",
+          "ok": false
+        },
+        {
+          "id": "AchSkellyKills",
+          "nome": "Caveirocídio",
+          "ok": false
+        },
+        {
+          "id": "AchCerberusPets",
+          "nome": "Garoto de três cabeças",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "steam:1030300",
+      "titulo": "Hollow Knight: Silksong",
+      "plataforma": "PC",
+      "horas": 11,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/header.jpg",
+      "progresso": 21,
+      "conquistas": "12/56",
+      "ultimaVez": "2026-12-05T18:25:41.000Z",
+      "lista": [
+        {
+          "id": "FIRST_TOOL",
+          "nome": "Equipada",
+          "ok": true
+        },
+        {
+          "id": "ALL_TOOLS",
+          "nome": "Arsenal",
+          "ok": false
+        },
+        {
+          "id": "FIRST_SILK_SKILL",
+          "nome": "Vínculo",
+          "ok": true
+        },
+        {
+          "id": "ALL_SILK_SKILLS",
+          "nome": "Tecido",
+          "ok": false
+        },
+        {
+          "id": "FIRST_CREST",
+          "nome": "Reivindicado",
+          "ok": true
+        },
+        {
+          "id": "ALL_CRESTS",
+          "nome": "Consumida",
+          "ok": true
+        },
+        {
+          "id": "FIRST_MASK",
+          "nome": "Protegida",
+          "ok": false
+        },
+        {
+          "id": "ALL_MASKS",
+          "nome": "Mascarada",
+          "ok": false
+        },
+        {
+          "id": "FIRST_SILK_SPOOL",
+          "nome": "Restaurado",
+          "ok": false
+        },
+        {
+          "id": "ALL_SILK_SPOOLS",
+          "nome": "Estendido",
+          "ok": false
+        },
+        {
+          "id": "ALL_SILK_HEARTS",
+          "nome": "Regenerada",
+          "ok": false
+        },
+        {
+          "id": "ALL_MAPS",
+          "nome": "Cartógrafa",
+          "ok": false
+        },
+        {
+          "id": "BELLWAYS_FULL",
+          "nome": "Conectadas",
+          "ok": false
+        },
+        {
+          "id": "BELLWAY_MELODY",
+          "nome": "Vinculada",
+          "ok": false
+        },
+        {
+          "id": "TUBES_FULL",
+          "nome": "Transportada",
+          "ok": false
+        },
+        {
+          "id": "JOURNAL_HALF",
+          "nome": "Caçadora Habilidosa",
+          "ok": false
+        },
+        {
+          "id": "JOURNAL_FULL",
+          "nome": "Verdadeira Caçadora",
+          "ok": false
+        },
+        {
+          "id": "FLEAS_HALF",
+          "nome": "Localizadora de Pulgas",
+          "ok": false
+        },
+        {
+          "id": "FLEAS_ALL",
+          "nome": "Pulgófila",
+          "ok": false
+        },
+        {
+          "id": "DEFEATED_BELLBEAST",
+          "nome": "Liberada",
+          "ok": false
+        },
+        {
+          "id": "DEFEATED_LACE_1",
+          "nome": "Boas-vindas de Fiarlongo",
+          "ok": true
+        },
+        {
+          "id": "DEFEATED_SONG_GOLEM",
+          "nome": "Servo",
+          "ok": true
+        },
+        {
+          "id": "DEFEATED_WIDOW",
+          "nome": "Fanática",
+          "ok": true
+        },
+        {
+          "id": "DEFEATED_LAST_JUDGE_1",
+          "nome": "Juíza",
+          "ok": false
+        },
+        {
+          "id": "DEFEATED_COGWORK_DANCERS",
+          "nome": "Última Dança",
+          "ok": true
+        },
+        {
+          "id": "DEFEATED_TROBBIO",
+          "nome": "Trágico",
+          "ok": false
+        },
+        {
+          "id": "DEFEATED_LACE_2",
+          "nome": "Cavaleira Branca",
+          "ok": true
+        },
+        {
+          "id": "DEFEATED_PHANTOM_1",
+          "nome": "Fantasma Cinza",
+          "ok": true
+        },
+        {
+          "id": "DEFEATED_FIRST_SINNER",
+          "nome": "Herege",
+          "ok": false
+        },
+        {
+          "id": "DEFEATED_CORAL_KING",
+          "nome": "Tirano",
+          "ok": false
+        },
+        {
+          "id": "DEFEATED_FLOWER_QUEEN",
+          "nome": "Semente",
+          "ok": false
+        },
+        {
+          "id": "DEFEATED_HUNTER_QUEEN",
+          "nome": "Diva",
+          "ok": false
+        },
+        {
+          "id": "DEFEATED_GREEN_PRINCE",
+          "nome": "Lamentador",
+          "ok": false
+        },
+        {
+          "id": "FIRST_WISH",
+          "nome": "Concedido",
+          "ok": true
+        },
+        {
+          "id": "GOURMAND_WISH",
+          "nome": "Glutão",
+          "ok": false
+        },
+        {
+          "id": "SHAKRA_FINAL_QUEST",
+          "nome": "Fim da Trilha",
+          "ok": false
+        },
+        {
+          "id": "GARMOND_FINAL_QUEST",
+          "nome": "O Chamado da Heroína",
+          "ok": false
+        },
+        {
+          "id": "PINSTRESS_WISH",
+          "nome": "Resolução Fatal",
+          "ok": false
+        },
+        {
+          "id": "EVA_FINAL_QUEST",
+          "nome": "Entrelaçada",
+          "ok": false
+        },
+        {
+          "id": "BELLHOME",
+          "nome": "Residente",
+          "ok": false
+        },
+        {
+          "id": "CITADEL_SONG",
+          "nome": "Harmoniosa",
+          "ok": false
+        },
+        {
+          "id": "WHITE_FLOWER_GAINED",
+          "nome": "Lembrança",
+          "ok": false
+        },
+        {
+          "id": "ENDING_A",
+          "nome": "Rainha Tecelã",
+          "ok": true
+        },
+        {
+          "id": "ENDING_C",
+          "nome": "Seda Entrelaçada",
+          "ok": false
+        },
+        {
+          "id": "ENDING_D",
+          "nome": "Criança Deturpada",
+          "ok": false
+        },
+        {
+          "id": "ENDING_E",
+          "nome": "Irmã do Vazio",
+          "ok": false
+        },
+        {
+          "id": "HERALD_WISH",
+          "nome": "Passagem da Era",
+          "ok": false
+        },
+        {
+          "id": "COMPLETION",
+          "nome": "Conclusão",
+          "ok": false
+        },
+        {
+          "id": "SPEEDRUN_1",
+          "nome": "Velocista",
+          "ok": false
+        },
+        {
+          "id": "SPEED_COMPLETION",
+          "nome": "Conclusão Rápida",
+          "ok": false
+        },
+        {
+          "id": "STEEL_SOUL",
+          "nome": "Alma de Aço",
+          "ok": false
+        },
+        {
+          "id": "STEEL_SOUL_FULL",
+          "nome": "Coração de Aço",
+          "ok": false
+        },
+        {
+          "id": "BAY_DEFEAT_BLUEBLOOD",
+          "nome": "Bucaneiro",
+          "ok": false
+        },
+        {
+          "id": "BAY_DEFEAT_ANGEL",
+          "nome": "Filha das Profundezas",
+          "ok": false
+        },
+        {
+          "id": "BAY_GET_SUB",
+          "nome": "Navegadora",
+          "ok": false
+        },
+        {
+          "id": "BAY_GET_MEMENTO",
+          "nome": "Capturadora",
+          "ok": false
+        }
+      ]
     }
   ],
   "zerados": [
@@ -41,6 +1110,15 @@
       "ano": 2025,
       "capa": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20813_00/19515081-883c-41e2-9c49-8a8706c59efc.png",
       "motivo": "Platina"
+    },
+    {
+      "id": "steam:730",
+      "titulo": "Counter-Strike 2",
+      "plataforma": "PC",
+      "horas": 470,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/header.jpg",
+      "ano": 2023,
+      "motivo": "100% das conquistas"
     },
     {
       "id": "psn:NPWR23378_00",
@@ -241,10 +1319,5 @@
       "motivo": "Platina"
     }
   ],
-  "erros": [
-    {
-      "fonte": "steam",
-      "msg": "Steam respondeu 500 em ISteamUserStats/GetPlayerAchievements/v1/"
-    }
-  ]
+  "erros": []
 }
