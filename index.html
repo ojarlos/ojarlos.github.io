@@ -386,9 +386,34 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   };
   const autoRecente = t => (auto?.recentes || []).find(r => norm(r.titulo) === norm(t));
   const comAuto = (g, a) => a ? {...g, progresso: a.progresso ?? g.progresso, horas: a.horas, conquistas: a.conquistas, plataforma: g.plataforma || a.plataforma, capa: g.capa || a.capa} : g;
-  const pendentes = D => {
-    const ign = new Set(D.ignorados || []), conf = D.zerados || [];
-    return (auto?.zerados || []).filter(z => !ign.has(z.id) && !conf.some(c => c.auto === z.id || norm(c.titulo) === norm(z.titulo)));
+  // jogos que a Steam/PSN dizem que você zerou: platina, 100% ou a conquista de fim da história escolhida no painel
+  const detectados = D => {
+    const ign = new Set(D.ignorados || []), lista = [...(auto?.zerados || [])];
+    for (const r of auto?.recentes || []) {
+      const c = D.finais?.[r.id];
+      if (c != null && c !== "" && (r.lista || []).some(x => String(x.id) === String(c) && x.ok) && !lista.some(z => z.id === r.id))
+        lista.push({id: r.id, titulo: r.titulo, plataforma: r.plataforma, horas: r.horas, ano: new Date().getFullYear(), capa: r.capa, motivo: "Conquista final"});
+    }
+    return lista.filter(z => !ign.has(z.id));
+  };
+  const jaZerado = (D, z) => (D.zerados || []).some(c => c.auto === z.id || norm(c.titulo) === norm(z.titulo));
+  const pendentes = D => detectados(D).filter(z => !jaZerado(D, z));
+  // zerou a missão atual: ela vai para "Missões cumpridas" e o primeiro da fila vira a missão atual
+  const avancar = D => {
+    const det = detectados(D), movidos = [];
+    let N = D;
+    for (let n = 0; n < 5; n++) {
+      const g = (N.jogandoAgora || [])[0]; if (!g) break;
+      const z = det.find(x => norm(x.titulo) === norm(g.titulo));
+      if (!z || jaZerado(N, z)) break; // já estava nos zerados: é um replay, não mexe
+      if (N === D) N = copia(D);
+      N.jogandoAgora.shift();
+      (N.zerados = N.zerados || []).unshift({titulo: g.titulo, ano: z.ano, horas: z.horas || g.horas || "", nota: "", capa: g.capa || z.capa, auto: z.id});
+      const f = (N.fila || []).shift();
+      if (f) N.jogandoAgora.unshift({titulo: f.titulo, plataforma: f.plataforma || "", progresso: "", nota: "", capa: f.capa || ""});
+      movidos.push([g.titulo, f?.titulo]);
+    }
+    return {D: N, movidos};
   };
   try { atual = localStorage.getItem("jarlos-cat") || "Tudo"; } catch (e) {}
 
@@ -400,7 +425,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <article class="ind cut" style="--c:${corCat[r.categoria] || "var(--gold)"}"><small>${esc(r.categoria)}</small><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p>${seguro(r.link) ? `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">Ver mais ↗</a>` : ""}</article>`).join("") || `<p class="vazio">Nada por aqui ainda.</p>`;
   };
 
-  const render = D => {
+  const render = D0 => {
+    const D = avancar(D0).D;
     const nome = D.nome || "oJarlos";
     $("nome").innerHTML = marca(nome);
     $("logo").innerHTML = `${marca(nome)}<span>.</span>`;
@@ -506,7 +532,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }
     render(dados);
     if (fb) fb.quem(u => { usuario = u; desenharAdmin(); });
-    carregarAuto().then(a => { if (!a) return; auto = a; render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); } });
+    carregarAuto().then(a => { if (!a) return; auto = a; render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); autoAvancar(); desenharForm(); } });
     desenharAdmin();
   };
 
@@ -594,6 +620,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     modo.innerHTML = fb ? `Conectado como <b>${esc(usuario.email)}</b>. O que você salvar aparece para todo mundo.` : "<b>Modo de teste:</b> o painel ainda não está ligado ao Firebase, então o que você salvar fica só neste navegador. Serve para experimentar.";
     barra.hidden = false;
     if (!rasc) rasc = copia(dados);
+    autoAvancar();
     if (!$("adminForm").childElementCount) desenharForm();
   };
 
@@ -610,6 +637,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }));
   };
 
+  // quando você abre o painel e a missão atual foi zerada, já salva a troca sozinho
+  const autoAvancar = async () => {
+    if (!rasc || (fb && !usuario) || sujo) return;
+    const {D: N, movidos} = avancar(rasc); if (!movidos.length) return;
+    rasc = N;
+    try {
+      if (fb) await fb.salvar(rasc); else localStorage.setItem(CHAVE, JSON.stringify(rasc));
+      dados = copia(rasc); render(dados); desenharForm();
+      aviso(movidos.map(([a, b]) => `${a} foi para Missões cumpridas${b ? ` e ${b} virou a missão atual` : ""}.`).join(" "), true);
+    } catch (e) { aviso("Não consegui salvar a troca automática: " + (e.code || e.message || e), false); }
+  };
   const aviso = (t, ok) => { const a = $("adminAviso"); a.textContent = t; a.className = ok ? "ok" : "erro"; };
 
   // capa 960x540 e avatar 600x600: você escolhe o recorte; fundo: só reduz até 1920 de largura
@@ -715,6 +753,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       if (fb) await fb.salvar(rasc); else localStorage.setItem(CHAVE, JSON.stringify(rasc));
       dados = copia(rasc); render(dados); sujo = false;
       aviso(fb ? "Salvo! O site já está atualizado." : "Salvo neste navegador (modo de teste).", true);
+      rasc = copia(dados); await autoAvancar();
     } catch (e) { aviso("Não consegui salvar: " + (e.code || e.message || e), false); }
     $("adminSalvar").disabled = false;
   });
