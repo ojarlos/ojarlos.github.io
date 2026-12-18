@@ -162,8 +162,8 @@ footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
 .up input{position:absolute;width:1px;height:1px;opacity:0}
 .up:focus-within{outline:2px solid var(--gold);outline-offset:2px}
 .tira{min-height:44px;padding:0 14px;font:600 15px Barlow,sans-serif;color:var(--red);background:rgba(255,255,255,.07);border:0;cursor:pointer}
-.mini.avatar{width:60px;aspect-ratio:1}
-.mini.fundo{width:150px;aspect-ratio:21/9}
+.mini.f-avatar{width:60px;aspect-ratio:1}
+.mini.f-fundo{width:150px;aspect-ratio:21/9}
 .avatar.proprio{object-position:50% 18%}
 .corte{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(4,7,14,.82);backdrop-filter:blur(6px)}
 .corte .caixa{width:min(640px,100%);background:var(--bg2);border:1px solid var(--line);padding:22px}
@@ -440,7 +440,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     else if (String(tipo).startsWith("img")) {
       const formato = String(tipo).split(":")[1] || "capa";
       const c = String(val || ""), prev = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : "<span>Sem imagem</span>";
-      return `<div class="campo largo capaCampo"><span>${esc(rot)}</span><div class="capaLinha"><div class="mini ${formato}">${prev}</div>
+      return `<div class="campo largo capaCampo"><span>${esc(rot)}</span><div class="capaLinha"><div class="mini f-${formato}">${prev}</div>
         <div class="capaCtl"><label class="up">Enviar imagem<input type="file" accept="image/*" data-capa-para="${id}" data-formato="${formato}"></label>
         <input id="${id}" type="text" value="${/^(data|capa):/.test(c) ? "" : v}" placeholder="ou cole o link de uma imagem" data-dados="${/^(data|capa):/.test(c) ? esc(c) : ""}">
         ${c ? `<button type="button" class="tira" data-tira="${id}">Tirar imagem</button>` : ""}</div></div></div>`;
