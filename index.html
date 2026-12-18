@@ -56,7 +56,7 @@ h1{font-size:clamp(84px,13vw,176px);margin:18px 0 0;text-shadow:0 6px 40px rgba(
 .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 
-.missao{margin-top:40px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:16px 20px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);max-width:480px}
+.missao{margin-top:40px;display:grid;grid-template-columns:160px minmax(0,1fr);gap:16px;align-items:center;padding:16px 20px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);max-width:480px}
 .missao small{font-weight:700;font-size:13px;color:var(--blue)}
 .missao b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;line-height:1;margin:2px 0}
 .missao p{margin:0;color:var(--soft);font-size:15px}
@@ -66,7 +66,7 @@ h1{font-size:clamp(84px,13vw,176px);margin:18px 0 0;text-shadow:0 6px 40px rgba(
 .extra{grid-column:1/-1;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
 .extra b{display:inline;font:600 14px Barlow,sans-serif;color:var(--ink)}
 
-.art{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:3/4;font-family:"Bebas Neue",sans-serif;font-size:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.art{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/9;font-family:"Bebas Neue",sans-serif;font-size:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .art::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/6px 6px;mix-blend-mode:overlay}
 .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
@@ -88,12 +88,12 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .cab p{color:var(--soft);margin:10px 0 0;font-size:18px}
 
 .fila{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.fila li{display:grid;grid-template-columns:64px 60px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 22px 14px 18px;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.fila li{display:grid;grid-template-columns:64px 140px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 22px 14px 18px;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s}
 .fila li:hover{transform:translateX(4px);border-color:rgba(140,170,255,.4)}
 .fila .n{font-family:"Bebas Neue",sans-serif;font-size:48px;line-height:1;color:rgba(238,242,251,.25);text-align:center}
 .fila li:first-child{border-color:var(--red);background:linear-gradient(90deg,rgba(255,65,87,.16),var(--panel) 60%)}
 .fila li:first-child .n{color:var(--red)}
-.fila .art{width:60px;font-size:22px}
+.fila .art{width:140px;font-size:26px}
 .fila b{display:block;font-size:20px;font-weight:700;line-height:1.25}
 .fila span{color:var(--soft);font-size:15px}
 .fila .prox{display:block;font-weight:700;font-size:13px;color:var(--red)}
@@ -103,7 +103,7 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .stats b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(56px,7vw,84px);line-height:.9}
 .stats div:nth-child(1) b{color:var(--gold)}.stats div:nth-child(2) b{color:var(--blue)}.stats div:nth-child(3) b{color:var(--red)}
 .stats span{color:var(--soft);font-size:15px;font-weight:500}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 20px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 20px}
 .jogo .art{margin-bottom:12px;font-size:40px;transition:transform .25s}
 .jogo:hover .art{transform:translateY(-4px)}
 .jogo b{display:block;font-weight:700;line-height:1.25}
@@ -154,7 +154,7 @@ footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
 .chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;align-self:end}
 .chk input{width:20px;height:20px;accent-color:var(--red)}
 .capaLinha{display:flex;gap:14px;align-items:center}
-.mini{flex:none;width:60px;aspect-ratio:3/4;background:#060a13;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:12px;text-align:center;color:var(--soft)}
+.mini{flex:none;width:107px;aspect-ratio:16/9;background:#060a13;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:12px;text-align:center;color:var(--soft)}
 .mini img{width:100%;height:100%;object-fit:cover}
 .capaCtl{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .capaCtl input[type=text]{flex:1 1 220px}
@@ -162,7 +162,7 @@ footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
 .up input{position:absolute;width:1px;height:1px;opacity:0}
 .up:focus-within{outline:2px solid var(--gold);outline-offset:2px}
 .tira{min-height:44px;padding:0 14px;font:600 15px Barlow,sans-serif;color:var(--red);background:rgba(255,255,255,.07);border:0;cursor:pointer}
-.mini.avatar{aspect-ratio:1}
+.mini.avatar{width:60px;aspect-ratio:1}
 .mini.fundo{width:150px;aspect-ratio:21/9}
 .avatar.proprio{object-position:50% 18%}
 .item{border-top:1px solid var(--line);padding:16px 0}
@@ -188,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .redes .hor{margin-left:0;width:100%}
 }
 @media(min-width:761px){.banner{display:none}}
-@media(max-width:560px){header .wrap{gap:2px;padding-block:8px}nav{width:100%}.banner{margin-top:104px}.pag{padding-top:140px}.fila li{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px}.fila .n{display:none}.fila .art{width:52px}.fila .tag{grid-column:2;justify-self:start}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.missao{grid-template-columns:minmax(0,1fr)}header .wrap{gap:2px;padding-block:8px}nav{width:100%}.banner{margin-top:104px}.pag{padding-top:140px}.fila li{grid-template-columns:96px minmax(0,1fr);gap:12px;padding:12px}.fila .n{display:none}.fila .art{width:96px;font-size:20px}.fila .tag{grid-column:2;justify-self:start}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -404,9 +404,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   // ---------- painel de admin ----------
   const ESQ = {
     redes: {t: "Redes sociais", item: "rede", c: [["nome", "Nome (ex.: YouTube)"], ["usuario", "@ ou texto"], ["link", "Link", "url"]]},
-    jogandoAgora: {t: "Jogando agora", item: "jogo", dica: "O primeiro é a missão atual; os outros aparecem como 'também na live'.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["progresso", "Progresso (%)", "number"], ["nota", "Comentário curto"], ["capa", "Imagem do jogo", "img"]]},
-    fila: {t: "Fila de jogos", item: "jogo", dica: "Use as setas para mudar a ordem. O primeiro é o próximo.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["motivo", "Motivo (ex.: pedido do chat)"], ["capa", "Imagem do jogo", "img"]]},
-    zerados: {t: "Jogos zerados", item: "jogo", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo", "img"]]},
+    jogandoAgora: {t: "Jogando agora", item: "jogo", dica: "O primeiro é a missão atual; os outros aparecem como 'também na live'.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["progresso", "Progresso (%)", "number"], ["nota", "Comentário curto"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
+    fila: {t: "Fila de jogos", item: "jogo", dica: "Use as setas para mudar a ordem. O primeiro é o próximo.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["motivo", "Motivo (ex.: pedido do chat)"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
+    zerados: {t: "Jogos zerados", item: "jogo", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
@@ -480,8 +480,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
   const aviso = (t, ok) => { const a = $("adminAviso"); a.textContent = t; a.className = ok ? "ok" : "erro"; };
 
-  // reduz a imagem antes de guardar: capa 360x480 e avatar 600x600 (cortados no centro), fundo até 1920 de largura
-  const FORMATOS = {capa: {w: 360, h: 480}, avatar: {w: 600, h: 600}, fundo: {max: 1920}};
+  // reduz a imagem antes de guardar: capa 960x540 e avatar 600x600 (cortados no centro), fundo até 1920 de largura
+  const FORMATOS = {capa: {w: 960, h: 540}, avatar: {w: 600, h: 600}, fundo: {max: 1920}};
   const reduzir = (file, formato) => new Promise((ok, erro) => {
     const im = new Image(), url = URL.createObjectURL(file), F = FORMATOS[formato] || FORMATOS.capa;
     im.onload = () => {
