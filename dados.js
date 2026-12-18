@@ -47,6 +47,11 @@ const DADOS = {
     { titulo: "Resident Evil 2 Remake", ano: 2019, nota: "Exemplo: troque ou apague pelo painel.", lore: "", playlist: "", puzzlesLink: "", capa: "",
       puzzles: "Estátua do leão (saguão)\nExemplo: escreva aqui a solução pelo painel.\n\nCofre do escritório\nExemplo: escreva aqui a combinação." }
   ],
+  fichas: [
+    { heroi: "Herói de exemplo", jogador: "Fulano", mesa: "Mesa de exemplo", nivel: 1, poderes: "Superforça, Voo",
+      resumo: "Exemplo de ficha. Edite ou apague pelo painel de admin.", imagem: "" }
+  ],
+  ideias: [],
   recomendacoes: [
     { categoria: "Animes", titulo: "My Hero Academia", texto: "Exemplo: troque pelo painel de admin.", link: "" },
     { categoria: "Séries", titulo: "Invencível", texto: "Exemplo: troque pelo painel de admin.", link: "" }

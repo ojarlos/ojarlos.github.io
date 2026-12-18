@@ -190,6 +190,26 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .sugItem .acoes{display:flex;gap:8px}
 @media(max-width:560px){.sugItem{grid-template-columns:minmax(0,1fr)}}
 
+/* quartel-general: fichas e ideias */
+.fichas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}
+.ficha{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:20px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+.ficha::before{content:"";position:absolute;left:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:var(--blue);opacity:.16;filter:blur(30px)}
+.ficha .foto{position:relative;width:120px;aspect-ratio:1;display:grid;place-items:center;font:400 44px "Bebas Neue",sans-serif;color:#fff;overflow:hidden}
+.ficha .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ficha h3{font-size:34px;line-height:1}
+.ficha .quem{display:block;margin:4px 0 8px;color:var(--soft);font-size:14px;font-weight:600}
+.ficha .quem b{color:var(--gold)}
+.ficha p{margin:8px 0 0;color:var(--soft);font-size:15px}
+.poderes{display:flex;flex-wrap:wrap;gap:6px}
+.poderes span{padding:3px 10px;background:rgba(77,141,255,.16);color:var(--ink);font-size:13px;font-weight:600}
+.ideias{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.ideia{display:flex;flex-direction:column;gap:8px;padding:22px;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c)}
+.ideia small{font-weight:700;font-size:13px;color:var(--c)}
+.ideia h3{font-size:30px;line-height:1}
+.ideia p{margin:0;color:var(--soft);font-size:15px;white-space:pre-line}
+.ideia .autor{margin-top:auto;padding-top:6px;font-size:13px;color:var(--soft)}
+@media(max-width:560px){.ficha{grid-template-columns:84px minmax(0,1fr)}.ficha .foto{width:84px;font-size:32px}}
+
 /* Resident Evil */
 .re{display:grid;gap:20px}
 .reTopo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center}
@@ -337,8 +357,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </div></section>
 
   <section class="view pag" id="v-rpg" hidden><div class="wrap">
-    <div class="cab mestre"><img class="cut" id="avatarMestre" src="img/avatar.jpg" alt="Avatar de Jarlos como super-herói"><div><span class="rot">Mesas de RPG</span><h2>O quartel-general</h2><p>Campanhas de supers e outras que eu mestro ou jogo. As que estão recrutando têm vaga aberta.</p></div></div>
-    <div class="mesas" id="listaMesas"></div>
+    <div class="cab mestre"><img class="cut" id="avatarMestre" src="img/avatar.jpg" alt="Avatar de Jarlos como super-herói"><div><span class="rot">Mesas de RPG</span><h2>O quartel-general</h2><p>Campanhas de supers e outras que eu mestro ou jogo, as fichas dos heróis e as ideias da galera para a mesa.</p></div></div>
+    <div class="tabs" id="rpgTabs" role="toolbar" aria-label="Partes do quartel-general"></div>
+    <div class="rpgParte" data-parte="mestre"><div class="mesas" id="mesasMestre"></div></div>
+    <div class="rpgParte" data-parte="jogador" hidden><div class="mesas" id="mesasJogador"></div></div>
+    <div class="rpgParte" data-parte="fichas" hidden><div class="fichas" id="listaFichas"></div></div>
+    <div class="rpgParte" data-parte="ideias" hidden><div class="ideias" id="listaIdeias"></div><div class="sug cut" data-sug="História" data-grupo="rpg" hidden></div></div>
   </div></section>
 
   <section class="view pag" id="v-recomendacoes" hidden><div class="wrap">
@@ -488,6 +512,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <article class="ind cut" style="--c:${corCat[r.categoria] || "var(--gold)"}"><small>${esc(r.categoria)}</small><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p>${seguro(r.link) ? `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">Ver mais ↗</a>` : ""}</article>`).join("") || `<p class="vazio">Nada por aqui ainda.</p>`;
   };
 
+  // ---------- quartel-general: partes ----------
+  const COR_IDEIA = {"História": "var(--blue)", "Personagem": "var(--gold)", "Vilão": "var(--red)", "Plot": "var(--teal)"};
+  let rpgAtual = "mestre"; try { rpgAtual = localStorage.getItem("jarlos-rpg") || "mestre"; } catch (e) {}
+  const desenharRpgTabs = (D = dados) => {
+    const jogo = m => /jogador/i.test(m.papel || ""), ms = D.mesas || [];
+    const partes = [["mestre", "Mesas que eu mestro", ms.filter(m => !jogo(m)).length], ["jogador", "Mesas que eu jogo", ms.filter(jogo).length], ["fichas", "Fichas dos heróis", (D.fichas || []).filter(f => f.heroi).length], ["ideias", "Ideias da galera", (D.ideias || []).filter(x => x.titulo).length]];
+    if (!partes.some(p => p[0] === rpgAtual)) rpgAtual = "mestre";
+    $("rpgTabs").innerHTML = partes.map(([k, t, n]) => `<button class="tab cut" type="button" data-parte="${k}" aria-pressed="${k === rpgAtual}">${t}${n ? ` <small>${n}</small>` : ""}</button>`).join("");
+    document.querySelectorAll(".rpgParte").forEach(el => el.hidden = el.dataset.parte !== rpgAtual);
+  };
+  $("rpgTabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    rpgAtual = b.dataset.parte; try { localStorage.setItem("jarlos-rpg", rpgAtual); } catch (e) {}
+    desenharRpgTabs();
+  });
+
   // ---------- Resident Evil ----------
   let reAtual = ""; try { reAtual = localStorage.getItem("jarlos-re") || ""; } catch (e) {}
   let resident = [];
@@ -587,11 +627,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const platinado = j => (az[j.auto] || (auto?.zerados || []).find(x => norm(x.titulo) === norm(j.titulo)))?.motivo === "Platina";
     $("listaZerados").innerHTML = z.map(j => `<div class="jogo"><div class="capaZ">${art(j)}${platinado(j) ? TROFEU : ""}</div><b>${esc(j.titulo)}</b><span>${esc(j.ano)}${j.horas ? " · " + esc(j.horas) + "h" : ""}${j.nota !== "" && j.nota != null ? ` · <span class="nota">${esc(j.nota)}/10</span>` : ""}</span></div>`).join("");
 
-    $("listaMesas").innerHTML = [...(D.mesas || [])].sort((a, b) => ord[cls(a.status)] - ord[cls(b.status)]).map(m => `
+    const mesaHtml = m => `
       <article class="mesa cut" style="--c:${corSt[cls(m.status)]}"><span class="st"><i></i>${esc(m.status)}</span>
         <h3>${esc(m.nome)}</h3><span class="sis">${esc(m.sistema)} <span>· ${esc(m.papel)}</span></span><p>${esc(m.resumo)}</p>
         <div class="rod"><span>${esc(m.quando)}</span>${seguro(m.link) ? `<a href="${esc(seguro(m.link))}" target="_blank" rel="noopener">${cls(m.status) === "rec" ? "Quero jogar" : "Ver mesa"}</a>` : cls(m.status) === "rec" ? `<span>${esc(m.vagas)} vagas</span>` : ""}</div>
-      </article>`).join("") || `<p class="vazio">Nenhuma mesa cadastrada ainda.</p>`;
+      </article>`;
+    const mesas = [...(D.mesas || [])].sort((a, b) => ord[cls(a.status)] - ord[cls(b.status)]), jogo = m => /jogador/i.test(m.papel || "");
+    $("mesasMestre").innerHTML = mesas.filter(m => !jogo(m)).map(mesaHtml).join("") || `<p class="vazio">Nenhuma mesa que eu mestro no momento.</p>`;
+    $("mesasJogador").innerHTML = mesas.filter(jogo).map(mesaHtml).join("") || `<p class="vazio">Não estou jogando em nenhuma mesa no momento.</p>`;
+    $("listaFichas").innerHTML = (D.fichas || []).filter(f => f.heroi).map(f => {
+      const [a, b] = paleta[hash(f.heroi) % paleta.length], c = String(f.imagem || "").trim();
+      const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="" onerror="this.remove()">` : "";
+      const poderes = String(f.poderes || "").split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
+      return `<article class="ficha cut"><div class="foto cut" style="background:linear-gradient(165deg,${a},${b})">${esc(String(f.heroi).slice(0, 1))}${img}</div>
+        <div><h3>${esc(f.heroi)}</h3><span class="quem">${[f.jogador && `Jogador: ${esc(f.jogador)}`, f.mesa && esc(f.mesa), f.nivel !== "" && f.nivel != null && `<b>Nível ${esc(f.nivel)}</b>`].filter(Boolean).join(" · ")}</span>
+        ${poderes.length ? `<div class="poderes">${poderes.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}${f.resumo ? `<p>${esc(f.resumo)}</p>` : ""}</div></article>`;
+    }).join("") || `<p class="vazio">Nenhuma ficha cadastrada ainda.</p>`;
+    $("listaIdeias").innerHTML = (D.ideias || []).filter(x => x.titulo).map(x => `<article class="ideia cut" style="--c:${COR_IDEIA[x.tipo] || "var(--gold)"}"><small>${esc(x.tipo || "Ideia")}</small><h3>${esc(x.titulo)}</h3>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}${x.autor ? `<span class="autor">Ideia de ${esc(x.autor)}</span>` : ""}</article>`).join("")
+      || `<p class="vazio">${comunidadeOk ? "Nenhuma ideia aprovada ainda. Mande a primeira!" : "Nenhuma ideia por aqui ainda."}</p>`;
+    desenharRpgTabs(D);
 
     recs = D.recomendacoes || [];
     desenharRecs();
@@ -680,18 +734,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   });
 
   const TIPOS = ["Jogo para a live", "Anime", "Série", "Livro", "Produto"];
+  const TIPOS_RPG = ["História", "Personagem", "Vilão", "Plot"];
   const desenharSugForms = () => document.querySelectorAll(".sug[data-sug]").forEach((box, n) => {
     box.hidden = !comunidadeOk;
     if (box.hidden || box.childElementCount) return;
-    const t = box.dataset.sug;
-    box.innerHTML = `<h3>${t === "Jogo para a live" ? "Sugira um jogo" : "Sugira uma recomendação"}</h3><p>Manda a sua ideia. Eu leio todas, e as que eu aprovar aparecem aqui no site.</p>
+    const t = box.dataset.sug, rpg = box.dataset.grupo === "rpg";
+    box.innerHTML = `<h3>${rpg ? "Mande uma ideia para a mesa" : t === "Jogo para a live" ? "Sugira um jogo" : "Sugira uma recomendação"}</h3><p>${rpg ? "Uma história, um personagem, um vilão ou um plot para o RPG de supers. Eu leio todas, e as que eu aprovar aparecem aqui." : "Manda a sua ideia. Eu leio todas, e as que eu aprovar aparecem aqui no site."}</p>
       <form novalidate>
-        <label class="campo"><span>O que é</span><select name="tipo">${TIPOS.map(x => `<option${x === t ? " selected" : ""}>${x}</option>`).join("")}</select></label>
-        <label class="campo"><span>Nome do jogo, anime, livro...</span><input name="titulo" maxlength="120" required></label>
+        <label class="campo"><span>${rpg ? "Tipo de ideia" : "O que é"}</span><select name="tipo">${(rpg ? TIPOS_RPG : TIPOS).map(x => `<option${x === t ? " selected" : ""}>${x}</option>`).join("")}</select></label>
+        <label class="campo"><span>${rpg ? "Título da ideia" : "Nome do jogo, anime, livro..."}</span><input name="titulo" maxlength="120" required></label>
         <label class="campo"><span>Seu nome ou @ (opcional)</span><input name="nome" maxlength="60"></label>
-        <label class="campo largo"><span>Por que eu deveria jogar ou ver? (opcional)</span><textarea name="texto" rows="3" maxlength="500"></textarea></label>
+        <label class="campo largo"><span>${rpg ? "Conte a ideia (até 500 letras)" : "Por que eu deveria jogar ou ver? (opcional)"}</span><textarea name="texto" rows="${rpg ? 5 : 3}" maxlength="500"></textarea></label>
         <label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
-        <button class="btn cut" type="submit">Enviar sugestão</button>
+        <button class="btn cut" type="submit">${rpg ? "Enviar ideia" : "Enviar sugestão"}</button>
       </form><p class="msg" role="status"></p>`;
   });
   document.addEventListener("submit", async e => {
@@ -699,24 +754,27 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     e.preventDefault();
     const box = f.parentElement, msg = box.querySelector(".msg"), v = Object.fromEntries(new FormData(f));
     const diz = (t, ok) => { msg.textContent = t; msg.className = "msg" + (ok ? "" : " erro"); };
-    if (v.site) return diz("Sugestão enviada. Valeu!", true);
+    const ok = box.dataset.grupo === "rpg" ? "Ideia enviada. Valeu!" : "Sugestão enviada. Valeu!";
+    if (v.site) return diz(ok, true);
     const titulo = String(v.titulo || "").trim();
-    if (!titulo) { f.titulo.focus(); return diz("Escreva o nome do que você está sugerindo.", false); }
+    const rpg = box.dataset.grupo === "rpg", tipos = rpg ? TIPOS_RPG : TIPOS;
+    if (!titulo) { f.titulo.focus(); return diz(rpg ? "Dê um título para a sua ideia." : "Escreva o nome do que você está sugerindo.", false); }
+    if (rpg && !String(v.texto || "").trim()) { f.texto.focus(); return diz("Conte a ideia no campo de baixo.", false); }
     const ult = +lerLocal("jarlos-sug-ult", 0);
     if (Date.now() - ult < 60000) return diz("Calma, espere um minutinho antes de mandar outra.", false);
     f.querySelector("button").disabled = true;
     try {
-      await com().sugerir({tipo: TIPOS.includes(v.tipo) ? v.tipo : TIPOS[0], titulo: titulo.slice(0, 120), texto: String(v.texto || "").trim().slice(0, 500), nome: String(v.nome || "").trim().slice(0, 60)});
+      await com().sugerir({tipo: tipos.includes(v.tipo) ? v.tipo : tipos[0], titulo: titulo.slice(0, 120), texto: String(v.texto || "").trim().slice(0, 500), nome: String(v.nome || "").trim().slice(0, 60)});
       localStorage.setItem("jarlos-sug-ult", Date.now());
       f.titulo.value = ""; f.texto.value = "";
-      diz("Sugestão enviada. Valeu!", true);
+      diz(ok, true);
     } catch (err) { console.warn(err); diz("Não consegui enviar agora. Tente de novo mais tarde.", false); }
     f.querySelector("button").disabled = false;
   });
   const carregarComunidade = async () => {
     try { [votos, meuId] = await Promise.all([com().votos(), com().meuId()]); comunidadeOk = true; }
     catch (e) { console.warn("Votação e sugestões desligadas (confira as regras do Firebase)", e); }
-    desenharVotos(); desenharSugForms();
+    desenharVotos(); desenharSugForms(); render(dados);
     if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); }
   };
 
@@ -743,6 +801,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     zerados: {t: "Jogos zerados", item: "jogo", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     resident: {t: "Resident Evil", item: "Resident", dica: "Cada Resident vira um botão na aba. Nos puzzles, separe cada um com uma linha em branco: a primeira linha é o nome do puzzle e as de baixo, a solução.", c: [["titulo", "Jogo (ex.: Resident Evil 2 Remake)"], ["ano", "Ano de lançamento", "number"], ["nota", "Comentário curto"], ["lore", "Vídeo da lore completa (link do YouTube)", "url"], ["playlist", "Playlist do gameplay (link do YouTube)", "url"], ["puzzlesLink", "Vídeo ou página com os puzzles (opcional)", "url"], ["puzzles", "Solução dos puzzles", "area"], ["capa", "Imagem do jogo (16:9)", "img"]]},
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
+    fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"]]},
+    ideias: {t: "Ideias da galera (RPG)", item: "ideia", dica: "Aparecem na parte 'Ideias da galera' do quartel-general. As que você aprova nas sugestões entram aqui.", c: [["tipo", "Tipo", ["História", "Personagem", "Vilão", "Plot"]], ["titulo", "Título"], ["texto", "Ideia", "area"], ["autor", "Quem mandou"]]},
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
   let usuario = null, rasc = null, sujo = false, sugs = null, sugApagar = new Set();
@@ -816,8 +876,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <label class="chk"><input id="a-votacao" type="checkbox"${d.votacao !== false ? " checked" : ""}> Votação aberta na página da fila</label>
       <p class="dica" style="margin-top:12px">${lista.map(j => `${esc(j.titulo)}: <b>${c[j.titulo] || 0}</b>`).join(" · ") || "A fila está vazia."}</p>
       <button type="button" class="sair" data-op="zerarVotos">Zerar votos (começa uma votação nova ao salvar)</button>
-      <p class="dica" style="margin-top:18px"><b>Sugestões da galera.</b> Aprovar coloca no fim da fila (jogos) ou nas recomendações; depois é só salvar.</p>
-      ${novas.map(x => `<div class="sugItem"><div><b>${esc(x.titulo)}</b><span>${esc(x.tipo)}${x.nome ? " · por " + esc(x.nome) : ""}${x.t ? " · " + esc(new Date(x.t).toLocaleDateString("pt-BR")) : ""}</span>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}</div>
+      <p class="dica" style="margin-top:18px"><b>Sugestões da galera.</b> Aprovar coloca no fim da fila (jogos), nas recomendações ou nas ideias de RPG; depois é só salvar.</p>
+      ${novas.map(x => `<div class="sugItem"><div><b>${esc(x.titulo)}</b><span>${TIPOS_RPG.includes(x.tipo) ? "Ideia de RPG · " : ""}${esc(x.tipo)}${x.nome ? " · por " + esc(x.nome) : ""}${x.t ? " · " + esc(new Date(x.t).toLocaleDateString("pt-BR")) : ""}</span>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}</div>
         <div class="acoes"><button type="button" data-op="sugOk" data-sid="${esc(x.id)}">Aprovar</button><button type="button" class="del" data-op="sugNao" data-sid="${esc(x.id)}">Recusar</button></div></div>`).join("") || `<p class="vazio">${sugs ? "Nenhuma sugestão nova." : comunidadeOk ? "Carregando..." : ""}</p>`}
     </fieldset>`;
     $("adminForm").innerHTML = sobre + automatico + galera + listas;
@@ -951,9 +1011,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     if (b.dataset.sid) {
       const x = (sugs || []).find(y => y.id === b.dataset.sid); if (!x) return;
       if (b.dataset.op === "sugOk") {
-        if (CAT_SUG[x.tipo]) (rasc.recomendacoes = rasc.recomendacoes || []).push({categoria: CAT_SUG[x.tipo], titulo: x.titulo, texto: x.texto || "", link: ""});
+        if (TIPOS_RPG.includes(x.tipo)) (rasc.ideias = rasc.ideias || []).push({tipo: x.tipo, titulo: x.titulo, texto: x.texto || "", autor: x.nome || ""});
+        else if (CAT_SUG[x.tipo]) (rasc.recomendacoes = rasc.recomendacoes || []).push({categoria: CAT_SUG[x.tipo], titulo: x.titulo, texto: x.texto || "", link: ""});
         else (rasc.fila = rasc.fila || []).push({titulo: x.titulo, plataforma: "", motivo: x.nome ? `Sugestão de ${x.nome}` : "Sugestão da galera", capa: ""});
-        sugApagar.add(x.id); sujo = true; aviso(`${x.titulo} entrou ${CAT_SUG[x.tipo] ? "nas recomendações" : "na fila"}. Salve para valer.`, false); desenharForm();
+        sugApagar.add(x.id); sujo = true; aviso(`${x.titulo} entrou ${TIPOS_RPG.includes(x.tipo) ? "nas ideias da galera" : CAT_SUG[x.tipo] ? "nas recomendações" : "na fila"}. Salve para valer.`, false); desenharForm();
       } else {
         b.disabled = true;
         com().apagarSugestao(x.id).then(() => { sugs = sugs.filter(y => y !== x); desenharForm(); }).catch(e => { b.disabled = false; aviso("Não consegui recusar: " + (e.code || e.message), false); });
@@ -1002,6 +1063,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const ir = () => {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
     views.forEach(x => $("v-" + x).hidden = x !== v);
+    if (v === "admin" && (usuario || (!CONF && rasc))) carregarSugs();
     document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     scrollTo(0, 0);
   };
