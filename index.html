@@ -216,6 +216,30 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .ideia .autor{margin-top:auto;padding-top:6px;font-size:13px;color:var(--soft)}
 @media(max-width:560px){.ficha{grid-template-columns:84px minmax(0,1fr)}.ficha .foto{width:84px;font-size:32px}}
 
+/* YouTube na página inicial */
+.ytBloco{padding:56px 0 24px}
+.aoVivo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:center;padding:20px;margin-bottom:48px;background:linear-gradient(120deg,rgba(255,65,87,.18),var(--panel) 60%);border:1px solid rgba(255,65,87,.5)}
+.aoVivo .vid{position:relative;aspect-ratio:16/9;background:#000}
+.aoVivo iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.aoVivo .selo{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--red)}
+.aoVivo .selo i{width:10px;height:10px;border-radius:50%;background:var(--red);box-shadow:0 0 12px var(--red);animation:pulsa 1.4s infinite}
+@keyframes pulsa{50%{opacity:.35}}
+.aoVivo h3{font-size:clamp(30px,3.4vw,44px);line-height:1;margin:8px 0 16px}
+.aoVivo .btn{border:0}
+.ytTit{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 16px}
+.ytTit h3{font-size:36px}
+.ytTit a{color:var(--gold);font-weight:700;font-size:15px}
+.ytGrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px;margin-bottom:40px}
+.ytGrade.shorts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.ytV{display:block;color:var(--ink)}
+.ytV .th{position:relative;aspect-ratio:16/9;background:#060a13;overflow:hidden;margin-bottom:10px}
+.shorts .ytV .th{aspect-ratio:9/16}
+.ytV img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.ytV:hover img{transform:scale(1.04)}
+.ytV b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;font-size:15px;line-height:1.3}
+.ytV span{color:var(--soft);font-size:13px}
+@media(max-width:760px){.aoVivo{grid-template-columns:minmax(0,1fr)}}
+
 /* cupons */
 .cupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .cupom{display:flex;flex-direction:column;gap:12px;padding:24px;background:linear-gradient(160deg,rgba(245,185,66,.1),var(--panel) 45%);border:1px solid var(--line)}
@@ -386,6 +410,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <span id="redes" style="display:contents"></span>
       <span class="hor">Lives: <b id="horario"></b></span>
     </div></div>
+    <div class="ytBloco" id="ytBloco" hidden><div class="wrap">
+      <div class="aoVivo cut" id="aoVivoBox" hidden></div>
+      <div id="ytVideos"></div>
+    </div></div>
   </section>
 
   <section class="view pag" id="v-fila" hidden><div class="wrap">
@@ -536,6 +564,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }
     return {};
   };
+  // YouTube: live e últimos vídeos (auto/youtube.json, atualizado a cada 10 minutos)
+  let YT = null;
+  const carregarYT = async () => {
+    for (const u of ["https://raw.githubusercontent.com/ojarlos/ojarlos.github.io/main/auto/youtube.json", "auto/youtube.json"]) {
+      try { const r = await fetch(u, {cache: "no-store"}); if (r.ok) return await r.json(); } catch (e) {}
+    }
+    return null;
+  };
+  const quando = d => { const dias = Math.floor((Date.now() - new Date(d)) / 864e5); return dias < 1 ? "hoje" : dias === 1 ? "ontem" : dias < 30 ? `há ${dias} dias` : new Date(d).toLocaleDateString("pt-BR"); };
+  const desenharYT = () => {
+    const lv = YT?.aoVivo, vs = YT?.videos || [], sh = YT?.shorts || [];
+    $("ytBloco").hidden = !lv && !vs.length && !sh.length;
+    $("aoVivoBox").hidden = !lv;
+    $("aoVivoBox").innerHTML = lv ? `<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/${esc(lv.id)}?autoplay=1&mute=1" title="Live do oJarlos" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div><span class="selo"><i></i>Ao vivo agora</span><h3>${esc(lv.titulo)}</h3><a class="btn cut" href="https://www.youtube.com/watch?v=${esc(lv.id)}" target="_blank" rel="noopener">Assistir no YouTube</a></div>` : "";
+    const card = v => `<a class="ytV" href="https://www.youtube.com/${v.short ? "shorts/" : "watch?v="}${esc(v.id)}" target="_blank" rel="noopener"><div class="th cut"><img src="${esc(v.thumb)}" alt="" loading="lazy"></div><b>${esc(v.titulo)}</b><span>${esc(quando(v.data))}</span></a>`;
+    $("ytVideos").innerHTML = (vs.length ? `<div class="ytTit"><h3>Últimos vídeos</h3><a href="https://www.youtube.com/@ojarlos/videos" target="_blank" rel="noopener">Ver o canal ↗</a></div><div class="ytGrade">${vs.slice(0, 4).map(card).join("")}</div>` : "")
+      + (sh.length ? `<div class="ytTit"><h3>Shorts</h3><a href="https://www.youtube.com/@ojarlos/shorts" target="_blank" rel="noopener">Ver todos ↗</a></div><div class="ytGrade shorts">${sh.slice(0, 6).map(card).join("")}</div>` : "");
+  };
   const autoRecente = t => (auto?.recentes || []).find(r => norm(r.titulo) === norm(t));
   const comAuto = (g, a) => a ? {...g, progresso: a.progresso ?? g.progresso, horas: a.horas, conquistas: a.conquistas, plataforma: g.plataforma || a.plataforma, capa: g.capa || a.capa} : g;
   // jogos que a Steam/PSN dizem que você zerou: platina, 100% ou a conquista de fim da história escolhida no painel
@@ -660,9 +707,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       $("avatarRosto").classList.toggle("proprio", !!src);
     });
     $("rodape").textContent = `${nome} · ${new Date().getFullYear()}`;
-    $("status").classList.toggle("on", !!D.aoVivo);
-    $("statusTxt").textContent = D.aoVivo ? "Ao vivo agora" : "Offline agora";
-    const live = seguro(D.linkLive) || seguro((D.redes || [])[0]?.link);
+    const noAr = !!(D.aoVivo || YT?.aoVivo);
+    $("status").classList.toggle("on", noAr);
+    $("statusTxt").textContent = noAr ? "Ao vivo agora" : "Offline agora";
+    const live = (YT?.aoVivo && `https://www.youtube.com/watch?v=${YT.aoVivo.id}`) || seguro(D.linkLive) || seguro((D.redes || [])[0]?.link);
     if (live) Object.assign($("btnLive"), {href: live, target: "_blank", rel: "noopener"});
     let [g, ...outros] = D.jogandoAgora || [];
     const rec = auto?.recentes || [];
@@ -874,6 +922,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }
     render(dados);
     carregarComunidade();
+    carregarYT().then(y => { YT = y; desenharYT(); render(dados); });
     carregarCapasAuto().then(c => { CAPAS = c; if (Object.keys(c).length) { render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); } } });
     if (!fb) carregarSugs();
     if (fb) fb.quem(u => { const antes = usuario; usuario = u && !u.isAnonymous ? u : null; if (usuario && !antes) carregarSugs(); desenharAdmin(); });
@@ -946,7 +995,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       ${campo("a-linkLive", "Link do botão 'Assistir a live'", "url", d.linkLive)}
       ${campo("a-avatar", "Seu avatar (deixe vazio para usar o atual)", "img:avatar", d.avatar)}
       ${campo("a-fundo", "Imagem de fundo do site (deixe vazio para usar a atual; de preferência bem larga, com o lado esquerdo mais escuro)", "img:fundo", d.fundo)}
-      <label class="chk"><input id="a-aoVivo" type="checkbox"${d.aoVivo ? " checked" : ""}> Estou ao vivo agora</label>
+      <label class="chk"><input id="a-aoVivo" type="checkbox"${d.aoVivo ? " checked" : ""}> Estou ao vivo agora (fora do YouTube; no YouTube o site percebe sozinho)</label>
     </div></fieldset>`;
     const blocoLista = k => {
       const s = ESQ[k], itens = d[k] || [], [tf, sf] = s.c.filter(([, , t]) => !t).map(([f]) => f);
