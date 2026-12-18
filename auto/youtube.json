@@ -4,68 +4,12 @@
  "aoVivo": null,
  "videos": [
   {
-   "id": "CPbaBwJKPuE",
-   "titulo": "ULTRA Maratona de Resident - Do 0 ao Requiem",
-   "data": "2026-12-18T16:33:25Z",
-   "thumb": "https://i.ytimg.com/vi/CPbaBwJKPuE/maxresdefault.jpg",
-   "short": false,
-   "live": true
-  },
-  {
-   "id": "r0X1KcKmh_E",
-   "titulo": "Hades, mas é COOP e meus amigos me atrapalham",
-   "data": "2026-12-16T17:39:13Z",
-   "thumb": "https://i.ytimg.com/vi/r0X1KcKmh_E/maxresdefault.jpg",
-   "short": false,
-   "live": true
-  },
-  {
    "id": "Ngmk03OPOZk",
    "titulo": "A Noite ANTES da Mansão | A História COMPLETA de Resident Evil 0",
    "data": "2026-12-15T22:30:27Z",
    "thumb": "https://i.ytimg.com/vi/Ngmk03OPOZk/maxresdefault.jpg",
    "short": false,
    "live": false
-  },
-  {
-   "id": "1e0yIIUtmUc",
-   "titulo": "MEGA Maratona de Resident - Do 0 ao Requiem",
-   "data": "2026-12-15T16:33:09Z",
-   "thumb": "https://i.ytimg.com/vi/1e0yIIUtmUc/maxresdefault.jpg",
-   "short": false,
-   "live": true
-  },
-  {
-   "id": "xdWDCSGQG7s",
-   "titulo": "SUPER Maratona de Resident - Do 0 ao Requiem",
-   "data": "2026-12-14T17:17:15Z",
-   "thumb": "https://i.ytimg.com/vi/xdWDCSGQG7s/maxresdefault.jpg",
-   "short": false,
-   "live": true
-  },
-  {
-   "id": "OhDFMKhVx54",
-   "titulo": "Não sabia que esse jogo era tão bom...",
-   "data": "2026-12-13T16:22:48Z",
-   "thumb": "https://i.ytimg.com/vi/OhDFMKhVx54/maxresdefault.jpg",
-   "short": false,
-   "live": true
-  },
-  {
-   "id": "FAtjLNFAlCY",
-   "titulo": "MEU PRIMEIRO ZELDINHA!",
-   "data": "2026-12-11T16:47:46Z",
-   "thumb": "https://i.ytimg.com/vi/FAtjLNFAlCY/maxresdefault.jpg",
-   "short": false,
-   "live": true
-  },
-  {
-   "id": "SoIkqCySadE",
-   "titulo": "Assistindo ao Requiem Ganhar o GOTY - The Game Awards 2026",
-   "data": "2026-12-11T00:06:56Z",
-   "thumb": "https://i.ytimg.com/vi/SoIkqCySadE/maxresdefault.jpg",
-   "short": false,
-   "live": true
   }
  ],
  "shorts": [
