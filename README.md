@@ -96,6 +96,8 @@ Se quiser usar só uma plataforma, é só não criar os segredos da outra.
 
 **Jogos sem platina:** no painel, na caixa Steam e PlayStation, cada jogo recente tem uma lista "Fim da história". Escolha a conquista ou troféu que você ganha ao terminar a história e salve. Quando você ganhar, o jogo aparece como zerado pra confirmar.
 
+**Zerou a missão atual?** Se o jogo da missão atual for zerado (platina, 100% ou a conquista de fim da história), ele vai sozinho para "Missões cumpridas" e o primeiro da fila vira a missão atual. O site já mostra a troca na hora e, quando você abrir o painel, ela fica salva.
+
 ## Dicas
 
 - **Imagem dos jogos:** no painel, clique em **Enviar imagem** para mandar uma imagem do seu computador ou celular. O site reduz a imagem sozinho para o formato de capa e guarda no Firebase. Se preferir, cole o link de uma imagem.
