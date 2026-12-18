@@ -812,7 +812,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const b = e.target.closest("button[data-op]"); if (!b) return;
     ler();
     if (b.dataset.id) {
-      const z = (auto?.zerados || []).find(x => x.id === b.dataset.id);
+      const z = detectados(rasc).find(x => x.id === b.dataset.id);
       if (z && b.dataset.op === "zconf") (rasc.zerados = rasc.zerados || []).unshift({titulo: z.titulo, ano: z.ano, horas: z.horas, nota: "", capa: z.capa, auto: z.id});
       if (z && b.dataset.op === "zign") (rasc.ignorados = rasc.ignorados || []).push(z.id);
       sujo = true; aviso("Alterações não salvas.", false); desenharForm(); return;
@@ -833,7 +833,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       if (fb) await fb.salvar(rasc); else localStorage.setItem(CHAVE, JSON.stringify(rasc));
       dados = copia(rasc); render(dados); sujo = false;
       aviso(fb ? "Salvo! O site já está atualizado." : "Salvo neste navegador (modo de teste).", true);
-      rasc = copia(dados); await autoAvancar();
+      rasc = copia(dados); desenharForm(); await autoAvancar();
     } catch (e) { aviso("Não consegui salvar: " + (e.code || e.message || e), false); }
     $("adminSalvar").disabled = false;
   });
