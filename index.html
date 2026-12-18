@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jarlos ao vivo</title>
+<meta name="claude:search" content="Site pessoal de um streamer de jogos e mestre de RPG de super-heróis. Abre com uma ilustração em estilo anime de quatro heróis num terraço sob a chuva, olhando uma cidade à noite, e um avatar do streamer como super-herói. Mostra o jogo da live como missão atual, redes sociais, a fila de próximos jogos, os jogos zerados, as mesas de RPG e recomendações, cada um numa aba, além de um painel de admin para editar o conteúdo. Visual escuro e cinematográfico, em azul elétrico, vermelho e dourado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d18;--bg2:#0d1424;--ink:#eef2fb;--soft:#93a0bb;--blue:#4d8dff;--red:#ff4157;--gold:#f5b942;--teal:#2bb3a8;--line:rgba(140,170,255,.16);--panel:rgba(16,24,42,.72)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+img{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .5s ease both}@keyframes in{from{opacity:0;transform:translateY(10px)}}}
+.cut{clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.rot{font-weight:700;font-size:14px;color:var(--gold)}
+
+/* topo */
+header{position:fixed;inset:0 0 auto;z-index:9;background:linear-gradient(rgba(8,13,24,.92),rgba(8,13,24,.55));backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:68px;flex-wrap:wrap}
+.logo{font-family:"Bebas Neue",sans-serif;font-size:32px;line-height:1;margin-right:auto}
+.logo span{color:var(--red)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:10px 14px;color:var(--soft);font-weight:600;font-size:15px;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
+
+/* início */
+.hero{position:relative;min-height:max(640px,100vh);display:flex;align-items:center;background:#070b14 url(img/herois.jpg) 78% center/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.94) 0%,rgba(8,13,24,.75) 30%,rgba(8,13,24,0) 58%),linear-gradient(0deg,var(--bg) 0%,rgba(8,13,24,0) 28%)}
+.hero .wrap{position:relative;width:100%;padding-top:100px;padding-bottom:64px}
+.txt{max-width:540px}
+.eu{display:flex;align-items:center;gap:16px}
+.avatar{width:96px;height:96px;object-fit:cover;border:0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.cab.mestre{display:flex;align-items:center;gap:28px;max-width:960px}
+.cab.mestre h2{font-size:clamp(44px,6vw,80px)}
+.mestre img{width:clamp(110px,16vw,180px);aspect-ratio:1;object-fit:cover;object-position:50% 20%;flex:none}
+@media(max-width:560px){.cab.mestre{flex-direction:column;align-items:flex-start;gap:16px}.avatar{width:72px;height:72px}}
+.status{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--soft);padding:7px 14px;background:rgba(8,13,24,.6);border:1px solid var(--line);border-radius:999px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--soft)}
+.on{color:var(--ink)}.on i{background:var(--red);box-shadow:0 0 0 0 var(--red);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(255,65,87,0)}}
+h1{font-size:clamp(84px,13vw,176px);margin:18px 0 0;text-shadow:0 6px 40px rgba(0,0,0,.6)}
+.sub{font-weight:700;color:var(--gold);font-size:18px;margin:4px 0 14px}
+.bio{font-size:20px;color:#cfd7ea;margin:0 0 28px;max-width:30ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;font-family:"Bebas Neue",sans-serif;font-size:24px;letter-spacing:.03em;background:var(--red);color:#fff;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+
+.missao{margin-top:40px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:16px 20px;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);max-width:480px}
+.missao small{font-weight:700;font-size:13px;color:var(--blue)}
+.missao b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:30px;line-height:1;margin:2px 0}
+.missao p{margin:0;color:var(--soft);font-size:15px}
+.barra{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.barra div{flex:1;height:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#8fd0ff);box-shadow:0 0 10px var(--blue)}
+.extra{grid-column:1/-1;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
+.extra b{display:inline;font:600 14px Barlow,sans-serif;color:var(--ink)}
+
+.art{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:3/4;font-family:"Bebas Neue",sans-serif;font-size:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.art::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/6px 6px;mix-blend-mode:overlay}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.redes{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.redes .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px;padding-block:18px}
+.redes a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--soft);transition:color .2s}
+.redes a:hover{color:var(--ink)}
+.redes a::after{content:"↗";color:var(--red);font-size:13px}
+.redes .hor{margin-left:auto;color:var(--soft);font-size:15px}
+.redes .hor b{color:var(--ink);font-weight:600}
+
+/* abas internas */
+.pag{position:relative;padding:clamp(110px,12vw,150px) 0 80px;min-height:100vh;
+background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent 70%),radial-gradient(600px 400px at 100% 10%,rgba(255,65,87,.13),transparent 70%),var(--bg)}
+.pag::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:url(img/herois-pequena.jpg) 70% 30%/cover;opacity:.16;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+.pag .wrap{position:relative}
+.cab{margin-bottom:44px;max-width:640px}
+.cab h2{font-size:clamp(56px,8vw,96px);margin-top:6px}
+.cab p{color:var(--soft);margin:10px 0 0;font-size:18px}
+
+.fila{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fila li{display:grid;grid-template-columns:64px 60px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 22px 14px 18px;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.fila li:hover{transform:translateX(4px);border-color:rgba(140,170,255,.4)}
+.fila .n{font-family:"Bebas Neue",sans-serif;font-size:48px;line-height:1;color:rgba(238,242,251,.25);text-align:center}
+.fila li:first-child{border-color:var(--red);background:linear-gradient(90deg,rgba(255,65,87,.16),var(--panel) 60%)}
+.fila li:first-child .n{color:var(--red)}
+.fila .art{width:60px;font-size:22px}
+.fila b{display:block;font-size:20px;font-weight:700;line-height:1.25}
+.fila span{color:var(--soft);font-size:15px}
+.fila .prox{display:block;font-weight:700;font-size:13px;color:var(--red)}
+.tag{font-weight:700;font-size:13px;color:var(--ink);background:rgba(255,255,255,.08);padding:5px 12px}
+
+.stats{display:flex;flex-wrap:wrap;gap:16px 64px;margin-bottom:44px}
+.stats b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(56px,7vw,84px);line-height:.9}
+.stats div:nth-child(1) b{color:var(--gold)}.stats div:nth-child(2) b{color:var(--blue)}.stats div:nth-child(3) b{color:var(--red)}
+.stats span{color:var(--soft);font-size:15px;font-weight:500}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:28px 20px}
+.jogo .art{margin-bottom:12px;font-size:40px;transition:transform .25s}
+.jogo:hover .art{transform:translateY(-4px)}
+.jogo b{display:block;font-weight:700;line-height:1.25}
+.jogo span{color:var(--soft);font-size:14px}
+.jogo .nota{color:var(--gold);font-weight:700}
+
+.mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.mesa{display:flex;flex-direction:column;gap:10px;padding:26px;background:var(--panel);border:1px solid var(--line);position:relative;overflow:hidden}
+.mesa::before{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:var(--c);opacity:.18;filter:blur(30px)}
+.mesa .st{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;color:var(--c)}
+.mesa .st i{width:8px;height:8px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.mesa h3{font-size:40px}
+.mesa .sis{font-weight:600;font-size:15px;color:var(--ink)}
+.mesa .sis span{color:var(--soft);font-weight:500}
+.mesa p{margin:0;color:var(--soft);font-size:16px}
+.mesa .rod{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+.mesa .rod a{color:var(--gold);font-weight:700}
+
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.tab{min-height:44px;padding:0 20px;border:0;background:rgba(255,255,255,.06);color:var(--soft);font:600 15px Barlow,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.1)}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.ind{display:flex;flex-direction:column;gap:8px;padding:24px;background:var(--panel);border:1px solid var(--line)}
+.ind small{font-weight:700;font-size:13px;color:var(--c)}
+.ind h3{font-size:34px}
+.ind p{margin:0;color:var(--soft);font-size:16px}
+.ind a{margin-top:auto;padding-top:8px;color:var(--gold);font-weight:700}
+
+/* nome com "o" minúsculo */
+.pre{font-family:Barlow,sans-serif;font-weight:500;font-style:italic;text-transform:lowercase;font-size:.62em;color:var(--red);margin-right:.04em}
+.logo .pre{font-size:.75em}
+.vazio{color:var(--soft)}
+footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
+
+/* painel de admin */
+.adminTopo{display:flex;gap:12px;margin:-20px 0 28px}
+.bloco{border:1px solid var(--line);background:var(--panel);padding:20px 22px 22px;margin:0 0 24px}
+.bloco legend{font-family:"Bebas Neue",sans-serif;font-size:30px;padding:0 8px;margin-left:-8px}
+.bloco legend small{font:600 14px Barlow,sans-serif;color:var(--soft);margin-left:6px}
+.dica{color:var(--soft);font-size:15px;margin:0 0 12px}
+.campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 16px}
+.campo{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft);font-weight:500}
+.campo.largo{grid-column:1/-1}
+.campo input,.campo select,.campo textarea{font:16px Barlow,sans-serif;color:var(--ink);background:#060a13;border:1px solid var(--line);padding:10px 12px;min-height:44px;width:100%}
+.campo textarea{resize:vertical}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
+.chk{display:flex;align-items:center;gap:10px;font-weight:600;min-height:44px;align-self:end}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+.capaLinha{display:flex;gap:14px;align-items:center}
+.mini{flex:none;width:60px;aspect-ratio:3/4;background:#060a13;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:12px;text-align:center;color:var(--soft)}
+.mini img{width:100%;height:100%;object-fit:cover}
+.capaCtl{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.capaCtl input[type=text]{flex:1 1 220px}
+.up{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:600 15px Barlow,sans-serif;color:var(--ink);background:var(--blue);cursor:pointer}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.up:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.tira{min-height:44px;padding:0 14px;font:600 15px Barlow,sans-serif;color:var(--red);background:rgba(255,255,255,.07);border:0;cursor:pointer}
+.item{border-top:1px solid var(--line);padding:16px 0}
+.item:first-of-type{border-top:0;padding-top:4px}
+.acoes{display:flex;gap:8px;margin-top:10px}
+.acoes button,.add,.sair{min-height:44px;padding:0 16px;font:600 15px Barlow,sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:0;cursor:pointer}
+.acoes button:disabled{opacity:.35;cursor:default}
+.acoes .del{color:var(--red);margin-left:auto}
+.add{color:var(--gold);margin-top:6px}
+.adminBarra{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0;background:linear-gradient(transparent,var(--bg) 30%)}
+.adminBarra .btn{border:0;cursor:pointer}
+#adminAviso{margin-right:auto;font-weight:600;font-size:15px}
+#adminAviso.ok{color:var(--teal)}#adminAviso.erro{color:var(--gold)}
+footer{border-top:1px solid var(--line);background:var(--bg2)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px;color:var(--soft);font-size:14px}
+
+@media(max-width:760px){
+  .hero{display:block;min-height:0;background:var(--bg)}
+  .hero::before{display:none}
+  .hero .wrap{padding-top:0}
+  .banner{display:block;height:min(62vw,380px);margin:0 calc(-1 * max(4vw,16px)) -40px;background:url(img/herois-pequena.jpg) 72% center/cover;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent);margin-top:68px}
+  h1{margin-top:12px}
+  .redes .hor{margin-left:0;width:100%}
+}
+@media(min-width:761px){.banner{display:none}}
+@media(max-width:560px){header .wrap{gap:2px;padding-block:8px}nav{width:100%}.banner{margin-top:104px}.pag{padding-top:140px}.fila li{grid-template-columns:52px minmax(0,1fr);gap:12px;padding:12px}.fila .n{display:none}.fila .art{width:52px}.fila .tag{grid-column:2;justify-self:start}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a class="logo" href="#inicio" id="logo">JARLOS<span>.</span></a>
+  <nav aria-label="Seções" id="nav">
+    <a href="#inicio">Início</a><a href="#fila">Fila</a><a href="#zerados">Zerados</a><a href="#rpg">Mesas de RPG</a><a href="#recomendacoes">Recomendações</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="view" id="v-inicio">
+    <div class="hero"><div class="wrap">
+      <div class="banner" role="img" aria-label="Quatro super-heróis num terraço sob a chuva, olhando a cidade à noite"></div>
+      <div class="txt">
+        <div class="eu">
+          <img class="avatar cut" src="img/avatar-rosto.jpg" alt="Jarlos desenhado como super-herói, de headset e com um d20 dourado na mão">
+          <span class="status" id="status"><i></i><span id="statusTxt">Offline</span></span>
+        </div>
+        <h1 id="nome">Jarlos</h1>
+        <p class="sub">Streamer e mestre de RPG de supers</p>
+        <p class="bio" id="bio"></p>
+        <div class="btns">
+          <a class="btn cut" id="btnLive" href="#inicio">Assistir a live</a>
+          <a class="btn ghost cut" href="#fila">Próximos jogos</a>
+        </div>
+        <div class="missao cut" id="missao"></div>
+      </div>
+    </div></div>
+    <div class="redes"><div class="wrap">
+      <span class="rot">Redes</span>
+      <span id="redes" style="display:contents"></span>
+      <span class="hor">Lives: <b id="horario"></b></span>
+    </div></div>
+  </section>
+
+  <section class="view pag" id="v-fila" hidden><div class="wrap">
+    <div class="cab"><span class="rot">Fila de jogos</span><h2>Próximas missões</h2><p>Os jogos que vêm por aí na live, em ordem.</p></div>
+    <ol class="fila" id="listaFila"></ol>
+  </div></section>
+
+  <section class="view pag" id="v-zerados" hidden><div class="wrap">
+    <div class="cab"><span class="rot">Jogos zerados</span><h2>Missões cumpridas</h2><p>Cada jogo que chegou aos créditos finais.</p></div>
+    <div class="stats" id="stats"></div>
+    <div class="grade" id="listaZerados"></div>
+  </div></section>
+
+  <section class="view pag" id="v-rpg" hidden><div class="wrap">
+    <div class="cab mestre"><img class="cut" src="img/avatar.jpg" alt="Avatar de Jarlos como super-herói"><div><span class="rot">Mesas de RPG</span><h2>O quartel-general</h2><p>Campanhas de supers e outras que eu mestro ou jogo. As que estão recrutando têm vaga aberta.</p></div></div>
+    <div class="mesas" id="listaMesas"></div>
+  </div></section>
+
+  <section class="view pag" id="v-recomendacoes" hidden><div class="wrap">
+    <div class="cab"><span class="rot">Recomendações</span><h2>Arquivos secretos</h2><p>Animes, séries, livros e produtos que eu indico de verdade.</p></div>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Filtrar recomendações"></div>
+    <div class="recs" id="listaRecs"></div>
+  </div></section>
+  <section class="view pag" id="v-admin" hidden><div class="wrap">
+    <div class="cab"><span class="rot">Só para o Jarlos</span><h2>Painel de controle</h2><p id="adminModo">Carregando...</p></div>
+    <div class="adminTopo"><button type="button" class="btn cut" id="adminEntrar" hidden>Entrar com Google</button><button type="button" class="sair" id="adminSair" hidden>Sair</button></div>
+    <form id="adminForm" onsubmit="return false"></form>
+    <div class="adminBarra" id="adminBarra" hidden><span id="adminAviso" role="status"></span><button type="button" class="sair" id="adminDesfazer">Descartar</button><button type="button" class="btn cut" id="adminSalvar">Salvar alterações</button></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><span id="rodape">oJarlos</span><a href="#admin">Área do Jarlos</a></div></footer>
+
+<script src="dados.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const seguro = u => /^https?:\/\//i.test(String(u || "").trim()) ? String(u).trim() : "";
+  const imgSrc = v => /^data:image\/(jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(v) ? v : seguro(v);
+  const capas = {};
+  // capas enviadas pelo painel ficam no Firebase, uma por documento; carregadas depois do resto
+  const carregarCapas = async () => {
+    for (const el of document.querySelectorAll("img[data-capa]")) {
+      const id = el.dataset.capa;
+      if (!(id in capas)) capas[id] = fb ? fb.lerCapa(id).catch(() => "") : Promise.resolve("");
+      capas[id].then(d => { if (imgSrc(d)) el.src = d; else el.remove(); });
+    }
+  };
+  const hash = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
+  const paleta = [["#4d8dff","#0d1f4d"],["#ff4157","#3d0a18"],["#f5b942","#4a2a06"],["#2bb3a8","#062e33"],["#e0773a","#3a1606"],["#8f7bff","#1a1240"]];
+  const art = (j, label = true) => {
+    const [a, b] = paleta[hash(j.titulo) % paleta.length];
+    const bg = `radial-gradient(circle at 70% 20%,${a}cc,transparent 60%),linear-gradient(165deg,${a},${b} 75%)`;
+    const ini = String(j.titulo || "").split(/[\s:]+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("");
+    const c = String(j.capa || "").trim();
+    const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : "";
+    return `<div class="art cut" style="background:${bg}">${img || (label ? esc(ini) : "")}</div>`;
+  };
+  // "oJarlos": o "o" minúsculo fica com outra fonte, porque a fonte dos títulos só tem maiúsculas
+  const marca = n => { const m = String(n).match(/^([a-z]+)(.*)$/); return m ? `<span class="pre">${esc(m[1])}</span>${esc(m[2])}` : esc(n); };
+  const cls = s => /recrut/i.test(s) ? "rec" : /encerr/i.test(s) ? "enc" : "and";
+  const corSt = {rec: "var(--red)", and: "var(--blue)", enc: "var(--soft)"};
+  const ord = {rec: 0, and: 1, enc: 2};
+  const corCat = {"Animes": "var(--red)", "Séries": "var(--blue)", "Livros": "var(--gold)", "Produtos": "var(--teal)"};
+  let recs = [], atual = "Tudo";
+  try { atual = localStorage.getItem("jarlos-cat") || "Tudo"; } catch (e) {}
+
+  const desenharRecs = () => {
+    const cats = ["Tudo", ...new Set(recs.map(r => r.categoria))];
+    if (!cats.includes(atual)) atual = "Tudo";
+    $("tabs").innerHTML = cats.map(c => `<button class="tab cut" type="button" data-c="${esc(c)}" aria-pressed="${c === atual}">${esc(c)}</button>`).join("");
+    $("listaRecs").innerHTML = recs.filter(r => atual === "Tudo" || r.categoria === atual).map(r => `
+      <article class="ind cut" style="--c:${corCat[r.categoria] || "var(--gold)"}"><small>${esc(r.categoria)}</small><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p>${seguro(r.link) ? `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">Ver mais ↗</a>` : ""}</article>`).join("") || `<p class="vazio">Nada por aqui ainda.</p>`;
+  };
+
+  const render = D => {
+    const nome = D.nome || "oJarlos";
+    $("nome").innerHTML = marca(nome);
+    $("logo").innerHTML = `${marca(nome)}<span>.</span>`;
+    document.title = `${nome} ao vivo`;
+    $("bio").textContent = D.bio || "";
+    $("rodape").textContent = `${nome} · ${new Date().getFullYear()}`;
+    $("status").classList.toggle("on", !!D.aoVivo);
+    $("statusTxt").textContent = D.aoVivo ? "Ao vivo agora" : "Offline agora";
+    const live = seguro(D.linkLive) || seguro((D.redes || [])[0]?.link);
+    if (live) Object.assign($("btnLive"), {href: live, target: "_blank", rel: "noopener"});
+    const [g, ...outros] = D.jogandoAgora || [];
+    $("missao").hidden = !g;
+    if (g) {
+      const p = Math.max(0, Math.min(100, +g.progresso || 0));
+      $("missao").innerHTML = `${art(g)}<div><small>Missão atual${g.plataforma ? " · " + esc(g.plataforma) : ""}</small><b>${esc(g.titulo)}</b><p>${esc(g.nota)}</p>
+        <div class="barra"><div><i style="width:${p}%"></i></div>${p}%</div></div>
+        ${outros.length ? `<div class="extra">Também na live: ${outros.map(o => `<b>${esc(o.titulo)}</b>`).join(", ")}</div>` : ""}`;
+    }
+    $("redes").innerHTML = (D.redes || []).filter(r => seguro(r.link)).map(r => `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">${esc(r.nome)}</a>`).join("");
+    $("horario").textContent = D.horario || "A definir";
+
+    $("listaFila").innerHTML = (D.fila || []).map((j, i) => `
+      <li class="cut"><span class="n">${String(i + 1).padStart(2, "0")}</span>${art(j)}<div>${i ? "" : `<span class="prox">Próxima</span>`}<b>${esc(j.titulo)}</b><span>${esc(j.motivo)}</span></div>${j.plataforma ? `<span class="tag">${esc(j.plataforma)}</span>` : "<span></span>"}</li>`).join("") || `<p class="vazio">A fila está vazia.</p>`;
+
+    const z = D.zerados || [];
+    const ano = new Date().getFullYear();
+    const horas = z.reduce((s, j) => s + (+j.horas || 0), 0);
+    $("stats").innerHTML = [[z.length, "jogos zerados"], [horas.toLocaleString("pt-BR"), "horas de jogo"], [z.filter(j => +j.ano === ano).length, `zerados em ${ano}`]]
+      .map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+    $("listaZerados").innerHTML = z.map(j => `<div class="jogo">${art(j)}<b>${esc(j.titulo)}</b><span>${esc(j.ano)}${j.horas ? " · " + esc(j.horas) + "h" : ""}${j.nota !== "" && j.nota != null ? ` · <span class="nota">${esc(j.nota)}/10</span>` : ""}</span></div>`).join("");
+
+    $("listaMesas").innerHTML = [...(D.mesas || [])].sort((a, b) => ord[cls(a.status)] - ord[cls(b.status)]).map(m => `
+      <article class="mesa cut" style="--c:${corSt[cls(m.status)]}"><span class="st"><i></i>${esc(m.status)}</span>
+        <h3>${esc(m.nome)}</h3><span class="sis">${esc(m.sistema)} <span>· ${esc(m.papel)}</span></span><p>${esc(m.resumo)}</p>
+        <div class="rod"><span>${esc(m.quando)}</span>${seguro(m.link) ? `<a href="${esc(seguro(m.link))}" target="_blank" rel="noopener">${cls(m.status) === "rec" ? "Quero jogar" : "Ver mesa"}</a>` : cls(m.status) === "rec" ? `<span>${esc(m.vagas)} vagas</span>` : ""}</div>
+      </article>`).join("") || `<p class="vazio">Nenhuma mesa cadastrada ainda.</p>`;
+
+    recs = D.recomendacoes || [];
+    desenharRecs();
+    carregarCapas();
+  };
+
+  $("tabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    atual = b.dataset.c; try { localStorage.setItem("jarlos-cat", atual); } catch (e) {}
+    desenharRecs();
+  });
+
+  // ---------- dados: Firebase quando configurado, senão modo de teste ----------
+  const BASE = typeof DADOS !== "undefined" ? DADOS : {};
+  const CONF = typeof FIREBASE_CONFIG !== "undefined" ? FIREBASE_CONFIG : null;
+  const CHAVE = "jarlos-dados-teste";
+  const copia = o => JSON.parse(JSON.stringify(o));
+  let dados = copia(BASE);
+  var fb = null;
+
+  const carregarFirebase = async () => {
+    const b = "https://www.gstatic.com/firebasejs/11.0.2/";
+    const [app, fs, au] = await Promise.all([import(b + "firebase-app.js"), import(b + "firebase-firestore.js"), import(b + "firebase-auth.js")]);
+    const a = app.initializeApp(CONF), db = fs.getFirestore(a), auth = au.getAuth(a);
+    const ref = fs.doc(db, "site", "conteudo");
+    return {
+      ler: async () => { const s = await fs.getDoc(ref); return s.exists() ? s.data() : null; },
+      salvar: d => fs.setDoc(ref, d),
+      lerCapa: async id => { const s = await fs.getDoc(fs.doc(db, "capas", id)); return s.exists() ? s.data().d : ""; },
+      salvarCapa: (id, d) => fs.setDoc(fs.doc(db, "capas", id), {d}),
+      entrar: () => au.signInWithPopup(auth, new au.GoogleAuthProvider()),
+      sair: () => au.signOut(auth),
+      quem: cb => au.onAuthStateChanged(auth, cb)
+    };
+  };
+
+  const iniciar = async () => {
+    if (CONF) {
+      try { fb = await carregarFirebase(); const d = await fb.ler(); if (d) dados = {...copia(BASE), ...d}; }
+      catch (e) { console.warn("Firebase indisponível, usando dados.js", e); }
+    } else {
+      try { const s = localStorage.getItem(CHAVE); if (s) dados = {...dados, ...JSON.parse(s)}; } catch (e) {}
+    }
+    render(dados);
+    if (fb) fb.quem(u => { usuario = u; desenharAdmin(); });
+    desenharAdmin();
+  };
+
+  // ---------- painel de admin ----------
+  const ESQ = {
+    redes: {t: "Redes sociais", item: "rede", c: [["nome", "Nome (ex.: YouTube)"], ["usuario", "@ ou texto"], ["link", "Link", "url"]]},
+    jogandoAgora: {t: "Jogando agora", item: "jogo", dica: "O primeiro é a missão atual; os outros aparecem como 'também na live'.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["progresso", "Progresso (%)", "number"], ["nota", "Comentário curto"], ["capa", "Imagem do jogo", "img"]]},
+    fila: {t: "Fila de jogos", item: "jogo", dica: "Use as setas para mudar a ordem. O primeiro é o próximo.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["motivo", "Motivo (ex.: pedido do chat)"], ["capa", "Imagem do jogo", "img"]]},
+    zerados: {t: "Jogos zerados", item: "jogo", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo", "img"]]},
+    mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
+    recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
+  };
+  let usuario = null, rasc = null, sujo = false;
+
+  const campo = (id, rot, tipo, val) => {
+    const v = esc(val ?? "");
+    let ctl;
+    if (Array.isArray(tipo)) ctl = `<select id="${id}">${tipo.map(o => `<option${o === val ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+    else if (tipo === "img") {
+      const c = String(val || ""), prev = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : "<span>Sem imagem</span>";
+      return `<div class="campo largo capaCampo"><span>${esc(rot)}</span><div class="capaLinha"><div class="mini">${prev}</div>
+        <div class="capaCtl"><label class="up">Enviar imagem<input type="file" accept="image/*" data-capa-para="${id}"></label>
+        <input id="${id}" type="text" value="${/^(data|capa):/.test(c) ? "" : v}" placeholder="ou cole o link de uma imagem" data-dados="${/^(data|capa):/.test(c) ? esc(c) : ""}">
+        ${c ? `<button type="button" class="tira" data-tira="${id}">Tirar imagem</button>` : ""}</div></div></div>`;
+    }
+    else if (tipo === "area") ctl = `<textarea id="${id}" rows="3">${v}</textarea>`;
+    else ctl = `<input id="${id}" type="${tipo === "number" ? "number" : tipo === "url" ? "url" : "text"}" value="${v}"${tipo === "number" ? ' inputmode="decimal"' : ""}>`;
+    return `<label class="campo${tipo === "area" ? " largo" : ""}"><span>${esc(rot)}</span>${ctl}</label>`;
+  };
+
+  const desenharForm = () => {
+    const d = rasc;
+    const sobre = `<fieldset class="bloco cut"><legend>Sobre você</legend><div class="campos">
+      ${campo("a-nome", "Nome no site", "", d.nome)}
+      ${campo("a-horario", "Dias e horário das lives", "", d.horario)}
+      ${campo("a-bio", "Frase de apresentação", "area", d.bio)}
+      ${campo("a-linkLive", "Link do botão 'Assistir a live'", "url", d.linkLive)}
+      <label class="chk"><input id="a-aoVivo" type="checkbox"${d.aoVivo ? " checked" : ""}> Estou ao vivo agora</label>
+    </div></fieldset>`;
+    const listas = Object.entries(ESQ).map(([k, s]) => {
+      const itens = d[k] || [];
+      return `<fieldset class="bloco cut"><legend>${esc(s.t)} <small>${itens.length}</small></legend>${s.dica ? `<p class="dica">${esc(s.dica)}</p>` : ""}
+        ${itens.map((it, i) => `<div class="item">
+          <div class="campos">${s.c.map(([f, rot, tipo]) => campo(`a-${k}-${i}-${f}`, rot, tipo || "", it[f])).join("")}</div>
+          <div class="acoes"><button type="button" data-op="sobe" data-k="${k}" data-i="${i}" aria-label="Subir"${i ? "" : " disabled"}>↑</button><button type="button" data-op="desce" data-k="${k}" data-i="${i}" aria-label="Descer"${i < itens.length - 1 ? "" : " disabled"}>↓</button><button type="button" class="del" data-op="apaga" data-k="${k}" data-i="${i}">Remover</button></div>
+        </div>`).join("")}
+        <button type="button" class="add" data-op="add" data-k="${k}">+ Adicionar ${esc(s.item)}</button></fieldset>`;
+    }).join("");
+    $("adminForm").innerHTML = sobre + listas;
+    carregarCapas();
+  };
+
+  const desenharAdmin = () => {
+    const modo = $("adminModo"), barra = $("adminBarra");
+    if (CONF && !fb) { modo.textContent = "Não consegui conectar ao Firebase. Confira o arquivo firebase-config.js."; barra.hidden = true; $("adminForm").innerHTML = ""; return; }
+    if (fb && !usuario) {
+      modo.innerHTML = "Entre com a sua conta Google para editar o site.";
+      $("adminEntrar").hidden = false; $("adminSair").hidden = true; barra.hidden = true; $("adminForm").innerHTML = ""; return;
+    }
+    $("adminEntrar").hidden = true; $("adminSair").hidden = !fb;
+    modo.innerHTML = fb ? `Conectado como <b>${esc(usuario.email)}</b>. O que você salvar aparece para todo mundo.` : "<b>Modo de teste:</b> o painel ainda não está ligado ao Firebase, então o que você salvar fica só neste navegador. Serve para experimentar.";
+    barra.hidden = false;
+    if (!rasc) rasc = copia(dados);
+    if (!$("adminForm").childElementCount) desenharForm();
+  };
+
+  const ler = () => {
+    const d = rasc, g = id => $(id);
+    for (const f of ["nome", "horario", "bio", "linkLive"]) if (g("a-" + f)) d[f] = g("a-" + f).value.trim();
+    d.aoVivo = !!g("a-aoVivo")?.checked;
+    for (const [k, s] of Object.entries(ESQ)) (d[k] || []).forEach((it, i) => s.c.forEach(([f, , tipo]) => {
+      const el = g(`a-${k}-${i}-${f}`); if (!el) return;
+      it[f] = tipo === "number" ? (el.value === "" ? "" : +el.value) : tipo === "img" && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
+    }));
+  };
+
+  const aviso = (t, ok) => { const a = $("adminAviso"); a.textContent = t; a.className = ok ? "ok" : "erro"; };
+
+  // reduz a imagem para 360x480 (formato de capa) antes de guardar
+  const reduzir = file => new Promise((ok, erro) => {
+    const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => {
+      const W = 360, H = 480, c = document.createElement("canvas"); c.width = W; c.height = H;
+      const r = Math.max(W / im.width, H / im.height), w = im.width * r, h = im.height * r;
+      c.getContext("2d").drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.82));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); erro(new Error("Não consegui abrir essa imagem.")); };
+    im.src = url;
+  });
+  const mostrarMini = (id, d) => { const m = $(id)?.closest(".capaLinha")?.querySelector(".mini"); if (m) m.innerHTML = d ? `<img src="${esc(d)}" alt="">` : "<span>Sem imagem</span>"; };
+  $("adminForm").addEventListener("change", async e => {
+    const inp = e.target.closest("input[data-capa-para]"); if (!inp || !inp.files[0]) return;
+    const id = inp.dataset.capaPara, alvo = $(id);
+    try {
+      aviso("Preparando a imagem...", true);
+      const d = await reduzir(inp.files[0]);
+      if (fb) { const cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); await fb.salvarCapa(cid, d); capas[cid] = Promise.resolve(d); alvo.dataset.dados = "capa:" + cid; }
+      else alvo.dataset.dados = d;
+      alvo.value = ""; mostrarMini(id, d);
+      sujo = true; aviso("Imagem pronta. Clique em Salvar alterações.", false);
+    } catch (er) { aviso("Não consegui usar essa imagem: " + (er.code || er.message), false); }
+    inp.value = "";
+  });
+  $("adminForm").addEventListener("click", e => {
+    const b = e.target.closest("button[data-tira]"); if (!b) return;
+    const alvo = $(b.dataset.tira); alvo.value = ""; alvo.dataset.dados = ""; mostrarMini(b.dataset.tira, "");
+    sujo = true; aviso("Alterações não salvas.", false);
+  });
+  $("adminForm").addEventListener("input", () => { sujo = true; aviso("Alterações não salvas.", false); });
+  $("adminForm").addEventListener("click", e => {
+    const b = e.target.closest("button[data-op]"); if (!b) return;
+    ler();
+    const {op, k} = b.dataset, i = +b.dataset.i, L = rasc[k] = rasc[k] || [];
+    if (op === "add") L.push(Object.fromEntries(ESQ[k].c.map(([f, , t]) => [f, Array.isArray(t) ? t[0] : ""])));
+    if (op === "apaga") L.splice(i, 1);
+    if (op === "sobe" && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
+    if (op === "desce" && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
+    sujo = true; aviso("Alterações não salvas.", false);
+    desenharForm();
+    if (op === "add") { const it = $("adminForm").querySelectorAll(`[id^="a-${k}-${L.length - 1}-"]`)[0]; it?.focus(); }
+  });
+  $("adminSalvar").addEventListener("click", async () => {
+    ler();
+    $("adminSalvar").disabled = true; aviso("Salvando...", true);
+    try {
+      if (fb) await fb.salvar(rasc); else localStorage.setItem(CHAVE, JSON.stringify(rasc));
+      dados = copia(rasc); render(dados); sujo = false;
+      aviso(fb ? "Salvo! O site já está atualizado." : "Salvo neste navegador (modo de teste).", true);
+    } catch (e) { aviso("Não consegui salvar: " + (e.code || e.message || e), false); }
+    $("adminSalvar").disabled = false;
+  });
+  $("adminDesfazer").addEventListener("click", () => { rasc = copia(dados); sujo = false; desenharForm(); aviso("Alterações descartadas.", true); });
+  $("adminEntrar").addEventListener("click", async () => { try { await fb.entrar(); } catch (e) { aviso("Não consegui entrar: " + (e.code || e.message), false); } });
+  $("adminSair").addEventListener("click", () => fb.sair());
+  addEventListener("beforeunload", e => { if (sujo) e.preventDefault(); });
+
+  // guarda o rascunho se a página recarregar no meio da edição
+  window.claude?.hot?.snapshot?.(() => { if (rasc && $("adminForm").childElementCount) ler(); return {rasc, sujo}; });
+  const hot = window.claude?.hot;
+
+  // ---------- navegação por abas ----------
+  const views = ["inicio", "fila", "zerados", "rpg", "recomendacoes", "admin"];
+  const ir = () => {
+    const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
+    views.forEach(x => $("v-" + x).hidden = x !== v);
+    document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    scrollTo(0, 0);
+  };
+  addEventListener("hashchange", ir);
+  ir();
+  render(dados);
+  const boot = h => { if (h?.rasc) { rasc = h.rasc; sujo = !!h.sujo; } iniciar(); };
+  hot?.ready ? hot.ready(boot) : boot(hot?.data);
+  addEventListener("claude:export", e => e.detail.setRows("#listaRecs", recs.map(r => ({Categoria: r.categoria, Título: r.titulo, Texto: r.texto, Link: r.link || ""}))));
+}
+</script>
+</body>
