@@ -16,7 +16,8 @@ const DADOS = {
     { nome: "YouTube", usuario: "@ojarlos", link: "https://www.youtube.com/ojarlos" },
     { nome: "Instagram", usuario: "@ojarlos", link: "https://www.instagram.com/ojarlos/" },
     { nome: "TikTok", usuario: "@ojarlos", link: "https://www.tiktok.com/@ojarlos" },
-    { nome: "Discord", usuario: "Servidor da comunidade", link: "https://discord.gg/pG6Exa5JJB" }
+    { nome: "Discord", usuario: "Servidor da comunidade", link: "https://discord.gg/pG6Exa5JJB" },
+    { nome: "MesaQuest", usuario: "", link: "https://mesaquest.com.br/usuario/o-jarlos-mp5wnypy" }
   ],
 
   jogandoAgora: [
