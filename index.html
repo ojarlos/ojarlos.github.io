@@ -155,7 +155,7 @@ footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
 .chk input{width:20px;height:20px;accent-color:var(--red)}
 .capaLinha{display:flex;gap:14px;align-items:center}
 .mini{flex:none;width:107px;aspect-ratio:16/9;background:#060a13;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden;font-size:12px;text-align:center;color:var(--soft)}
-.mini img{width:100%;height:100%;object-fit:cover}
+.mini{position:relative}.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .capaCtl{flex:1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .capaCtl input[type=text]{flex:1 1 220px}
 .up{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font:600 15px Barlow,sans-serif;color:var(--ink);background:var(--blue);cursor:pointer}
@@ -165,6 +165,17 @@ footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
 .mini.avatar{width:60px;aspect-ratio:1}
 .mini.fundo{width:150px;aspect-ratio:21/9}
 .avatar.proprio{object-position:50% 18%}
+.corte{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(4,7,14,.82);backdrop-filter:blur(6px)}
+.corte .caixa{width:min(640px,100%);background:var(--bg2);border:1px solid var(--line);padding:22px}
+.corte h3{font-size:34px}
+.corte p{color:var(--soft);margin:6px 0 16px;font-size:15px}
+.palco{position:relative;overflow:hidden;width:100%;margin:0 auto;background:#000;cursor:grab;touch-action:none;outline:2px solid var(--gold);outline-offset:0}
+.palco:active{cursor:grabbing}
+.palco img{position:absolute;left:0;top:0;max-width:none;user-select:none;pointer-events:none;transform-origin:0 0}
+.zoom{display:flex;align-items:center;gap:12px;margin:16px 0;font-weight:600;color:var(--soft)}
+.zoom input{flex:1;accent-color:var(--red);height:44px}
+.corte .botoes{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
+.corte .btn{border:0;cursor:pointer}
 .item{border-top:1px solid var(--line);padding:16px 0}
 .item:first-of-type{border-top:0;padding-top:4px}
 .acoes{display:flex;gap:8px;margin-top:10px}
@@ -254,6 +265,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="adminBarra" id="adminBarra" hidden><span id="adminAviso" role="status"></span><button type="button" class="sair" id="adminDesfazer">Descartar</button><button type="button" class="btn cut" id="adminSalvar">Salvar alterações</button></div>
   </div></section>
 </main>
+
+<div class="corte" id="corte" hidden role="dialog" aria-modal="true" aria-labelledby="corteTit">
+  <div class="caixa cut">
+    <h3 id="corteTit">Ajustar imagem</h3>
+    <p>Arraste a imagem para escolher a parte que aparece. Use o zoom para aproximar.</p>
+    <div class="palco" id="palco" tabindex="0" aria-label="Área de recorte"><img id="corteImg" alt="" draggable="false"></div>
+    <label class="zoom">Zoom <input type="range" id="corteZoom" min="1" max="4" step="0.01" value="1"></label>
+    <div class="botoes"><button type="button" class="sair" id="corteCancelar">Cancelar</button><button type="button" class="btn cut" id="corteOk">Usar este recorte</button></div>
+  </div>
+</div>
 
 <footer><div class="wrap"><span id="rodape">oJarlos</span><a href="#admin">Área do Jarlos</a></div></footer>
 
@@ -480,24 +501,63 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
   const aviso = (t, ok) => { const a = $("adminAviso"); a.textContent = t; a.className = ok ? "ok" : "erro"; };
 
-  // reduz a imagem antes de guardar: capa 960x540 e avatar 600x600 (cortados no centro), fundo até 1920 de largura
+  // capa 960x540 e avatar 600x600: você escolhe o recorte; fundo: só reduz até 1920 de largura
   const FORMATOS = {capa: {w: 960, h: 540}, avatar: {w: 600, h: 600}, fundo: {max: 1920}};
-  const reduzir = (file, formato) => new Promise((ok, erro) => {
-    const im = new Image(), url = URL.createObjectURL(file), F = FORMATOS[formato] || FORMATOS.capa;
-    im.onload = () => {
-      const c = document.createElement("canvas"), x = c.getContext("2d");
-      if (F.max) { const r = Math.min(1, F.max / im.width); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); x.drawImage(im, 0, 0, c.width, c.height); }
-      else { c.width = F.w; c.height = F.h; const r = Math.max(F.w / im.width, F.h / im.height), w = im.width * r, h = im.height * r; x.drawImage(im, (F.w - w) / 2, (F.h - h) / 2, w, h); }
-      URL.revokeObjectURL(url);
-      // cada imagem precisa caber no limite do Firebase (cerca de 380 mil caracteres)
-      let q = 0.85, d = c.toDataURL("image/jpeg", q);
-      while (d.length > 380000 && q > 0.4) { q -= 0.08; d = c.toDataURL("image/jpeg", q); }
-      if (d.length > 380000) { const k = c.width * 0.75 / c.width, c2 = document.createElement("canvas"); c2.width = Math.round(c.width * k); c2.height = Math.round(c.height * k); c2.getContext("2d").drawImage(c, 0, 0, c2.width, c2.height); d = c2.toDataURL("image/jpeg", 0.7); }
-      ok(d);
-    };
+  const abrir = file => new Promise((ok, erro) => {
+    const im = new Image(), url = URL.createObjectURL(file);
+    im.onload = () => ok(im);
     im.onerror = () => { URL.revokeObjectURL(url); erro(new Error("Não consegui abrir essa imagem.")); };
     im.src = url;
   });
+
+  // janela de recorte: arraste para posicionar, use o zoom para aproximar
+  const recortar = (im, F) => new Promise(fim => {
+    const box = $("corte"), palco = $("palco"), img = $("corteImg"), zoom = $("corteZoom");
+    palco.style.aspectRatio = `${F.w} / ${F.h}`;
+    palco.style.width = `min(100%, calc(60vh * ${F.w / F.h}))`;
+    img.src = im.src; zoom.value = 1; box.hidden = false;
+    let z = 1, x = 0, y = 0, base = 1, arr = null;
+    const medir = () => { const W = palco.clientWidth, H = palco.clientHeight; base = Math.max(W / im.width, H / im.height); return [W, H]; };
+    const prender = () => { const [W, H] = medir(), k = base * z; x = Math.min(0, Math.max(W - im.width * k, x)); y = Math.min(0, Math.max(H - im.height * k, y)); };
+    const pintar = () => { prender(); const k = base * z; img.style.width = im.width * k + "px"; img.style.height = im.height * k + "px"; img.style.transform = `translate(${x}px,${y}px)`; };
+    const centro = () => { const [W, H] = medir(); x = (W - im.width * base) / 2; y = (H - im.height * base) / 2; pintar(); };
+    const zoomPara = (nz, cx, cy) => { const [W, H] = medir(); cx ??= W / 2; cy ??= H / 2; const k0 = base * z; nz = Math.min(4, Math.max(1, nz)); const k1 = base * nz; x = cx - (cx - x) * k1 / k0; y = cy - (cy - y) * k1 / k0; z = nz; zoom.value = z; pintar(); };
+    requestAnimationFrame(centro);
+    const down = e => { arr = {px: e.clientX, py: e.clientY, x, y}; palco.setPointerCapture(e.pointerId); };
+    const move = e => { if (!arr) return; x = arr.x + e.clientX - arr.px; y = arr.y + e.clientY - arr.py; pintar(); };
+    const up = () => { arr = null; };
+    const roda = e => { e.preventDefault(); const r = palco.getBoundingClientRect(); zoomPara(z * (e.deltaY < 0 ? 1.1 : 0.9), e.clientX - r.left, e.clientY - r.top); };
+    const tecla = e => { if (e.key === "Escape") sair(null); const d = {ArrowLeft: [10, 0], ArrowRight: [-10, 0], ArrowUp: [0, 10], ArrowDown: [0, -10]}[e.key]; if (d && e.target === palco) { e.preventDefault(); x += d[0]; y += d[1]; pintar(); } };
+    const zin = () => zoomPara(+zoom.value);
+    const ok = () => {
+      const k = base * z, c = document.createElement("canvas"); c.width = F.w; c.height = F.h;
+      c.getContext("2d").drawImage(im, -x / k, -y / k, palco.clientWidth / k, palco.clientHeight / k, 0, 0, F.w, F.h);
+      sair(c);
+    };
+    const sair = v => {
+      box.hidden = true;
+      palco.removeEventListener("pointerdown", down); palco.removeEventListener("pointermove", move); palco.removeEventListener("pointerup", up); palco.removeEventListener("wheel", roda);
+      removeEventListener("keydown", tecla); zoom.removeEventListener("input", zin); $("corteOk").onclick = $("corteCancelar").onclick = null;
+      fim(v);
+    };
+    palco.addEventListener("pointerdown", down); palco.addEventListener("pointermove", move); palco.addEventListener("pointerup", up); palco.addEventListener("wheel", roda, {passive: false});
+    addEventListener("keydown", tecla); zoom.addEventListener("input", zin);
+    $("corteOk").onclick = ok; $("corteCancelar").onclick = () => sair(null);
+    palco.focus();
+  });
+
+  const reduzir = async (file, formato) => {
+    const F = FORMATOS[formato] || FORMATOS.capa, im = await abrir(file);
+    let c;
+    if (F.max) { c = document.createElement("canvas"); const r = Math.min(1, F.max / im.width); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); }
+    else { c = await recortar(im, F); if (!c) { URL.revokeObjectURL(im.src); return null; } }
+    URL.revokeObjectURL(im.src);
+    // cada imagem precisa caber no limite do Firebase (cerca de 380 mil caracteres)
+    let q = 0.85, d = c.toDataURL("image/jpeg", q);
+    while (d.length > 380000 && q > 0.4) { q -= 0.08; d = c.toDataURL("image/jpeg", q); }
+    if (d.length > 380000) { const c2 = document.createElement("canvas"); c2.width = Math.round(c.width * 0.75); c2.height = Math.round(c.height * 0.75); c2.getContext("2d").drawImage(c, 0, 0, c2.width, c2.height); d = c2.toDataURL("image/jpeg", 0.7); }
+    return d;
+  };
   const mostrarMini = (id, d) => { const m = $(id)?.closest(".capaLinha")?.querySelector(".mini"); if (m) m.innerHTML = d ? `<img src="${esc(d)}" alt="">` : "<span>Sem imagem</span>"; };
   $("adminForm").addEventListener("change", async e => {
     const inp = e.target.closest("input[data-capa-para]"); if (!inp || !inp.files[0]) return;
@@ -505,6 +565,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     try {
       aviso("Preparando a imagem...", true);
       const d = await reduzir(inp.files[0], inp.dataset.formato);
+      if (!d) { aviso("Envio cancelado.", true); inp.value = ""; return; }
       if (fb) { const cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); await fb.salvarCapa(cid, d); capas[cid] = Promise.resolve(d); alvo.dataset.dados = "capa:" + cid; }
       else alvo.dataset.dados = d;
       alvo.value = ""; mostrarMini(id, d);
