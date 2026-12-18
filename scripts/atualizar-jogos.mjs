@@ -32,7 +32,7 @@ async function steam(prev, finais) {
     const u = new URL("https://api.steampowered.com/" + caminho);
     for (const [k, v] of Object.entries({key: KEY, format: "json", ...params})) u.searchParams.set(k, v);
     const r = await fetch(u);
-    if (r.status === 400 || r.status === 403) return {erroHttp: r.status, ...(await r.json().catch(() => ({})))};
+    if (r.status === 400 || r.status === 403 || (r.status >= 500 && caminho.includes("GetPlayerAchievements"))) return {erroHttp: r.status, ...(await r.json().catch(() => ({})))};
     if (!r.ok) throw new Error(`Steam respondeu ${r.status} em ${caminho}`);
     return r.json();
   };
@@ -51,7 +51,9 @@ async function steam(prev, finais) {
   if (!jogos) throw new Error("A Steam não mostrou seus jogos. Em Privacidade do perfil, deixe 'Detalhes do jogo' como Público.");
 
   const conquistas = async appid => {
-    const r = await api("ISteamUserStats/GetPlayerAchievements/v1/", {steamid, appid});
+    let r;
+    try { r = await api("ISteamUserStats/GetPlayerAchievements/v1/", {steamid, appid, l: "brazilian"}); }
+    catch (e) { console.warn(`Conquistas do jogo ${appid} indisponíveis: ${e.message}`); return null; }
     const lista = r.playerstats?.achievements;
     if (!r.playerstats?.success || !lista?.length) return null; // jogo sem conquistas
     return lista;
@@ -70,13 +72,14 @@ async function steam(prev, finais) {
   for (const j of jogos.filter(j => recente(j.rtime_last_played * 1000)).sort((a, b) => b.rtime_last_played - a.rtime_last_played).slice(0, MAX_RECENTES)) {
     const l = await conquistas(j.appid);
     const ganhas = l ? l.filter(a => a.achieved).length : 0;
-    recentes.push({...base(j), progresso: l ? pct(ganhas, l.length) : null, conquistas: l ? `${ganhas}/${l.length}` : "", ultimaVez: new Date(j.rtime_last_played * 1000).toISOString()});
+    recentes.push({...base(j), progresso: l ? pct(ganhas, l.length) : null, conquistas: l ? `${ganhas}/${l.length}` : "", ultimaVez: new Date(j.rtime_last_played * 1000).toISOString(),
+      lista: l ? l.map(a => ({id: a.apiname, nome: a.name || a.apiname, ok: !!a.achieved})) : []});
   }
 
   // zerados: 100% das conquistas ou a conquista final marcada em auto/finais.json.
   // Na primeira vez olha a biblioteca toda (jogos com 1h ou mais); depois só o que foi jogado desde a última busca.
   const desde = prev.steamVarrido ? Date.parse(prev.atualizado || 0) - 864e5 : 0;
-  const finalDe = Object.fromEntries(finais.filter(f => f.id?.startsWith("steam:")).map(f => [f.id, f.conquista]));
+  const finalDe = finais;
   const zerados = [];
   for (const j of jogos.filter(j => j.playtime_forever >= 60 && (j.rtime_last_played * 1000 >= desde || finalDe["steam:" + j.appid]))) {
     const l = await conquistas(j.appid);
@@ -136,23 +139,34 @@ async function psn(prev, finais) {
     if (!t) {
       try { t = (await P.getUserTrophiesForSpecificTitle(auth, "me", {npTitleIds: g.titleId})).titles?.[0]?.trophyTitles?.[0]; } catch {}
     }
+    // lista de troféus (em português) para escolher o de fim da história no painel
+    let lista = [];
+    if (t && !(t.definedTrophies?.platinum && t.earnedTrophies?.platinum)) {
+      try {
+        const opt = {npServiceName: t.npServiceName, headerOverrides: {"Accept-Language": "pt-BR"}};
+        const [nomes, meus] = await Promise.all([P.getTitleTrophies(auth, t.npCommunicationId, "all", opt), P.getUserTrophiesEarnedForTitle(auth, "me", t.npCommunicationId, "all", opt)]);
+        const ganhou = new Set((meus.trophies || []).filter(x => x.earned).map(x => x.trophyId));
+        lista = (nomes.trophies || []).filter(x => x.trophyType !== "platinum").map(x => ({id: String(x.trophyId), nome: x.trophyName, ok: ganhou.has(x.trophyId)}));
+      } catch (e) { console.warn(`Troféus de ${g.name} indisponíveis: ${e.message}`); }
+    }
     const def = t ? Object.values(t.definedTrophies || {}).reduce((s, n) => s + n, 0) : 0;
     const ganhos = t ? Object.values(t.earnedTrophies || {}).reduce((s, n) => s + n, 0) : 0;
     recentes.push({
       id: "psn:" + (t?.npCommunicationId || g.titleId),
       titulo: g.localizedName || g.name,
-      plataforma: plataforma(g),
+      plataforma: /^PS\d/.test(plataforma(g)) ? plataforma(g) : t ? plataforma(t) : "PS",
       horas: horasIso(g.playDuration),
       progresso: t ? t.progress : null,
       conquistas: t ? `${ganhos}/${def}` : "",
       ultimaVez: g.lastPlayedDateTime,
-      capa: capaDe(g)
+      capa: capaDe(g),
+      lista
     });
   }
 
   // zerados: platina, 100% em jogos sem platina, ou o troféu final marcado em auto/finais.json
   const jaTinha = new Map((prev.zerados || []).map(z => [z.id, z]));
-  const finalDe = Object.fromEntries(finais.filter(f => f.id?.startsWith("psn:")).map(f => [f.id, f.conquista]));
+  const finalDe = finais;
   const zerados = [];
   for (const t of trofeus) {
     const id = "psn:" + t.npCommunicationId;
@@ -183,7 +197,18 @@ async function psn(prev, finais) {
 
 // ---------------------------------------------------------------- junta tudo
 const prev = await lerJson(ARQ, {});
-const finais = (await lerJson(FINAIS, {finais: []})).finais || [];
+// conquista de fim da história por jogo: escolhida no painel (Firestore, leitura pública) ou em auto/finais.json
+const finais = Object.fromEntries(((await lerJson(FINAIS, {finais: []})).finais || []).map(f => [f.id, String(f.conquista)]));
+try {
+  const conf = await readFile(AQUI + "firebase-config.js", "utf8");
+  const proj = conf.match(/^\s*projectId:\s*"([^"]+)"/m)?.[1];
+  if (proj) {
+    const r = await fetch(`https://firestore.googleapis.com/v1/projects/${proj}/databases/(default)/documents/site/conteudo`);
+    const campos = (await r.json()).fields?.finais?.mapValue?.fields || {};
+    for (const [id, v] of Object.entries(campos)) { const c = v.stringValue ?? v.integerValue; if (c != null && c !== "") finais[id] = String(c); }
+  }
+} catch (e) { console.warn("Não consegui ler as conquistas finais do painel:", e.message); }
+console.log("Conquistas finais marcadas:", Object.keys(finais).length);
 const erros = [];
 const fontes = {steam, psn};
 const res = {};

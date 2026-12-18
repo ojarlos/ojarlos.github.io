@@ -365,7 +365,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const bg = `radial-gradient(circle at 70% 20%,${a}cc,transparent 60%),linear-gradient(165deg,${a},${b} 75%)`;
     const ini = String(j.titulo || "").split(/[\s:]+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("");
     const c = String(j.capa || "").trim();
-    const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : "";
+    const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="" onerror="this.remove()">` : "";
     return `<div class="art cut" style="background:${bg}">${img || (label ? esc(ini) : "")}</div>`;
   };
   // "oJarlos": o "o" minúsculo fica com outra fonte, porque a fonte dos títulos só tem maiúsculas
@@ -538,6 +538,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     return `<label class="campo${tipo === "area" ? " largo" : ""}"><span>${esc(rot)}</span>${ctl}</label>`;
   };
 
+  // conquista/troféu de fim da história, para jogos sem platina: escolhida aqui, lida pela tarefa automática
+  const finaisHtml = d => {
+    const zer = new Set((auto?.zerados || []).map(z => z.id));
+    const jogos = (auto?.recentes || []).filter(r => r.lista?.length && !zer.has(r.id));
+    if (!jogos.length) return "";
+    return `<p class="dica" style="margin-top:16px"><b>Fim da história:</b> escolha a conquista ou troféu que você ganha ao terminar a história. Quando ganhar, o jogo aparece aqui como zerado pra confirmar (a busca roda a cada 3 horas). ✓ = você já tem.</p>
+      <div class="campos">${jogos.map((r, i) => `<label class="campo"><span>${esc(r.titulo)} · ${esc(r.plataforma)}</span><select id="a-final-${i}" data-final-id="${esc(r.id)}">
+        <option value="">Só platina ou 100%</option>${r.lista.map(c => `<option value="${esc(c.id)}"${String(d.finais?.[r.id] ?? "") === String(c.id) ? " selected" : ""}>${c.ok ? "✓ " : ""}${esc(c.nome)}</option>`).join("")}
+      </select></label>`).join("")}</div>`;
+  };
+
   const desenharForm = () => {
     const d = rasc;
     const sobre = `<fieldset class="bloco cut"><legend>Sobre você</legend><div class="campos">
@@ -563,6 +574,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <p class="autoInfo">${quando ? `Última atualização: <b>${esc(quando)}</b>. O site busca sozinho a cada 3 horas.` : "Ainda não rodou. Falta colocar as chaves da Steam e da PlayStation no GitHub (veja o LEIA-ME)."}</p>
       ${(auto?.erros || []).map(e => `<p class="autoInfo erro">${e.fonte === "psn" ? "PlayStation" : "Steam"}: ${esc(e.msg)}</p>`).join("")}
       <label class="chk"><input id="a-jogandoAuto" type="checkbox"${d.jogandoAuto ? " checked" : ""}> Missão atual automática: mostrar o último jogo que abri na Steam ou no PlayStation</label>
+      ${finaisHtml(d)}
       ${pend.length ? `<p class="dica" style="margin-top:16px">Jogos que parecem zerados (platina, 100% ou conquista final). Confirme para aparecer em "Missões cumpridas", depois é só salvar.</p>` : ""}
       ${pend.map(z => `<div class="detect">${art(z)}<div><b>${esc(z.titulo)}</b><span>${esc(z.plataforma)} · ${esc(z.ano)}${z.horas ? " · " + esc(z.horas) + "h" : ""} · <span class="ok">${esc(z.motivo)}</span></span></div>
         <div class="acoes"><button type="button" data-op="zconf" data-id="${esc(z.id)}">Confirmar</button><button type="button" class="del" data-op="zign" data-id="${esc(z.id)}">Não zerei</button></div></div>`).join("")}
@@ -591,6 +603,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     for (const f of ["avatar", "fundo"]) { const el = g("a-" + f); if (el) d[f] = el.value.trim() || el.dataset.dados || ""; }
     d.aoVivo = !!g("a-aoVivo")?.checked;
     if (g("a-jogandoAuto")) d.jogandoAuto = g("a-jogandoAuto").checked;
+    document.querySelectorAll("#adminForm select[data-final-id]").forEach(el => { d.finais = d.finais || {}; if (el.value) d.finais[el.dataset.finalId] = el.value; else delete d.finais[el.dataset.finalId]; });
     for (const [k, s] of Object.entries(ESQ)) (d[k] || []).forEach((it, i) => s.c.forEach(([f, , tipo]) => {
       const el = g(`a-${k}-${i}-${f}`); if (!el) return;
       it[f] = tipo === "number" ? (el.value === "" ? "" : +el.value) : String(tipo).startsWith("img") && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
