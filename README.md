@@ -59,6 +59,43 @@ Pronto: entre em `https://SEU-USUARIO.github.io/#admin`, clique em **Entrar com 
 
 ---
 
+## Parte 3: jogos automáticos (Steam e PlayStation)
+
+Uma tarefa do GitHub roda a cada 3 horas, busca seus jogos recentes, horas e conquistas/troféus, e grava em `auto/jogos.json`. O site lê esse arquivo sozinho. Suas chaves ficam guardadas como segredo no GitHub e ninguém vê.
+
+**O que aparece no site**
+- Na missão atual: a % de conquistas/troféus, quantos você pegou e as horas jogadas (quando o nome bate com um jogo da Steam ou PlayStation).
+- "Jogou recentemente": os outros jogos que você abriu nas últimas 2 semanas.
+- No painel, a caixa **Steam e PlayStation** mostra os jogos que parecem zerados (platina, 100% ou conquista final). Clique em **Confirmar** ou **Não zerei** e depois em **Salvar alterações**.
+- Também no painel: marque **Missão atual automática** para o site mostrar sozinho o último jogo que você abriu.
+
+**Passo 1: chave da Steam**
+1. Entre em https://steamcommunity.com/dev/apikey (logado na Steam).
+2. Em "Domain Name" escreva `ojarlos.github.io`, aceite os termos e clique em Register.
+3. Copie a chave (Key) que aparecer.
+
+**Passo 2: seu perfil Steam**
+1. Abra seu perfil na Steam e copie o endereço. Se for `steamcommunity.com/id/NOME`, use só o NOME. Se for `steamcommunity.com/profiles/7656...`, use o número.
+2. No perfil: Editar perfil > Configurações de privacidade. Deixe **Meu perfil** e **Detalhes do jogo** como **Público**, e desmarque "Sempre manter o tempo de jogo total privado".
+
+**Passo 3: código da PlayStation (NPSSO)**
+1. Entre em https://www.playstation.com e faça login.
+2. Na mesma janela, abra https://ca.account.sony.com/api/v1/ssocookie
+3. Aparece algo como `{"npsso":"abc123..."}`. Copie só o código entre aspas depois de `npsso` (64 letras e números).
+4. Esse código vence em uns 2 meses. Quando vencer, o painel mostra um aviso em vermelho e o GitHub te manda um e-mail. Aí é só repetir este passo e trocar o segredo.
+
+**Passo 4: colocar no GitHub**
+1. No repositório, vá em **Settings > Secrets and variables > Actions > New repository secret**.
+2. Crie três segredos, com estes nomes exatos:
+   - `STEAM_API_KEY`: a chave do passo 1
+   - `STEAM_ID`: o nome ou número do passo 2
+   - `PSN_NPSSO`: o código do passo 3
+3. Vá na aba **Actions**, clique em **Atualizar jogos (Steam e PlayStation)** > **Run workflow** para rodar na hora. Depois disso ele roda sozinho.
+
+Se quiser usar só uma plataforma, é só não criar os segredos da outra.
+
+**Jogos sem platina:** dá pra marcar uma conquista ou troféu de fim de história como "zerado" em `auto/finais.json`. Peça ao Claude que ele preenche.
+
 ## Dicas
 
 - **Imagem dos jogos:** no painel, clique em **Enviar imagem** para mandar uma imagem do seu computador ou celular. O site reduz a imagem sozinho para o formato de capa e guarda no Firebase. Se preferir, cole o link de uma imagem.

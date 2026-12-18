@@ -1,0 +1,51 @@
+name: Atualizar jogos (Steam e PlayStation)
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # a cada 3 horas
+  workflow_dispatch:          # botão "Run workflow" para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-jogos
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependências
+        working-directory: scripts
+        run: npm ci --no-audit --no-fund
+
+      - name: Buscar dados
+        id: buscar
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          STEAM_ID: ${{ secrets.STEAM_ID }}
+          PSN_NPSSO: ${{ secrets.PSN_NPSSO }}
+        run: node scripts/atualizar-jogos.mjs || echo "falhou=1" >> "$GITHUB_OUTPUT"
+
+      - name: Salvar no site
+        run: |
+          if git diff --quiet -- auto/jogos.json; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto/jogos.json
+          git commit -m "Atualiza jogos da Steam e PlayStation"
+          git push
+
+      - name: Avisar se algo deu errado
+        if: steps.buscar.outputs.falhou == '1'
+        run: |
+          echo "::error::Uma das plataformas falhou. Veja o passo 'Buscar dados' e o aviso no painel do site."
+          exit 1

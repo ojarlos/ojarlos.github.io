@@ -80,6 +80,14 @@ h1{font-size:clamp(84px,13vw,176px);margin:18px 0 0;text-shadow:0 6px 40px rgba(
 .barra i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),#8fd0ff);box-shadow:0 0 10px var(--blue)}
 .extra{grid-column:1/-1;font-size:14px;color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
 .extra b{display:inline;font:600 14px Barlow,sans-serif;color:var(--ink)}
+.extra+.extra{border-top:0;padding-top:0;margin-top:-8px}
+.autoInfo{color:var(--soft);font-size:15px;margin:0 0 12px}
+.autoInfo.erro{color:var(--red);font-weight:600}
+.detect{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.detect b{display:block}.detect span{color:var(--soft);font-size:14px}
+.detect .acoes{display:flex;gap:8px}
+.detect .ok{color:var(--gold)}
+@media(max-width:560px){.detect{grid-template-columns:90px minmax(0,1fr)}.detect .acoes{grid-column:1/-1}}
 
 .art{position:relative;overflow:hidden;display:grid;place-items:center;aspect-ratio:16/9;font-family:"Bebas Neue",sans-serif;font-size:28px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
 .art::after{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/6px 6px;mix-blend-mode:overlay}
@@ -367,6 +375,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const ord = {rec: 0, and: 1, enc: 2};
   const corCat = {"Animes": "var(--red)", "Séries": "var(--blue)", "Livros": "var(--gold)", "Produtos": "var(--teal)"};
   let recs = [], atual = "Tudo";
+  // dados automáticos (Steam e PlayStation), gerados a cada 3 horas pela tarefa do GitHub
+  let auto = null;
+  const norm = t => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const carregarAuto = async () => {
+    for (const u of ["https://raw.githubusercontent.com/ojarlos/ojarlos.github.io/main/auto/jogos.json", "auto/jogos.json"]) {
+      try { const r = await fetch(u, {cache: "no-store"}); if (r.ok) return await r.json(); } catch (e) {}
+    }
+    return null;
+  };
+  const autoRecente = t => (auto?.recentes || []).find(r => norm(r.titulo) === norm(t));
+  const comAuto = (g, a) => a ? {...g, progresso: a.progresso ?? g.progresso, horas: a.horas, conquistas: a.conquistas, plataforma: g.plataforma || a.plataforma, capa: g.capa || a.capa} : g;
+  const pendentes = D => {
+    const ign = new Set(D.ignorados || []), conf = D.zerados || [];
+    return (auto?.zerados || []).filter(z => !ign.has(z.id) && !conf.some(c => c.auto === z.id || norm(c.titulo) === norm(z.titulo)));
+  };
   try { atual = localStorage.getItem("jarlos-cat") || "Tudo"; } catch (e) {}
 
   const desenharRecs = () => {
@@ -397,13 +420,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     $("statusTxt").textContent = D.aoVivo ? "Ao vivo agora" : "Offline agora";
     const live = seguro(D.linkLive) || seguro((D.redes || [])[0]?.link);
     if (live) Object.assign($("btnLive"), {href: live, target: "_blank", rel: "noopener"});
-    const [g, ...outros] = D.jogandoAgora || [];
+    let [g, ...outros] = D.jogandoAgora || [];
+    const rec = auto?.recentes || [];
+    // missão atual automática: o último jogo aberto na Steam ou PlayStation
+    if ((D.jogandoAuto || !g) && rec[0]) { const m = (D.jogandoAgora || []).find(j => norm(j.titulo) === norm(rec[0].titulo)); g = {...rec[0], ...(m || {}), capa: m?.capa || rec[0].capa}; outros = (D.jogandoAgora || []).filter(j => j !== m && !D.jogandoAuto); }
+    if (g) g = comAuto(g, autoRecente(g.titulo));
+    const vistos = new Set([g, ...outros].filter(Boolean).map(j => norm(j.titulo)));
+    const tambem = rec.filter(r => !vistos.has(norm(r.titulo))).slice(0, 3);
     $("missao").hidden = !g;
     if (g) {
+      const temP = g.progresso !== "" && g.progresso != null;
       const p = Math.max(0, Math.min(100, +g.progresso || 0));
-      $("missao").innerHTML = `${art(g)}<div><small>Missão atual${g.plataforma ? " · " + esc(g.plataforma) : ""}</small><b>${esc(g.titulo)}</b><p>${esc(g.nota)}</p>
-        <div class="barra"><div><i style="width:${p}%"></i></div>${p}%</div></div>
-        ${outros.length ? `<div class="extra">Também na live: ${outros.map(o => `<b>${esc(o.titulo)}</b>`).join(", ")}</div>` : ""}`;
+      const det = [g.conquistas && `${esc(g.conquistas)} ${/^PS/.test(g.plataforma) ? "troféus" : "conquistas"}`, g.horas && `${esc(g.horas)}h`].filter(Boolean).join(" · ");
+      $("missao").innerHTML = `${art(g)}<div><small>Missão atual${g.plataforma ? " · " + esc(g.plataforma) : ""}</small><b>${esc(g.titulo)}</b>${g.nota ? `<p>${esc(g.nota)}</p>` : ""}
+        ${temP ? `<div class="barra"><div><i style="width:${p}%"></i></div>${p}%${det ? " · " + det : ""}</div>` : det ? `<div class="barra">${det}</div>` : ""}</div>
+        ${outros.length ? `<div class="extra">Também na live: ${outros.map(o => `<b>${esc(o.titulo)}</b>`).join(", ")}</div>` : ""}
+        ${tambem.length ? `<div class="extra">Jogou recentemente: ${tambem.map(o => `<b>${esc(o.titulo)}</b>${o.progresso != null ? ` (${esc(o.progresso)}%)` : ""}`).join(", ")}</div>` : ""}`;
     }
     $("redes").innerHTML = (D.redes || []).filter(r => seguro(r.link)).map(r => {
       const u = seguro(r.link), i = icone(r);
@@ -416,7 +448,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     $("listaFila").innerHTML = (D.fila || []).map((j, i) => `
       <li class="cut"><span class="n">${String(i + 1).padStart(2, "0")}</span>${art(j)}<div>${i ? "" : `<span class="prox">Próxima</span>`}<b>${esc(j.titulo)}</b><span>${esc(j.motivo)}</span></div>${j.plataforma ? `<span class="tag">${esc(j.plataforma)}</span>` : "<span></span>"}</li>`).join("") || `<p class="vazio">A fila está vazia.</p>`;
 
-    const z = D.zerados || [];
+    const az = Object.fromEntries((auto?.zerados || []).map(x => [x.id, x]));
+    const z = (D.zerados || []).map(j => { const a = az[j.auto]; return a ? {...j, horas: j.horas || a.horas, capa: j.capa || a.capa} : j; });
     const ano = new Date().getFullYear();
     const horas = z.reduce((s, j) => s + (+j.horas || 0), 0);
     $("stats").innerHTML = [[z.length, "jogos zerados"], [horas.toLocaleString("pt-BR"), "horas de jogo"], [z.filter(j => +j.ano === ano).length, `zerados em ${ano}`]]
@@ -473,6 +506,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }
     render(dados);
     if (fb) fb.quem(u => { usuario = u; desenharAdmin(); });
+    carregarAuto().then(a => { if (!a) return; auto = a; render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); } });
     desenharAdmin();
   };
 
@@ -524,7 +558,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         </div>`).join("")}
         <button type="button" class="add" data-op="add" data-k="${k}">+ Adicionar ${esc(s.item)}</button></fieldset>`;
     }).join("");
-    $("adminForm").innerHTML = sobre + listas;
+    const pend = pendentes(d), quando = auto?.atualizado ? new Date(auto.atualizado).toLocaleString("pt-BR", {dateStyle: "short", timeStyle: "short"}) : "";
+    const automatico = `<fieldset class="bloco cut"><legend>Steam e PlayStation <small>${pend.length ? pend.length + " zerado" + (pend.length > 1 ? "s" : "") + " pra confirmar" : "automático"}</small></legend>
+      <p class="autoInfo">${quando ? `Última atualização: <b>${esc(quando)}</b>. O site busca sozinho a cada 3 horas.` : "Ainda não rodou. Falta colocar as chaves da Steam e da PlayStation no GitHub (veja o LEIA-ME)."}</p>
+      ${(auto?.erros || []).map(e => `<p class="autoInfo erro">${e.fonte === "psn" ? "PlayStation" : "Steam"}: ${esc(e.msg)}</p>`).join("")}
+      <label class="chk"><input id="a-jogandoAuto" type="checkbox"${d.jogandoAuto ? " checked" : ""}> Missão atual automática: mostrar o último jogo que abri na Steam ou no PlayStation</label>
+      ${pend.length ? `<p class="dica" style="margin-top:16px">Jogos que parecem zerados (platina, 100% ou conquista final). Confirme para aparecer em "Missões cumpridas", depois é só salvar.</p>` : ""}
+      ${pend.map(z => `<div class="detect">${art(z)}<div><b>${esc(z.titulo)}</b><span>${esc(z.plataforma)} · ${esc(z.ano)}${z.horas ? " · " + esc(z.horas) + "h" : ""} · <span class="ok">${esc(z.motivo)}</span></span></div>
+        <div class="acoes"><button type="button" data-op="zconf" data-id="${esc(z.id)}">Confirmar</button><button type="button" class="del" data-op="zign" data-id="${esc(z.id)}">Não zerei</button></div></div>`).join("")}
+    </fieldset>`;
+    $("adminForm").innerHTML = sobre + automatico + listas;
     carregarCapas();
   };
 
@@ -547,6 +590,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     for (const f of ["nome", "horario", "bio", "linkLive"]) if (g("a-" + f)) d[f] = g("a-" + f).value.trim();
     for (const f of ["avatar", "fundo"]) { const el = g("a-" + f); if (el) d[f] = el.value.trim() || el.dataset.dados || ""; }
     d.aoVivo = !!g("a-aoVivo")?.checked;
+    if (g("a-jogandoAuto")) d.jogandoAuto = g("a-jogandoAuto").checked;
     for (const [k, s] of Object.entries(ESQ)) (d[k] || []).forEach((it, i) => s.c.forEach(([f, , tipo]) => {
       const el = g(`a-${k}-${i}-${f}`); if (!el) return;
       it[f] = tipo === "number" ? (el.value === "" ? "" : +el.value) : String(tipo).startsWith("img") && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
@@ -636,6 +680,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   $("adminForm").addEventListener("click", e => {
     const b = e.target.closest("button[data-op]"); if (!b) return;
     ler();
+    if (b.dataset.id) {
+      const z = (auto?.zerados || []).find(x => x.id === b.dataset.id);
+      if (z && b.dataset.op === "zconf") (rasc.zerados = rasc.zerados || []).unshift({titulo: z.titulo, ano: z.ano, horas: z.horas, nota: "", capa: z.capa, auto: z.id});
+      if (z && b.dataset.op === "zign") (rasc.ignorados = rasc.ignorados || []).push(z.id);
+      sujo = true; aviso("Alterações não salvas.", false); desenharForm(); return;
+    }
     const {op, k} = b.dataset, i = +b.dataset.i, L = rasc[k] = rasc[k] || [];
     if (op === "add") L.push(Object.fromEntries(ESQ[k].c.map(([f, , t]) => [f, Array.isArray(t) ? t[0] : ""])));
     if (op === "apaga") L.splice(i, 1);

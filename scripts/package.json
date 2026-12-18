@@ -1,0 +1,9 @@
+{
+  "name": "atualizar-jogos",
+  "private": true,
+  "type": "module",
+  "description": "Busca jogos, horas e conquistas da Steam e da PlayStation para o site",
+  "dependencies": {
+    "psn-api": "2.18.1"
+  }
+}
