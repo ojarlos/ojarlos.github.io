@@ -34,7 +34,7 @@ nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
 
 /* início */
-.hero{position:relative;min-height:max(640px,100vh);display:flex;align-items:center;background:#070b14 url(img/herois.jpg) 78% center/cover no-repeat}
+.hero{position:relative;min-height:max(640px,100vh);display:flex;align-items:center;background:#070b14 var(--fundo,url(img/herois.jpg)) 78% center/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.94) 0%,rgba(8,13,24,.75) 30%,rgba(8,13,24,0) 58%),linear-gradient(0deg,var(--bg) 0%,rgba(8,13,24,0) 28%)}
 .hero .wrap{position:relative;width:100%;padding-top:100px;padding-bottom:64px}
 .txt{max-width:540px}
@@ -81,7 +81,7 @@ h1{font-size:clamp(84px,13vw,176px);margin:18px 0 0;text-shadow:0 6px 40px rgba(
 /* abas internas */
 .pag{position:relative;padding:clamp(110px,12vw,150px) 0 80px;min-height:100vh;
 background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent 70%),radial-gradient(600px 400px at 100% 10%,rgba(255,65,87,.13),transparent 70%),var(--bg)}
-.pag::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:url(img/herois-pequena.jpg) 70% 30%/cover;opacity:.16;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+.pag::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:var(--fundoP,url(img/herois-pequena.jpg)) 70% 30%/cover;opacity:.16;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
 .pag .wrap{position:relative}
 .cab{margin-bottom:44px;max-width:640px}
 .cab h2{font-size:clamp(56px,8vw,96px);margin-top:6px}
@@ -162,6 +162,9 @@ footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
 .up input{position:absolute;width:1px;height:1px;opacity:0}
 .up:focus-within{outline:2px solid var(--gold);outline-offset:2px}
 .tira{min-height:44px;padding:0 14px;font:600 15px Barlow,sans-serif;color:var(--red);background:rgba(255,255,255,.07);border:0;cursor:pointer}
+.mini.avatar{aspect-ratio:1}
+.mini.fundo{width:150px;aspect-ratio:21/9}
+.avatar.proprio{object-position:50% 18%}
 .item{border-top:1px solid var(--line);padding:16px 0}
 .item:first-of-type{border-top:0;padding-top:4px}
 .acoes{display:flex;gap:8px;margin-top:10px}
@@ -180,7 +183,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .hero{display:block;min-height:0;background:var(--bg)}
   .hero::before{display:none}
   .hero .wrap{padding-top:0}
-  .banner{display:block;height:min(62vw,380px);margin:0 calc(-1 * max(4vw,16px)) -40px;background:url(img/herois-pequena.jpg) 72% center/cover;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent);margin-top:68px}
+  .banner{display:block;height:min(62vw,380px);margin:0 calc(-1 * max(4vw,16px)) -40px;background:var(--fundoP,url(img/herois-pequena.jpg)) 72% center/cover;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent);margin-top:68px}
   h1{margin-top:12px}
   .redes .hor{margin-left:0;width:100%}
 }
@@ -203,7 +206,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div class="banner" role="img" aria-label="Quatro super-heróis num terraço sob a chuva, olhando a cidade à noite"></div>
       <div class="txt">
         <div class="eu">
-          <img class="avatar cut" src="img/avatar-rosto.jpg" alt="Jarlos desenhado como super-herói, de headset e com um d20 dourado na mão">
+          <img class="avatar cut" id="avatarRosto" src="img/avatar-rosto.jpg" alt="Jarlos desenhado como super-herói, de headset e com um d20 dourado na mão">
           <span class="status" id="status"><i></i><span id="statusTxt">Offline</span></span>
         </div>
         <h1 id="nome">Jarlos</h1>
@@ -235,7 +238,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </div></section>
 
   <section class="view pag" id="v-rpg" hidden><div class="wrap">
-    <div class="cab mestre"><img class="cut" src="img/avatar.jpg" alt="Avatar de Jarlos como super-herói"><div><span class="rot">Mesas de RPG</span><h2>O quartel-general</h2><p>Campanhas de supers e outras que eu mestro ou jogo. As que estão recrutando têm vaga aberta.</p></div></div>
+    <div class="cab mestre"><img class="cut" id="avatarMestre" src="img/avatar.jpg" alt="Avatar de Jarlos como super-herói"><div><span class="rot">Mesas de RPG</span><h2>O quartel-general</h2><p>Campanhas de supers e outras que eu mestro ou jogo. As que estão recrutando têm vaga aberta.</p></div></div>
     <div class="mesas" id="listaMesas"></div>
   </div></section>
 
@@ -271,6 +274,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       capas[id].then(d => { if (imgSrc(d)) el.src = d; else el.remove(); });
     }
   };
+  // transforma o valor guardado (link, imagem enviada ou "capa:id" no Firebase) em endereço de imagem
+  const resolver = async v => {
+    v = String(v || "").trim();
+    if (v.startsWith("capa:")) { const id = v.slice(5); if (!(id in capas)) capas[id] = fb ? fb.lerCapa(id).catch(() => "") : Promise.resolve(""); const d = await capas[id]; return imgSrc(d) ? d : ""; }
+    return imgSrc(v);
+  };
   const hash = t => { let h = 0; for (const c of String(t)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; };
   const paleta = [["#4d8dff","#0d1f4d"],["#ff4157","#3d0a18"],["#f5b942","#4a2a06"],["#2bb3a8","#062e33"],["#e0773a","#3a1606"],["#8f7bff","#1a1240"]];
   const art = (j, label = true) => {
@@ -304,6 +313,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     $("logo").innerHTML = `${marca(nome)}<span>.</span>`;
     document.title = `${nome} ao vivo`;
     $("bio").textContent = D.bio || "";
+    resolver(D.fundo).then(src => {
+      const r = document.documentElement.style;
+      if (src) { r.setProperty("--fundo", `url("${src}")`); r.setProperty("--fundoP", `url("${src}")`); }
+      else { r.removeProperty("--fundo"); r.removeProperty("--fundoP"); }
+    });
+    resolver(D.avatar).then(src => {
+      $("avatarRosto").src = src || "img/avatar-rosto.jpg"; $("avatarMestre").src = src || "img/avatar.jpg";
+      $("avatarRosto").classList.toggle("proprio", !!src);
+    });
     $("rodape").textContent = `${nome} · ${new Date().getFullYear()}`;
     $("status").classList.toggle("on", !!D.aoVivo);
     $("statusTxt").textContent = D.aoVivo ? "Ao vivo agora" : "Offline agora";
@@ -398,10 +416,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const v = esc(val ?? "");
     let ctl;
     if (Array.isArray(tipo)) ctl = `<select id="${id}">${tipo.map(o => `<option${o === val ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
-    else if (tipo === "img") {
+    else if (String(tipo).startsWith("img")) {
+      const formato = String(tipo).split(":")[1] || "capa";
       const c = String(val || ""), prev = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : "<span>Sem imagem</span>";
-      return `<div class="campo largo capaCampo"><span>${esc(rot)}</span><div class="capaLinha"><div class="mini">${prev}</div>
-        <div class="capaCtl"><label class="up">Enviar imagem<input type="file" accept="image/*" data-capa-para="${id}"></label>
+      return `<div class="campo largo capaCampo"><span>${esc(rot)}</span><div class="capaLinha"><div class="mini ${formato}">${prev}</div>
+        <div class="capaCtl"><label class="up">Enviar imagem<input type="file" accept="image/*" data-capa-para="${id}" data-formato="${formato}"></label>
         <input id="${id}" type="text" value="${/^(data|capa):/.test(c) ? "" : v}" placeholder="ou cole o link de uma imagem" data-dados="${/^(data|capa):/.test(c) ? esc(c) : ""}">
         ${c ? `<button type="button" class="tira" data-tira="${id}">Tirar imagem</button>` : ""}</div></div></div>`;
     }
@@ -417,6 +436,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       ${campo("a-horario", "Dias e horário das lives", "", d.horario)}
       ${campo("a-bio", "Frase de apresentação", "area", d.bio)}
       ${campo("a-linkLive", "Link do botão 'Assistir a live'", "url", d.linkLive)}
+      ${campo("a-avatar", "Seu avatar (deixe vazio para usar o atual)", "img:avatar", d.avatar)}
+      ${campo("a-fundo", "Imagem de fundo do site (deixe vazio para usar a atual; de preferência bem larga, com o lado esquerdo mais escuro)", "img:fundo", d.fundo)}
       <label class="chk"><input id="a-aoVivo" type="checkbox"${d.aoVivo ? " checked" : ""}> Estou ao vivo agora</label>
     </div></fieldset>`;
     const listas = Object.entries(ESQ).map(([k, s]) => {
@@ -449,23 +470,30 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const ler = () => {
     const d = rasc, g = id => $(id);
     for (const f of ["nome", "horario", "bio", "linkLive"]) if (g("a-" + f)) d[f] = g("a-" + f).value.trim();
+    for (const f of ["avatar", "fundo"]) { const el = g("a-" + f); if (el) d[f] = el.value.trim() || el.dataset.dados || ""; }
     d.aoVivo = !!g("a-aoVivo")?.checked;
     for (const [k, s] of Object.entries(ESQ)) (d[k] || []).forEach((it, i) => s.c.forEach(([f, , tipo]) => {
       const el = g(`a-${k}-${i}-${f}`); if (!el) return;
-      it[f] = tipo === "number" ? (el.value === "" ? "" : +el.value) : tipo === "img" && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
+      it[f] = tipo === "number" ? (el.value === "" ? "" : +el.value) : String(tipo).startsWith("img") && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
     }));
   };
 
   const aviso = (t, ok) => { const a = $("adminAviso"); a.textContent = t; a.className = ok ? "ok" : "erro"; };
 
-  // reduz a imagem para 360x480 (formato de capa) antes de guardar
-  const reduzir = file => new Promise((ok, erro) => {
-    const im = new Image(), url = URL.createObjectURL(file);
+  // reduz a imagem antes de guardar: capa 360x480 e avatar 600x600 (cortados no centro), fundo até 1920 de largura
+  const FORMATOS = {capa: {w: 360, h: 480}, avatar: {w: 600, h: 600}, fundo: {max: 1920}};
+  const reduzir = (file, formato) => new Promise((ok, erro) => {
+    const im = new Image(), url = URL.createObjectURL(file), F = FORMATOS[formato] || FORMATOS.capa;
     im.onload = () => {
-      const W = 360, H = 480, c = document.createElement("canvas"); c.width = W; c.height = H;
-      const r = Math.max(W / im.width, H / im.height), w = im.width * r, h = im.height * r;
-      c.getContext("2d").drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
-      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.82));
+      const c = document.createElement("canvas"), x = c.getContext("2d");
+      if (F.max) { const r = Math.min(1, F.max / im.width); c.width = Math.round(im.width * r); c.height = Math.round(im.height * r); x.drawImage(im, 0, 0, c.width, c.height); }
+      else { c.width = F.w; c.height = F.h; const r = Math.max(F.w / im.width, F.h / im.height), w = im.width * r, h = im.height * r; x.drawImage(im, (F.w - w) / 2, (F.h - h) / 2, w, h); }
+      URL.revokeObjectURL(url);
+      // cada imagem precisa caber no limite do Firebase (cerca de 380 mil caracteres)
+      let q = 0.85, d = c.toDataURL("image/jpeg", q);
+      while (d.length > 380000 && q > 0.4) { q -= 0.08; d = c.toDataURL("image/jpeg", q); }
+      if (d.length > 380000) { const k = c.width * 0.75 / c.width, c2 = document.createElement("canvas"); c2.width = Math.round(c.width * k); c2.height = Math.round(c.height * k); c2.getContext("2d").drawImage(c, 0, 0, c2.width, c2.height); d = c2.toDataURL("image/jpeg", 0.7); }
+      ok(d);
     };
     im.onerror = () => { URL.revokeObjectURL(url); erro(new Error("Não consegui abrir essa imagem.")); };
     im.src = url;
@@ -476,7 +504,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const id = inp.dataset.capaPara, alvo = $(id);
     try {
       aviso("Preparando a imagem...", true);
-      const d = await reduzir(inp.files[0]);
+      const d = await reduzir(inp.files[0], inp.dataset.formato);
       if (fb) { const cid = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); await fb.salvarCapa(cid, d); capas[cid] = Promise.resolve(d); alvo.dataset.dados = "capa:" + cid; }
       else alvo.dataset.dados = d;
       alvo.value = ""; mostrarMini(id, d);
