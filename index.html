@@ -276,13 +276,43 @@ footer a{color:var(--soft)}footer a:hover{color:var(--ink)}
 .zoom input{flex:1;accent-color:var(--red);height:44px}
 .corte .botoes{display:flex;justify-content:flex-end;gap:12px;flex-wrap:wrap}
 .corte .btn{border:0;cursor:pointer}
-.item{border-top:1px solid var(--line);padding:16px 0}
-.item:first-of-type{border-top:0;padding-top:4px}
+.painel{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.pMenu{position:sticky;top:90px;display:flex;flex-direction:column;gap:2px;padding:8px;background:var(--panel);border:1px solid var(--line)}
+.pMenu button{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:0;border-left:3px solid transparent;background:none;color:var(--soft);font:600 15px Barlow,sans-serif;text-align:left;cursor:pointer;transition:background .2s,color .2s}
+.pMenu button:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+.pMenu button[aria-current=true]{color:var(--ink);background:rgba(255,65,87,.12);border-left-color:var(--red)}
+.pMenu i{font-style:normal;min-width:22px;padding:2px 7px;background:var(--red);color:#fff;font-size:12px;text-align:center}
+.pCab{margin-bottom:18px}
+.pCab h3{font-size:40px;line-height:1}
+.pCab p{margin:4px 0 0;color:var(--soft)}
+.itens{display:grid;gap:8px;margin-bottom:12px}
+.item{border:1px solid var(--line);background:#0a1020}
+.item[open]{border-color:rgba(77,141,255,.45)}
+.item summary{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 12px;cursor:pointer;list-style:none}
+.item summary::-webkit-details-marker{display:none}
+.item summary:hover{background:rgba(255,255,255,.03)}
+.item .num{width:26px;color:var(--soft);font:400 22px "Bebas Neue",sans-serif;text-align:center}
+.item .th{flex:none;position:relative;width:64px;aspect-ratio:16/9;background:#060a13;overflow:hidden;display:grid;place-items:center;font:400 18px "Bebas Neue",sans-serif;color:var(--soft)}
+.item .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.item .tt{flex:1;min-width:0}
+.item .tt b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tt small{display:block;color:var(--soft);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .ord{display:flex;gap:4px}
+.item .ord button{width:36px;height:36px;border:0;background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer}
+.item .ord button:disabled{opacity:.3;cursor:default}
+.item .seta::after{content:"▾";color:var(--soft);transition:transform .2s;display:inline-block}
+.item[open] .seta::after{transform:rotate(180deg)}
+.item .corpo{padding:6px 16px 16px;border-top:1px solid var(--line)}
+.mini.f-pdf{width:60px;aspect-ratio:3/4;font:400 20px "Bebas Neue",sans-serif;color:var(--red)}
+.verFicha{display:inline-block;margin-top:10px;color:var(--gold);font-weight:700;font-size:15px}
+@media(max-width:860px){.painel{grid-template-columns:minmax(0,1fr)}.pMenu{position:static;flex-direction:row;overflow-x:auto;scrollbar-width:none}.pMenu button{flex:none;border-left:0;border-bottom:3px solid transparent}.pMenu button[aria-current=true]{border-bottom-color:var(--red)}}
+@media(max-width:560px){.item .th{display:none}}
 .acoes{display:flex;gap:8px;margin-top:10px}
 .acoes button,.add,.sair{min-height:44px;padding:0 16px;font:600 15px Barlow,sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:0;cursor:pointer}
 .acoes button:disabled{opacity:.35;cursor:default}
 .acoes .del{color:var(--red);margin-left:auto}
-.add{color:var(--gold);margin-top:6px}
+.item .acoes{margin-top:14px}
+.add{color:var(--gold);margin-top:2px}
 .adminBarra{position:sticky;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:12px;padding:14px 0;background:linear-gradient(transparent,var(--bg) 30%)}
 .adminBarra .btn{border:0;cursor:pointer}
 #adminAviso{margin-right:auto;font-weight:600;font-size:15px}
@@ -513,6 +543,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   };
 
   // ---------- quartel-general: partes ----------
+  const pdfLink = v => { v = String(v || "").trim(); if (!v) return "";
+    if (/^(pdf:|data:application\/pdf)/.test(v)) return `<a class="verFicha" href="#rpg" data-pdf="${esc(v)}">Ver ficha completa (PDF) ↗</a>`;
+    return seguro(v) ? `<a class="verFicha" href="${esc(seguro(v))}" target="_blank" rel="noopener">Ver ficha completa ↗</a>` : ""; };
   const COR_IDEIA = {"História": "var(--blue)", "Personagem": "var(--gold)", "Vilão": "var(--red)", "Plot": "var(--teal)"};
   let rpgAtual = "mestre"; try { rpgAtual = localStorage.getItem("jarlos-rpg") || "mestre"; } catch (e) {}
   const desenharRpgTabs = (D = dados) => {
@@ -641,7 +674,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       const poderes = String(f.poderes || "").split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
       return `<article class="ficha cut"><div class="foto cut" style="background:linear-gradient(165deg,${a},${b})">${esc(String(f.heroi).slice(0, 1))}${img}</div>
         <div><h3>${esc(f.heroi)}</h3><span class="quem">${[f.jogador && `Jogador: ${esc(f.jogador)}`, f.mesa && esc(f.mesa), f.nivel !== "" && f.nivel != null && `<b>Nível ${esc(f.nivel)}</b>`].filter(Boolean).join(" · ")}</span>
-        ${poderes.length ? `<div class="poderes">${poderes.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}${f.resumo ? `<p>${esc(f.resumo)}</p>` : ""}</div></article>`;
+        ${poderes.length ? `<div class="poderes">${poderes.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : ""}${f.resumo ? `<p>${esc(f.resumo)}</p>` : ""}${pdfLink(f.pdf)}</div></article>`;
     }).join("") || `<p class="vazio">Nenhuma ficha cadastrada ainda.</p>`;
     $("listaIdeias").innerHTML = (D.ideias || []).filter(x => x.titulo).map(x => `<article class="ideia cut" style="--c:${COR_IDEIA[x.tipo] || "var(--gold)"}"><small>${esc(x.tipo || "Ideia")}</small><h3>${esc(x.titulo)}</h3>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}${x.autor ? `<span class="autor">Ideia de ${esc(x.autor)}</span>` : ""}</article>`).join("")
       || `<p class="vazio">${comunidadeOk ? "Nenhuma ideia aprovada ainda. Mande a primeira!" : "Nenhuma ideia por aqui ainda."}</p>`;
@@ -801,11 +834,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     zerados: {t: "Jogos zerados", item: "jogo", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     resident: {t: "Resident Evil", item: "Resident", dica: "Cada Resident vira um botão na aba. Nos puzzles, separe cada um com uma linha em branco: a primeira linha é o nome do puzzle e as de baixo, a solução.", c: [["titulo", "Jogo (ex.: Resident Evil 2 Remake)"], ["ano", "Ano de lançamento", "number"], ["nota", "Comentário curto"], ["lore", "Vídeo da lore completa (link do YouTube)", "url"], ["playlist", "Playlist do gameplay (link do YouTube)", "url"], ["puzzlesLink", "Vídeo ou página com os puzzles (opcional)", "url"], ["puzzles", "Solução dos puzzles", "area"], ["capa", "Imagem do jogo (16:9)", "img"]]},
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
-    fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"]]},
+    fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"], ["pdf", "Ficha completa em PDF (até 6 MB)", "pdf"]]},
     ideias: {t: "Ideias da galera (RPG)", item: "ideia", dica: "Aparecem na parte 'Ideias da galera' do quartel-general. As que você aprova nas sugestões entram aqui.", c: [["tipo", "Tipo", ["História", "Personagem", "Vilão", "Plot"]], ["titulo", "Título"], ["texto", "Ideia", "area"], ["autor", "Quem mandou"]]},
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
-  let usuario = null, rasc = null, sujo = false, sugs = null, sugApagar = new Set();
+  let usuario = null, rasc = null, sujo = false, sugs = null, sugApagar = new Set(), abertos = new Set();
+  let secao = "perfil"; try { secao = localStorage.getItem("jarlos-secao") || "perfil"; } catch (e) {}
   const carregarSugs = async () => {
     try { sugs = (await com().sugestoes()).sort((a, b) => (b.t || 0) - (a.t || 0)); } catch (e) { sugs = null; }
     if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); }
@@ -823,6 +857,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <div class="capaCtl"><label class="up">Enviar imagem<input type="file" accept="image/*" data-capa-para="${id}" data-formato="${formato}"></label>
         <input id="${id}" type="text" value="${/^(data|capa):/.test(c) ? "" : v}" placeholder="ou cole o link de uma imagem" data-dados="${/^(data|capa):/.test(c) ? esc(c) : ""}">
         ${c ? `<button type="button" class="tira" data-tira="${id}">Tirar imagem</button>` : ""}</div></div></div>`;
+    }
+    else if (tipo === "pdf") {
+      const c = String(val || ""), nome = c.startsWith("pdf:") ? c.split(":").slice(3).join(":") || "ficha.pdf" : "";
+      return `<div class="campo largo capaCampo"><span>${esc(rot)}</span><div class="capaLinha"><div class="mini f-pdf">${c ? "PDF" : "<span>Sem PDF</span>"}</div>
+        <div class="capaCtl"><label class="up">Enviar PDF<input type="file" accept="application/pdf,.pdf" data-pdf-para="${id}"></label>
+        <input id="${id}" type="text" value="${c.startsWith("pdf:") || c.startsWith("data:") ? "" : v}" placeholder="${nome ? esc(nome) + " (enviado)" : "ou cole um link (Google Drive etc.)"}" data-dados="${c.startsWith("pdf:") || c.startsWith("data:") ? esc(c) : ""}">
+        ${c ? `<button type="button" class="tira" data-tira="${id}">Tirar PDF</button>` : ""}</div></div></div>`;
     }
     else if (tipo === "area") ctl = `<textarea id="${id}" rows="3">${v}</textarea>`;
     else ctl = `<input id="${id}" type="${tipo === "number" ? "number" : tipo === "url" ? "url" : "text"}" value="${v}"${tipo === "number" ? ' inputmode="decimal"' : ""}>`;
@@ -851,15 +892,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       ${campo("a-fundo", "Imagem de fundo do site (deixe vazio para usar a atual; de preferência bem larga, com o lado esquerdo mais escuro)", "img:fundo", d.fundo)}
       <label class="chk"><input id="a-aoVivo" type="checkbox"${d.aoVivo ? " checked" : ""}> Estou ao vivo agora</label>
     </div></fieldset>`;
-    const listas = Object.entries(ESQ).map(([k, s]) => {
-      const itens = d[k] || [];
+    const blocoLista = k => {
+      const s = ESQ[k], itens = d[k] || [], [tf, sf] = s.c.filter(([, , t]) => !t).map(([f]) => f);
+      const imgF = s.c.find(([, , t]) => String(t || "").startsWith("img"))?.[0];
       return `<fieldset class="bloco cut"><legend>${esc(s.t)} <small>${itens.length}</small></legend>${s.dica ? `<p class="dica">${esc(s.dica)}</p>` : ""}
-        ${itens.map((it, i) => `<div class="item">
-          <div class="campos">${s.c.map(([f, rot, tipo]) => campo(`a-${k}-${i}-${f}`, rot, tipo || "", it[f])).join("")}</div>
-          <div class="acoes"><button type="button" data-op="sobe" data-k="${k}" data-i="${i}" aria-label="Subir"${i ? "" : " disabled"}>↑</button><button type="button" data-op="desce" data-k="${k}" data-i="${i}" aria-label="Descer"${i < itens.length - 1 ? "" : " disabled"}>↓</button><button type="button" class="del" data-op="apaga" data-k="${k}" data-i="${i}">Remover</button></div>
-        </div>`).join("")}
+        <div class="itens">${itens.map((it, i) => { const c = imgF ? String(it[imgF] || "") : "";
+          const th = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : "";
+          return `<details class="item"${abertos.has(k + "-" + i) ? " open" : ""} data-ab="${k}-${i}">
+          <summary><span class="num">${i + 1}</span>${imgF ? `<span class="th">${th || esc(String(it[tf] || "?").slice(0, 1))}</span>` : ""}<span class="tt"><b data-tt="a-${k}-${i}-${tf}">${esc(it[tf] || "Sem nome")}</b>${sf && it[sf] ? `<small>${esc(it[sf])}</small>` : ""}</span>
+            <span class="ord"><button type="button" data-op="sobe" data-k="${k}" data-i="${i}" aria-label="Subir"${i ? "" : " disabled"}>↑</button><button type="button" data-op="desce" data-k="${k}" data-i="${i}" aria-label="Descer"${i < itens.length - 1 ? "" : " disabled"}>↓</button></span><span class="seta" aria-hidden="true"></span></summary>
+          <div class="corpo"><div class="campos">${s.c.map(([f, rot, tipo]) => campo(`a-${k}-${i}-${f}`, rot, tipo || "", it[f])).join("")}</div>
+          <div class="acoes"><button type="button" class="del" data-op="apaga" data-k="${k}" data-i="${i}">Remover ${esc(s.item)}</button></div></div>
+        </details>`; }).join("") || `<p class="vazio">Nada aqui ainda.</p>`}</div>
         <button type="button" class="add" data-op="add" data-k="${k}">+ Adicionar ${esc(s.item)}</button></fieldset>`;
-    }).join("");
+    };
     const pend = pendentes(d), quando = auto?.atualizado ? new Date(auto.atualizado).toLocaleString("pt-BR", {dateStyle: "short", timeStyle: "short"}) : "";
     const automatico = `<fieldset class="bloco cut"><legend>Steam e PlayStation <small>${pend.length ? pend.length + " zerado" + (pend.length > 1 ? "s" : "") + " pra confirmar" : "automático"}</small></legend>
       <p class="autoInfo">${quando ? `Última atualização: <b>${esc(quando)}</b>. O site busca sozinho a cada 3 horas.` : "Ainda não rodou. Falta colocar as chaves da Steam e da PlayStation no GitHub (veja o LEIA-ME)."}</p>
@@ -880,7 +926,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       ${novas.map(x => `<div class="sugItem"><div><b>${esc(x.titulo)}</b><span>${TIPOS_RPG.includes(x.tipo) ? "Ideia de RPG · " : ""}${esc(x.tipo)}${x.nome ? " · por " + esc(x.nome) : ""}${x.t ? " · " + esc(new Date(x.t).toLocaleDateString("pt-BR")) : ""}</span>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}</div>
         <div class="acoes"><button type="button" data-op="sugOk" data-sid="${esc(x.id)}">Aprovar</button><button type="button" class="del" data-op="sugNao" data-sid="${esc(x.id)}">Recusar</button></div></div>`).join("") || `<p class="vazio">${sugs ? "Nenhuma sugestão nova." : comunidadeOk ? "Carregando..." : ""}</p>`}
     </fieldset>`;
-    $("adminForm").innerHTML = sobre + automatico + galera + listas;
+    const secoes = [
+      ["perfil", "Perfil e live", "Seu nome, frase, imagens e o aviso de ao vivo.", sobre, 0],
+      ["galera", "Comunidade", "Votação da próxima missão e sugestões que a galera mandou.", galera, novas.length],
+      ["auto", "Steam e PlayStation", "O que o site puxa sozinho das suas contas.", automatico, pend.length],
+      ["redes", "Redes sociais", "Os botões com logo que aparecem no início.", blocoLista("redes"), 0],
+      ["jogos", "Jogos", "Missão atual, fila e jogos zerados.", blocoLista("jogandoAgora") + blocoLista("fila") + blocoLista("zerados"), 0],
+      ["resident", "Resident Evil", "Lore, gameplay e puzzles de cada Resident.", blocoLista("resident"), 0],
+      ["rpg", "RPG", "Mesas, fichas dos heróis e ideias da galera.", blocoLista("mesas") + blocoLista("fichas") + blocoLista("ideias"), 0],
+      ["recs", "Recomendações", "Animes, séries, livros e produtos.", blocoLista("recomendacoes"), 0]
+    ];
+    if (!secoes.some(x => x[0] === secao)) secao = "perfil";
+    $("adminForm").innerHTML = `<div class="painel"><nav class="pMenu" aria-label="Seções do painel">${secoes.map(([id, t, , , n]) => `<button type="button" data-secao="${id}" aria-current="${id === secao}">${t}${n ? `<i>${n}</i>` : ""}</button>`).join("")}</nav>
+      <div class="pConteudo">${secoes.map(([id, t, desc, html]) => `<section class="pSecao" data-secao="${id}"${id === secao ? "" : " hidden"}><div class="pCab"><h3>${t}</h3><p>${desc}</p></div>${html}</section>`).join("")}</div></div>`;
     carregarCapas();
   };
 
@@ -909,7 +967,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     document.querySelectorAll("#adminForm select[data-final-id]").forEach(el => { d.finais = d.finais || {}; if (el.value) d.finais[el.dataset.finalId] = el.value; else delete d.finais[el.dataset.finalId]; });
     for (const [k, s] of Object.entries(ESQ)) (d[k] || []).forEach((it, i) => s.c.forEach(([f, , tipo]) => {
       const el = g(`a-${k}-${i}-${f}`); if (!el) return;
-      it[f] = tipo === "number" ? (el.value === "" ? "" : +el.value) : String(tipo).startsWith("img") && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
+      it[f] = tipo === "number" ? (el.value === "" ? "" : +el.value) : (String(tipo).startsWith("img") || tipo === "pdf") && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
     }));
   };
 
@@ -984,6 +1042,40 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     return d;
   };
   const mostrarMini = (id, d) => { const m = $(id)?.closest(".capaLinha")?.querySelector(".mini"); if (m) m.innerHTML = d ? `<img src="${esc(d)}" alt="">` : "<span>Sem imagem</span>"; };
+  // PDF: dividido em pedaços de até 380 mil caracteres, guardados como "capas" (mesma regra do Firebase)
+  const PEDACO = 380000;
+  $("adminForm").addEventListener("change", async e => {
+    const inp = e.target.closest("input[data-pdf-para]"); if (!inp || !inp.files[0]) return;
+    const f = inp.files[0], id = inp.dataset.pdfPara, alvo = $(id);
+    if (!/pdf$/i.test(f.type) && !/\.pdf$/i.test(f.name)) { aviso("Esse arquivo não é um PDF.", false); inp.value = ""; return; }
+    if (f.size > 6 * 1024 * 1024) { aviso("O PDF passa de 6 MB. Tente exportar em tamanho menor ou use um link do Google Drive.", false); inp.value = ""; return; }
+    try {
+      const d = await new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => erro(r.error); r.readAsDataURL(f); });
+      const nome = f.name.replace(/[^\w .()-]/g, "").slice(0, 60) || "ficha.pdf";
+      if (fb) {
+        const pid = "pdf" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), n = Math.ceil(d.length / PEDACO);
+        for (let i = 0; i < n; i++) { aviso(`Enviando PDF... ${Math.round(i * 100 / n)}%`, true); await fb.salvarCapa(`${pid}-${i}`, d.slice(i * PEDACO, (i + 1) * PEDACO)); }
+        alvo.dataset.dados = `pdf:${pid}:${n}:${nome}`;
+      } else alvo.dataset.dados = d;
+      alvo.value = ""; alvo.placeholder = nome + " (enviado)";
+      const m = alvo.closest(".capaLinha").querySelector(".mini"); m.textContent = "PDF";
+      sujo = true; aviso("PDF pronto. Clique em Salvar alterações.", false);
+    } catch (er) { aviso("Não consegui enviar o PDF: " + (er.code || er.message), false); }
+    inp.value = "";
+  });
+  const abrirPdf = async (v, w) => {
+    let d = v;
+    if (v.startsWith("pdf:")) { const [, pid, n] = v.split(":"); d = (await Promise.all(Array.from({length: +n}, (_, i) => fb ? fb.lerCapa(`${pid}-${i}`) : ""))).join(""); }
+    const bin = atob(d.split(",")[1]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    w.location.href = URL.createObjectURL(new Blob([u8], {type: "application/pdf"}));
+  };
+  document.addEventListener("click", async e => {
+    const a = e.target.closest("[data-pdf]"); if (!a) return;
+    e.preventDefault();
+    const w = window.open("", "_blank"); if (!w) return;
+    w.document.write("<p style='font:16px sans-serif;padding:20px'>Abrindo a ficha...</p>");
+    try { await abrirPdf(a.dataset.pdf, w); } catch (er) { w.document.body.innerHTML = "<p style='font:16px sans-serif;padding:20px'>Não consegui abrir a ficha.</p>"; }
+  });
   $("adminForm").addEventListener("change", async e => {
     const inp = e.target.closest("input[data-capa-para]"); if (!inp || !inp.files[0]) return;
     const id = inp.dataset.capaPara, alvo = $(id);
@@ -1003,9 +1095,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const alvo = $(b.dataset.tira); alvo.value = ""; alvo.dataset.dados = ""; mostrarMini(b.dataset.tira, "");
     sujo = true; aviso("Alterações não salvas.", false);
   });
-  $("adminForm").addEventListener("input", () => { sujo = true; aviso("Alterações não salvas.", false); });
+  $("adminForm").addEventListener("input", e => {
+    sujo = true; aviso("Alterações não salvas.", false);
+    const t = e.target.id && $("adminForm").querySelector(`[data-tt="${e.target.id}"]`); if (t) t.textContent = e.target.value || "Sem nome";
+  });
+  $("adminForm").addEventListener("toggle", e => { const d = e.target.closest?.("details[data-ab]"); if (d) d.open ? abertos.add(d.dataset.ab) : abertos.delete(d.dataset.ab); }, true);
+  $("adminForm").addEventListener("click", e => {
+    const b = e.target.closest("button[data-secao]"); if (!b) return;
+    secao = b.dataset.secao; try { localStorage.setItem("jarlos-secao", secao); } catch (er) {}
+    $("adminForm").querySelectorAll("[data-secao]").forEach(x => x.tagName === "BUTTON" ? x.setAttribute("aria-current", x.dataset.secao === secao) : x.hidden = x.dataset.secao !== secao);
+    scrollTo({top: $("adminForm").offsetTop - 90, behavior: "smooth"});
+  });
   $("adminForm").addEventListener("click", e => {
     const b = e.target.closest("button[data-op]"); if (!b) return;
+    e.preventDefault();
     ler();
     if (b.dataset.op === "zerarVotos") { rasc.rodada = (+rasc.rodada || 0) + 1; sujo = true; aviso("Votos zerados. Salve para valer.", false); desenharForm(); return; }
     if (b.dataset.sid) {
@@ -1028,14 +1131,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       sujo = true; aviso("Alterações não salvas.", false); desenharForm(); return;
     }
     const {op, k} = b.dataset, i = +b.dataset.i, L = rasc[k] = rasc[k] || [];
-    if (op === "add") L.push(Object.fromEntries(ESQ[k].c.map(([f, , t]) => [f, Array.isArray(t) ? t[0] : ""])));
-    if (op === "apaga") L.splice(i, 1);
-    if (op === "sobe" && i > 0) [L[i - 1], L[i]] = [L[i], L[i - 1]];
-    if (op === "desce" && i < L.length - 1) [L[i + 1], L[i]] = [L[i], L[i + 1]];
+    const troca = (a, z) => { const A = abertos.has(k + "-" + a), Z = abertos.has(k + "-" + z); abertos.delete(k + "-" + a); abertos.delete(k + "-" + z); if (A) abertos.add(k + "-" + z); if (Z) abertos.add(k + "-" + a); [L[a], L[z]] = [L[z], L[a]]; };
+    if (op === "add") { L.push(Object.fromEntries(ESQ[k].c.map(([f, , t]) => [f, Array.isArray(t) ? t[0] : ""]))); abertos.add(k + "-" + (L.length - 1)); }
+    if (op === "apaga") { if (!confirmar(b)) return; L.splice(i, 1); abertos = new Set([...abertos].filter(x => !x.startsWith(k + "-"))); }
+    if (op === "sobe" && i > 0) troca(i, i - 1);
+    if (op === "desce" && i < L.length - 1) troca(i, i + 1);
     sujo = true; aviso("Alterações não salvas.", false);
     desenharForm();
     if (op === "add") { const it = $("adminForm").querySelectorAll(`[id^="a-${k}-${L.length - 1}-"]`)[0]; it?.focus(); }
   });
+  // remover pede um segundo clique (sem janela de confirmação)
+  const confirmar = b => { if (b.dataset.certeza) return true; b.dataset.certeza = 1; b.textContent = "Clique de novo para remover"; setTimeout(() => { if (b.isConnected) { delete b.dataset.certeza; b.textContent = "Remover"; } }, 3000); return false; };
   $("adminSalvar").addEventListener("click", async () => {
     ler();
     $("adminSalvar").disabled = true; aviso("Salvando...", true);
