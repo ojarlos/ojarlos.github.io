@@ -94,7 +94,7 @@ Uma tarefa do GitHub roda a cada 3 horas, busca seus jogos recentes, horas e con
 
 Se quiser usar só uma plataforma, é só não criar os segredos da outra.
 
-**Jogos sem platina:** dá pra marcar uma conquista ou troféu de fim de história como "zerado" em `auto/finais.json`. Peça ao Claude que ele preenche.
+**Jogos sem platina:** no painel, na caixa Steam e PlayStation, cada jogo recente tem uma lista "Fim da história". Escolha a conquista ou troféu que você ganha ao terminar a história e salve. Quando você ganhar, o jogo aparece como zerado pra confirmar.
 
 ## Dicas
 
