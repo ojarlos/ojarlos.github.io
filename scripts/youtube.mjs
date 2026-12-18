@@ -4,7 +4,7 @@
 // Segredos (Settings > Secrets and variables > Actions):
 //   YOUTUBE_API_KEY  chave da YouTube Data API v3 (console.cloud.google.com)
 //   DISCORD_WEBHOOK  URL do webhook do canal de avisos (opcional)
-// Gasta ~2 unidades da cota do YouTube por rodada (a cota grátis é 10.000 por dia).
+// Gasta de 2 a 8 unidades da cota do YouTube por rodada (a cota grátis é 10.000 por dia).
 
 import {readFile, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
@@ -45,8 +45,15 @@ else try {
     if (!c) throw new Error(`Canal @${HANDLE} não encontrado.`);
     up = c.contentDetails.relatedPlaylists.uploads; canal = c.id;
   }
-  const ids = (await yt("playlistItems", {part: "contentDetails", playlistId: up, maxResults: 50})).items.map(i => i.contentDetails.videoId);
-  const vs = ids.length ? (await yt("videos", {part: "snippet,contentDetails,liveStreamingDetails", id: ids.join(",")})).items : [];
+  // lê até 4 páginas de 50 uploads, até achar 4 vídeos normais (lives passadas e shorts não contam)
+  const vs = [];
+  for (let pag = 0, tok = ""; pag < 4; pag++) {
+    const pl = await yt("playlistItems", {part: "contentDetails", playlistId: up, maxResults: 50, ...(tok ? {pageToken: tok} : {})});
+    const ids = pl.items.map(i => i.contentDetails.videoId);
+    if (ids.length) vs.push(...(await yt("videos", {part: "snippet,contentDetails,liveStreamingDetails", id: ids.join(",")})).items);
+    const normais = vs.filter(v => !v.liveStreamingDetails && seg(v.contentDetails.duration) > 180).length;
+    tok = pl.nextPageToken; if (!tok || normais >= 4) break;
+  }
   const live = vs.find(v => v.snippet.liveBroadcastContent === "live");
   const thumb = v => v.snippet.thumbnails?.maxres?.url || v.snippet.thumbnails?.high?.url || v.snippet.thumbnails?.medium?.url || "";
   const lista = vs.filter(v => v.snippet.liveBroadcastContent === "none")
