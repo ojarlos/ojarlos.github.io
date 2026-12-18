@@ -165,6 +165,31 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .ind p{margin:0;color:var(--soft);font-size:16px}
 .ind a{margin-top:auto;padding-top:8px;color:var(--gold);font-weight:700}
 
+/* votação e sugestões da galera */
+.voto{padding:24px;margin-bottom:28px;background:linear-gradient(120deg,rgba(77,141,255,.14),var(--panel) 55%);border:1px solid rgba(77,141,255,.35)}
+.voto h3,.sug h3{font-size:36px;line-height:1}
+.voto>p,.sug>p{margin:6px 0 18px;color:var(--soft)}
+.opcoes{display:grid;gap:10px}
+.opcao{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:52px;padding:0 18px;border:1px solid var(--line);background:#060a13;color:var(--ink);font:600 16px Barlow,sans-serif;text-align:left;cursor:pointer;overflow:hidden;transition:border-color .2s}
+.opcao:hover{border-color:var(--blue)}
+.opcao .barra{position:absolute;inset:0 auto 0 0;width:var(--p,0%);background:rgba(77,141,255,.22);transition:width .5s}
+.opcao[aria-pressed=true]{border-color:var(--gold)}
+.opcao[aria-pressed=true] .barra{background:rgba(245,185,66,.25)}
+.opcao span{position:relative}
+.opcao .pct{color:var(--soft);font-size:14px}
+.opcao[aria-pressed=true] .pct{color:var(--gold)}
+.voto .msg,.sug .msg{margin:12px 0 0;font-size:14px;color:var(--soft);min-height:1.2em}
+.voto .msg.erro,.sug .msg.erro{color:var(--red)}
+.sug{margin-top:40px;padding:24px;background:var(--panel);border:1px solid var(--line)}
+.sug form{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px 16px;align-items:end}
+.sug .largo{grid-column:1/-1}
+.sug .isca{position:absolute;left:-9999px;width:1px;height:1px}
+.sug button.btn{border:0;cursor:pointer;justify-self:start}
+.sugItem{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.sugItem b{display:block}.sugItem span{color:var(--soft);font-size:14px}.sugItem p{margin:4px 0 0;color:var(--soft);font-size:15px}
+.sugItem .acoes{display:flex;gap:8px}
+@media(max-width:560px){.sugItem{grid-template-columns:minmax(0,1fr)}}
+
 /* Resident Evil */
 .re{display:grid;gap:20px}
 .reTopo{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:28px;align-items:center}
@@ -294,7 +319,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
   <section class="view pag" id="v-fila" hidden><div class="wrap">
     <div class="cab"><span class="rot">Fila de jogos</span><h2>Próximas missões</h2><p>Os jogos que vêm por aí na live, em ordem.</p></div>
+    <div class="voto cut" id="votacao" hidden></div>
     <ol class="fila" id="listaFila"></ol>
+    <div class="sug cut" data-sug="Jogo para a live" hidden></div>
   </div></section>
 
   <section class="view pag" id="v-zerados" hidden><div class="wrap">
@@ -318,6 +345,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="cab"><span class="rot">Recomendações</span><h2>Arquivos secretos</h2><p>Animes, séries, livros e produtos que eu indico de verdade.</p></div>
     <div class="tabs" id="tabs" role="toolbar" aria-label="Filtrar recomendações"></div>
     <div class="recs" id="listaRecs"></div>
+    <div class="sug cut" data-sug="Anime" hidden></div>
   </div></section>
   <section class="view pag" id="v-admin" hidden><div class="wrap">
     <div class="cab"><span class="rot">Só para o Jarlos</span><h2>Painel de controle</h2><p id="adminModo">Carregando...</p></div>
@@ -569,6 +597,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     desenharRecs();
     resident = D.resident || [];
     desenharRe();
+    desenharVotos();
     carregarCapas();
   };
 
@@ -598,8 +627,97 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       salvarCapa: (id, d) => fs.setDoc(fs.doc(db, "capas", id), {d}),
       entrar: () => au.signInWithPopup(auth, new au.GoogleAuthProvider()),
       sair: () => au.signOut(auth),
-      quem: cb => au.onAuthStateChanged(auth, cb)
+      quem: cb => au.onAuthStateChanged(auth, cb),
+      // comunidade: visitante entra como anônimo só quando vota ou sugere
+      meuId: async () => { await auth.authStateReady(); return auth.currentUser?.uid || ""; },
+      votos: async () => (await fs.getDocs(fs.collection(db, "votos"))).docs.map(d => ({uid: d.id, ...d.data()})),
+      votar: async (jogo, rodada) => { const u = auth.currentUser || (await au.signInAnonymously(auth)).user; await fs.setDoc(fs.doc(db, "votos", u.uid), {jogo, rodada, t: Date.now()}); return u.uid; },
+      sugerir: async x => { const u = auth.currentUser || (await au.signInAnonymously(auth)).user; await fs.addDoc(fs.collection(db, "sugestoes"), {...x, uid: u.uid, t: Date.now()}); },
+      sugestoes: async () => (await fs.getDocs(fs.collection(db, "sugestoes"))).docs.map(d => ({id: d.id, ...d.data()})),
+      apagarSugestao: id => fs.deleteDoc(fs.doc(db, "sugestoes", id))
     };
+  };
+
+  // ---------- votação e sugestões da galera ----------
+  // sem Firebase (modo de teste), tudo fica neste navegador
+  const lerLocal = (k, v) => { try { return JSON.parse(localStorage.getItem(k)) ?? v; } catch (e) { return v; } };
+  const local = {
+    meuId: async () => "local",
+    votos: async () => Object.entries(lerLocal("jarlos-votos", {})).map(([uid, v]) => ({uid, ...v})),
+    votar: async (jogo, rodada) => { const v = lerLocal("jarlos-votos", {}); v.local = {jogo, rodada, t: Date.now()}; localStorage.setItem("jarlos-votos", JSON.stringify(v)); return "local"; },
+    sugerir: async x => { const l = lerLocal("jarlos-sug", []); l.push({...x, id: "s" + Date.now(), t: Date.now()}); localStorage.setItem("jarlos-sug", JSON.stringify(l)); },
+    sugestoes: async () => lerLocal("jarlos-sug", []),
+    apagarSugestao: async id => localStorage.setItem("jarlos-sug", JSON.stringify(lerLocal("jarlos-sug", []).filter(x => x.id !== id)))
+  };
+  const com = () => fb || local;
+  let votos = null, meuId = "", comunidadeOk = false, msgVoto = ["", true];
+  const rodada = () => +dados.rodada || 0;
+  const contagem = (D = dados) => {
+    const nomes = new Set((D.fila || []).map(j => j.titulo)), c = {};
+    (votos || []).forEach(v => { if (v.rodada === (+D.rodada || 0) && nomes.has(v.jogo)) c[v.jogo] = (c[v.jogo] || 0) + 1; });
+    return c;
+  };
+  const desenharVotos = () => {
+    const box = $("votacao"), fila = (dados.fila || []).filter(j => j.titulo);
+    box.hidden = !comunidadeOk || dados.votacao === false || fila.length < 2;
+    if (box.hidden) return;
+    const c = contagem(), total = Object.values(c).reduce((a, b) => a + b, 0);
+    const meu = (votos || []).find(v => v.uid === meuId && v.rodada === rodada())?.jogo;
+    box.innerHTML = `<h3>Vote na próxima missão</h3><p>Qual jogo da fila eu jogo depois? ${meu ? "Você já votou, mas pode trocar o voto." : "Um voto por pessoa."} ${total ? `<b>${total} voto${total > 1 ? "s" : ""}</b> até agora.` : ""}</p>
+      <div class="opcoes">${fila.map(j => { const n = c[j.titulo] || 0, p = total ? Math.round(n * 100 / total) : 0;
+        return `<button type="button" class="opcao" data-voto="${esc(j.titulo)}" aria-pressed="${j.titulo === meu}" style="--p:${p}%"><i class="barra"></i><span>${j.titulo === meu ? "✓ " : ""}${esc(j.titulo)}</span><span class="pct">${p}% · ${n}</span></button>`; }).join("")}</div>
+      <p class="msg${msgVoto[1] ? "" : " erro"}" role="status">${esc(msgVoto[0])}</p>`;
+  };
+  $("votacao").addEventListener("click", async e => {
+    const b = e.target.closest("[data-voto]"); if (!b || b.disabled) return;
+    $("votacao").querySelectorAll("button").forEach(x => x.disabled = true);
+    try {
+      meuId = await com().votar(b.dataset.voto, rodada());
+      votos = [...(votos || []).filter(v => v.uid !== meuId), {uid: meuId, jogo: b.dataset.voto, rodada: rodada()}];
+      msgVoto = ["Voto registrado. Valeu!", true];
+    } catch (err) { console.warn(err); msgVoto = ["Não consegui registrar o voto agora. Tente de novo mais tarde.", false]; }
+    desenharVotos();
+  });
+
+  const TIPOS = ["Jogo para a live", "Anime", "Série", "Livro", "Produto"];
+  const desenharSugForms = () => document.querySelectorAll(".sug[data-sug]").forEach((box, n) => {
+    box.hidden = !comunidadeOk;
+    if (box.hidden || box.childElementCount) return;
+    const t = box.dataset.sug;
+    box.innerHTML = `<h3>${t === "Jogo para a live" ? "Sugira um jogo" : "Sugira uma recomendação"}</h3><p>Manda a sua ideia. Eu leio todas, e as que eu aprovar aparecem aqui no site.</p>
+      <form novalidate>
+        <label class="campo"><span>O que é</span><select name="tipo">${TIPOS.map(x => `<option${x === t ? " selected" : ""}>${x}</option>`).join("")}</select></label>
+        <label class="campo"><span>Nome do jogo, anime, livro...</span><input name="titulo" maxlength="120" required></label>
+        <label class="campo"><span>Seu nome ou @ (opcional)</span><input name="nome" maxlength="60"></label>
+        <label class="campo largo"><span>Por que eu deveria jogar ou ver? (opcional)</span><textarea name="texto" rows="3" maxlength="500"></textarea></label>
+        <label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+        <button class="btn cut" type="submit">Enviar sugestão</button>
+      </form><p class="msg" role="status"></p>`;
+  });
+  document.addEventListener("submit", async e => {
+    const f = e.target.closest(".sug form"); if (!f) return;
+    e.preventDefault();
+    const box = f.parentElement, msg = box.querySelector(".msg"), v = Object.fromEntries(new FormData(f));
+    const diz = (t, ok) => { msg.textContent = t; msg.className = "msg" + (ok ? "" : " erro"); };
+    if (v.site) return diz("Sugestão enviada. Valeu!", true);
+    const titulo = String(v.titulo || "").trim();
+    if (!titulo) { f.titulo.focus(); return diz("Escreva o nome do que você está sugerindo.", false); }
+    const ult = +lerLocal("jarlos-sug-ult", 0);
+    if (Date.now() - ult < 60000) return diz("Calma, espere um minutinho antes de mandar outra.", false);
+    f.querySelector("button").disabled = true;
+    try {
+      await com().sugerir({tipo: TIPOS.includes(v.tipo) ? v.tipo : TIPOS[0], titulo: titulo.slice(0, 120), texto: String(v.texto || "").trim().slice(0, 500), nome: String(v.nome || "").trim().slice(0, 60)});
+      localStorage.setItem("jarlos-sug-ult", Date.now());
+      f.titulo.value = ""; f.texto.value = "";
+      diz("Sugestão enviada. Valeu!", true);
+    } catch (err) { console.warn(err); diz("Não consegui enviar agora. Tente de novo mais tarde.", false); }
+    f.querySelector("button").disabled = false;
+  });
+  const carregarComunidade = async () => {
+    try { [votos, meuId] = await Promise.all([com().votos(), com().meuId()]); comunidadeOk = true; }
+    catch (e) { console.warn("Votação e sugestões desligadas (confira as regras do Firebase)", e); }
+    desenharVotos(); desenharSugForms();
+    if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); }
   };
 
   const iniciar = async () => {
@@ -610,7 +728,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       try { const s = localStorage.getItem(CHAVE); if (s) dados = {...dados, ...JSON.parse(s)}; } catch (e) {}
     }
     render(dados);
-    if (fb) fb.quem(u => { usuario = u; desenharAdmin(); });
+    carregarComunidade();
+    if (!fb) carregarSugs();
+    if (fb) fb.quem(u => { const antes = usuario; usuario = u && !u.isAnonymous ? u : null; if (usuario && !antes) carregarSugs(); desenharAdmin(); });
     carregarAuto().then(a => { if (!a) return; auto = a; render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); autoAvancar(); desenharForm(); } });
     desenharAdmin();
   };
@@ -625,7 +745,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
-  let usuario = null, rasc = null, sujo = false;
+  let usuario = null, rasc = null, sujo = false, sugs = null, sugApagar = new Set();
+  const carregarSugs = async () => {
+    try { sugs = (await com().sugestoes()).sort((a, b) => (b.t || 0) - (a.t || 0)); } catch (e) { sugs = null; }
+    if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); }
+  };
+  const CAT_SUG = {"Anime": "Animes", "Série": "Séries", "Livro": "Livros", "Produto": "Produtos"};
 
   const campo = (id, rot, tipo, val) => {
     const v = esc(val ?? "");
@@ -685,7 +810,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       ${pend.map(z => `<div class="detect">${art(z)}<div><b>${esc(z.titulo)}</b><span>${esc(z.plataforma)} · ${esc(z.ano)}${z.horas ? " · " + esc(z.horas) + "h" : ""} · <span class="ok">${esc(z.motivo)}</span></span></div>
         <div class="acoes"><button type="button" data-op="zconf" data-id="${esc(z.id)}">Confirmar</button><button type="button" class="del" data-op="zign" data-id="${esc(z.id)}">Não zerei</button></div></div>`).join("")}
     </fieldset>`;
-    $("adminForm").innerHTML = sobre + automatico + listas;
+    const c = contagem(d), lista = (d.fila || []).filter(j => j.titulo), novas = (sugs || []).filter(x => !sugApagar.has(x.id));
+    const galera = `<fieldset class="bloco cut"><legend>Votação e sugestões <small>${novas.length ? novas.length + " sugest" + (novas.length > 1 ? "ões" : "ão") + " nova" + (novas.length > 1 ? "s" : "") : "galera"}</small></legend>
+      ${comunidadeOk ? "" : `<p class="autoInfo erro">Ainda desligado: falta atualizar as regras do Firebase e ativar o login anônimo (veja o LEIA-ME).</p>`}
+      <label class="chk"><input id="a-votacao" type="checkbox"${d.votacao !== false ? " checked" : ""}> Votação aberta na página da fila</label>
+      <p class="dica" style="margin-top:12px">${lista.map(j => `${esc(j.titulo)}: <b>${c[j.titulo] || 0}</b>`).join(" · ") || "A fila está vazia."}</p>
+      <button type="button" class="sair" data-op="zerarVotos">Zerar votos (começa uma votação nova ao salvar)</button>
+      <p class="dica" style="margin-top:18px"><b>Sugestões da galera.</b> Aprovar coloca no fim da fila (jogos) ou nas recomendações; depois é só salvar.</p>
+      ${novas.map(x => `<div class="sugItem"><div><b>${esc(x.titulo)}</b><span>${esc(x.tipo)}${x.nome ? " · por " + esc(x.nome) : ""}${x.t ? " · " + esc(new Date(x.t).toLocaleDateString("pt-BR")) : ""}</span>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}</div>
+        <div class="acoes"><button type="button" data-op="sugOk" data-sid="${esc(x.id)}">Aprovar</button><button type="button" class="del" data-op="sugNao" data-sid="${esc(x.id)}">Recusar</button></div></div>`).join("") || `<p class="vazio">${sugs ? "Nenhuma sugestão nova." : comunidadeOk ? "Carregando..." : ""}</p>`}
+    </fieldset>`;
+    $("adminForm").innerHTML = sobre + automatico + galera + listas;
     carregarCapas();
   };
 
@@ -709,6 +844,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     for (const f of ["nome", "horario", "bio", "linkLive"]) if (g("a-" + f)) d[f] = g("a-" + f).value.trim();
     for (const f of ["avatar", "fundo"]) { const el = g("a-" + f); if (el) d[f] = el.value.trim() || el.dataset.dados || ""; }
     d.aoVivo = !!g("a-aoVivo")?.checked;
+    if (g("a-votacao")) d.votacao = g("a-votacao").checked;
     if (g("a-jogandoAuto")) d.jogandoAuto = g("a-jogandoAuto").checked;
     document.querySelectorAll("#adminForm select[data-final-id]").forEach(el => { d.finais = d.finais || {}; if (el.value) d.finais[el.dataset.finalId] = el.value; else delete d.finais[el.dataset.finalId]; });
     for (const [k, s] of Object.entries(ESQ)) (d[k] || []).forEach((it, i) => s.c.forEach(([f, , tipo]) => {
@@ -811,6 +947,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   $("adminForm").addEventListener("click", e => {
     const b = e.target.closest("button[data-op]"); if (!b) return;
     ler();
+    if (b.dataset.op === "zerarVotos") { rasc.rodada = (+rasc.rodada || 0) + 1; sujo = true; aviso("Votos zerados. Salve para valer.", false); desenharForm(); return; }
+    if (b.dataset.sid) {
+      const x = (sugs || []).find(y => y.id === b.dataset.sid); if (!x) return;
+      if (b.dataset.op === "sugOk") {
+        if (CAT_SUG[x.tipo]) (rasc.recomendacoes = rasc.recomendacoes || []).push({categoria: CAT_SUG[x.tipo], titulo: x.titulo, texto: x.texto || "", link: ""});
+        else (rasc.fila = rasc.fila || []).push({titulo: x.titulo, plataforma: "", motivo: x.nome ? `Sugestão de ${x.nome}` : "Sugestão da galera", capa: ""});
+        sugApagar.add(x.id); sujo = true; aviso(`${x.titulo} entrou ${CAT_SUG[x.tipo] ? "nas recomendações" : "na fila"}. Salve para valer.`, false); desenharForm();
+      } else {
+        b.disabled = true;
+        com().apagarSugestao(x.id).then(() => { sugs = sugs.filter(y => y !== x); desenharForm(); }).catch(e => { b.disabled = false; aviso("Não consegui recusar: " + (e.code || e.message), false); });
+      }
+      return;
+    }
     if (b.dataset.id) {
       const z = detectados(rasc).find(x => x.id === b.dataset.id);
       if (z && b.dataset.op === "zconf") (rasc.zerados = rasc.zerados || []).unshift({titulo: z.titulo, ano: z.ano, horas: z.horas, nota: "", capa: z.capa, auto: z.id});
@@ -832,12 +981,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     try {
       if (fb) await fb.salvar(rasc); else localStorage.setItem(CHAVE, JSON.stringify(rasc));
       dados = copia(rasc); render(dados); sujo = false;
+      for (const id of sugApagar) { try { await com().apagarSugestao(id); sugs = (sugs || []).filter(y => y.id !== id); } catch (e) {} }
+      sugApagar.clear();
       aviso(fb ? "Salvo! O site já está atualizado." : "Salvo neste navegador (modo de teste).", true);
       rasc = copia(dados); desenharForm(); await autoAvancar();
     } catch (e) { aviso("Não consegui salvar: " + (e.code || e.message || e), false); }
     $("adminSalvar").disabled = false;
   });
-  $("adminDesfazer").addEventListener("click", () => { rasc = copia(dados); sujo = false; desenharForm(); aviso("Alterações descartadas.", true); });
+  $("adminDesfazer").addEventListener("click", () => { rasc = copia(dados); sujo = false; sugApagar.clear(); desenharForm(); aviso("Alterações descartadas.", true); });
   $("adminEntrar").addEventListener("click", async () => { try { await fb.entrar(); } catch (e) { aviso("Não consegui entrar: " + (e.code || e.message), false); } });
   $("adminSair").addEventListener("click", () => fb.sair());
   addEventListener("beforeunload", e => { if (sujo) e.preventDefault(); });

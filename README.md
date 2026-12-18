@@ -44,12 +44,33 @@ O painel de admin fica em `seusite/#admin` (tem um link "Área do Jarlos" no rod
          allow read: if true;
          allow write: if souEu() && request.resource.data.d.size() < 400000;
        }
+       // votação: cada visitante (login anônimo) tem um voto, que pode trocar
+       match /votos/{uid} {
+         allow read: if true;
+         allow create, update: if request.auth != null && request.auth.uid == uid
+           && request.resource.data.keys().hasOnly(['jogo', 'rodada', 't'])
+           && request.resource.data.jogo is string && request.resource.data.jogo.size() <= 120
+           && request.resource.data.rodada is int && request.resource.data.t is int;
+         allow delete: if souEu();
+       }
+       // sugestões: qualquer visitante envia, só você lê e apaga
+       match /sugestoes/{id} {
+         allow create: if request.auth != null
+           && request.resource.data.keys().hasOnly(['tipo', 'titulo', 'texto', 'nome', 'uid', 't'])
+           && request.resource.data.uid == request.auth.uid
+           && request.resource.data.tipo is string && request.resource.data.tipo.size() <= 30
+           && request.resource.data.titulo is string && request.resource.data.titulo.size() > 0 && request.resource.data.titulo.size() <= 120
+           && request.resource.data.texto is string && request.resource.data.texto.size() <= 500
+           && request.resource.data.nome is string && request.resource.data.nome.size() <= 60
+           && request.resource.data.t is int;
+         allow read, delete: if souEu();
+       }
      }
    }
    ```
 
    Com isso, qualquer pessoa vê o site, mas só você consegue salvar.
-4. **Login:** vá em **Build > Authentication > Começar**. Em **Método de login**, ative o **Google**. Depois, em **Configurações > Domínios autorizados**, adicione `SEU-USUARIO.github.io`.
+4. **Login:** vá em **Build > Authentication > Começar**. Em **Método de login**, ative o **Google** e também o **Anônimo** (é o que deixa a galera votar e mandar sugestões sem criar conta). Depois, em **Configurações > Domínios autorizados**, adicione `SEU-USUARIO.github.io`.
 5. **Configuração:** vá em **Configurações do projeto** (engrenagem) **> Seus apps**, clique no ícone **Web `</>`** e registre o app (não precisa de Hosting). Ele vai mostrar um bloco `const firebaseConfig = { ... }`.
 6. Abra o `firebase-config.js` no GitHub (clique no arquivo e depois no lápis para editar) e troque `const FIREBASE_CONFIG = null;` pelo bloco que o Firebase mostrou, mudando o nome para `FIREBASE_CONFIG`. Clique em **Commit changes**.
 
