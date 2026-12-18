@@ -45,7 +45,7 @@ else try {
     if (!c) throw new Error(`Canal @${HANDLE} não encontrado.`);
     up = c.contentDetails.relatedPlaylists.uploads; canal = c.id;
   }
-  const ids = (await yt("playlistItems", {part: "contentDetails", playlistId: up, maxResults: 25})).items.map(i => i.contentDetails.videoId);
+  const ids = (await yt("playlistItems", {part: "contentDetails", playlistId: up, maxResults: 50})).items.map(i => i.contentDetails.videoId);
   const vs = ids.length ? (await yt("videos", {part: "snippet,contentDetails,liveStreamingDetails", id: ids.join(",")})).items : [];
   const live = vs.find(v => v.snippet.liveBroadcastContent === "live");
   const thumb = v => v.snippet.thumbnails?.maxres?.url || v.snippet.thumbnails?.high?.url || v.snippet.thumbnails?.medium?.url || "";
@@ -55,7 +55,7 @@ else try {
   saida = {
     uploads: up, canal,
     aoVivo: live ? {id: live.id, titulo: live.snippet.title, inicio: live.liveStreamingDetails?.actualStartTime || "", thumb: thumb(live)} : null,
-    videos: lista.filter(v => !v.short).slice(0, 8), shorts: lista.filter(v => v.short).slice(0, 8)
+    videos: lista.filter(v => !v.short && !v.live).slice(0, 8), shorts: lista.filter(v => v.short).slice(0, 8)
   };
   // avisos no Discord
   if (live && avisos.live !== live.id) {
