@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-18T21:39:27.722Z",
+  "atualizado": "2026-12-18T23:34:24.192Z",
   "steamVarrido": true,
   "recentes": [
     {
@@ -1094,6 +1094,24 @@
   ],
   "zerados": [
     {
+      "id": "psn:NPWR21085_00",
+      "titulo": "Grand Theft Auto VI",
+      "plataforma": "PS5",
+      "horas": 82,
+      "ano": 2026,
+      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/1c8e3e304f0bad2d99ffed828ad460ebe5949608cb82a5dd.png",
+      "motivo": "Troféu final"
+    },
+    {
+      "id": "steam:1030300",
+      "titulo": "Hollow Knight: Silksong",
+      "plataforma": "PC",
+      "horas": 11,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030300/header.jpg",
+      "ano": 2026,
+      "motivo": "Conquista final"
+    },
+    {
       "id": "psn:NPWR46362_00",
       "titulo": "LEGO® Batman™: Legacy of the Dark Knight",
       "plataforma": "PS5",
@@ -1101,6 +1119,15 @@
       "ano": 2026,
       "capa": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR46362_00/0eae9c21-b96e-4e78-802c-fc00e644608c.png",
       "motivo": "Platina"
+    },
+    {
+      "id": "steam:339340",
+      "titulo": "Resident Evil 0",
+      "plataforma": "PC",
+      "horas": 12,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/339340/header.jpg",
+      "ano": 2026,
+      "motivo": "Conquista final"
     },
     {
       "id": "psn:NPWR20813_00",
