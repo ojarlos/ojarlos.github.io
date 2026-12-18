@@ -1,7 +1,250 @@
 {
-  "atualizado": "",
+  "atualizado": "2026-12-18T21:33:07.842Z",
   "steamVarrido": false,
-  "recentes": [],
-  "zerados": [],
-  "erros": []
+  "recentes": [
+    {
+      "id": "psn:NPWR21085_00",
+      "titulo": "Grand Theft Auto VI",
+      "plataforma": "PS5",
+      "horas": 82,
+      "progresso": 44,
+      "conquistas": "26/55",
+      "ultimaVez": "2026-12-08T03:11:04.060000Z",
+      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/1c8e3e304f0bad2d99ffed828ad460ebe5949608cb82a5dd.png"
+    },
+    {
+      "id": "psn:NPWR10793_00",
+      "titulo": "Batman: Return to Arkham",
+      "plataforma": "PS",
+      "horas": 0,
+      "progresso": 100,
+      "conquistas": "48/48",
+      "ultimaVez": "2026-12-08T01:53:08.040000Z",
+      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202010/2822/uZRKxtYmR20dl372YaOmJDdW.png"
+    }
+  ],
+  "zerados": [
+    {
+      "id": "psn:NPWR46362_00",
+      "titulo": "LEGO® Batman™: Legacy of the Dark Knight",
+      "plataforma": "PS5",
+      "horas": "",
+      "ano": 2026,
+      "capa": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR46362_00/0eae9c21-b96e-4e78-802c-fc00e644608c.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR20813_00",
+      "titulo": "Marvel's Spider-Man Remastered",
+      "plataforma": "PS5",
+      "horas": "",
+      "ano": 2025,
+      "capa": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20813_00/19515081-883c-41e2-9c49-8a8706c59efc.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR23378_00",
+      "titulo": "Marvel's Spider-Man 2",
+      "plataforma": "PS5",
+      "horas": 82,
+      "ano": 2023,
+      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202306/1219/97e9f5fa6e50c185d249956c6f198a2652a9217e69a59ecd.jpg",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR20684_00",
+      "titulo": "Marvel's Spider-Man: Miles Morales",
+      "plataforma": "PS5",
+      "horas": 34,
+      "ano": 2023,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2417/tnCutdREPv6Pa7atqb8MTxGW.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR05818_00",
+      "titulo": "Bloodborne",
+      "plataforma": "PS4",
+      "horas": 153,
+      "ano": 2020,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2614/O2Z66UWrZH8zcejxopwWxhGu.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR17396_00",
+      "titulo": "DRAGON BALL Z: KAKAROT",
+      "plataforma": "PS4",
+      "horas": 106,
+      "ano": 2020,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/0613/ZzehOQTSSTpBRaUta653LZf6.jpg",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR19232_00",
+      "titulo": "Marvel's Spider-Man: Miles Morales",
+      "plataforma": "PS4",
+      "horas": 34,
+      "ano": 2020,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2417/tnCutdREPv6Pa7atqb8MTxGW.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR05706_00",
+      "titulo": "Minecraft: PlayStation®4 Edition",
+      "plataforma": "PS4",
+      "horas": "",
+      "ano": 2020,
+      "capa": "https://image.api.playstation.com/trophy/np/NPWR05706_00_003C44BDCCF6EB21301F194F8CEF00BD1F4DC538D0/82D9739A2BD62B99475DD8B0E1ABE8C33C7A58D1.PNG",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR12518_00",
+      "titulo": "God of War",
+      "plataforma": "PS4",
+      "horas": 73,
+      "ano": 2019,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2217/KAmUQWQ5V9QF3XDzmty1VkKj.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR10600_00",
+      "titulo": "RESIDENT EVIL 5",
+      "plataforma": "PS4",
+      "horas": 69,
+      "ano": 2019,
+      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202010/0508/NGPtdnXRyC6OryazkwCTBfZK.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR13087_00",
+      "titulo": "A Way Out",
+      "plataforma": "PS4",
+      "horas": 29,
+      "ano": 2018,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202011/0204/FJ6nTizpJ2fM52kD2QyCUrLr.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR10793_00",
+      "titulo": "Batman: Return to Arkham - Arkham Asylum",
+      "plataforma": "PS4",
+      "horas": "",
+      "ano": 2018,
+      "capa": "https://image.api.playstation.com/trophy/np/NPWR10793_00_001C51C206F64F7E24DC45425E265840126C5B420C/1B863E6C4394F3C084915F80BFF34D3A20711ED0.PNG",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR09167_00",
+      "titulo": "Marvel's Spider-Man",
+      "plataforma": "PS4",
+      "horas": 79,
+      "ano": 2018,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2122/19xis9VT5XfnXsLSMkxUjvVd.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR09801_00",
+      "titulo": "Uncharted 3: Drake’s Deception™ Remastered",
+      "plataforma": "PS4",
+      "horas": "",
+      "ano": 2018,
+      "capa": "https://image.api.playstation.com/trophy/np/NPWR09801_00_0003DB32F8F3DD21C49BEFE52FE4341AC768FEC122/A66289B0C7CFF0FF4C2FB3B6E6D23BDA03D90A38.PNG",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR11243_00",
+      "titulo": "Batman",
+      "plataforma": "PS4",
+      "horas": 10,
+      "ano": 2017,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202011/0204/sIn6nrGTbHeuIfIRnJMv13vr.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR08268_00",
+      "titulo": "God of War III Remastered",
+      "plataforma": "PS4",
+      "horas": 36,
+      "ano": 2017,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2917/qKv4pRqoGFvnoUKyDSLg17ne.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR05740_00",
+      "titulo": "inFAMOUS Second Son™",
+      "plataforma": "PS4",
+      "horas": 33,
+      "ano": 2017,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2122/LbSCli0LHy5Ou5yRfts6X7UB.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR07875_00",
+      "titulo": "Life Is Strange™",
+      "plataforma": "PS4",
+      "horas": 17,
+      "ano": 2017,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202011/0204/yw1UeOOmtzvTNfJ1y3tz291h.jpg",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR07228_00",
+      "titulo": "Tales from the Borderlands",
+      "plataforma": "PS4",
+      "horas": 9,
+      "ano": 2017,
+      "capa": "https://image.api.playstation.com/vulcan/img/rnd/202102/1520/TZxWfDzw7v6U6LKhzIVqsFGI.jpg",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR07240_00",
+      "titulo": "The Wolf Among Us",
+      "plataforma": "PS4",
+      "horas": 13,
+      "ano": 2017,
+      "capa": "https://image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01009_00/4/i_6efe059b013e55b4da55f0c3e9964d063143dfe4ff6c2e1fd55aa2e4ea505a46/i/pic0.png",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR07028_00",
+      "titulo": "Uncharted 4: A Thief’s End™",
+      "plataforma": "PS4",
+      "horas": "",
+      "ano": 2017,
+      "capa": "https://image.api.playstation.com/trophy/np/NPWR07028_00_00328912165EFFF45B65627D1975AB169F7A096025/0CAA52366C0F14C85A71FACB36BDD29122DF85D6.PNG",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR07243_00",
+      "titulo": "The Walking Dead: Season 2",
+      "plataforma": "PS4",
+      "horas": 6,
+      "ano": 2015,
+      "capa": "https://image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01010_00/3/i_f5c0ea7f009f8fbbcde532c31f16b7c40bb49e4619a55c074cdb01bf1e51fdb6/i/pic0.png",
+      "motivo": "100% dos troféus"
+    },
+    {
+      "id": "psn:NPWR09799_00",
+      "titulo": "Uncharted 2: Among Thieves™ Remastered",
+      "plataforma": "PS4",
+      "horas": "",
+      "ano": 2015,
+      "capa": "https://image.api.playstation.com/trophy/np/NPWR09799_00_0009FFAF42CF52FE5336A7C64CF4E1C0ECC1AE2D98/24B608015A2419B349F0D9A29C439C6AA7FD63A7.PNG",
+      "motivo": "Platina"
+    },
+    {
+      "id": "psn:NPWR09798_00",
+      "titulo": "Uncharted: Drake’s Fortune™ Remastered",
+      "plataforma": "PS4",
+      "horas": "",
+      "ano": 2015,
+      "capa": "https://image.api.playstation.com/trophy/np/NPWR09798_00_0004C451BA0D520B43DBB2C20D0EB0B47AEEB9FEAF/B4203E044C57963E48475359B3DF9E0C5E3885FC.PNG",
+      "motivo": "Platina"
+    }
+  ],
+  "erros": [
+    {
+      "fonte": "steam",
+      "msg": "Steam respondeu 500 em ISteamUserStats/GetPlayerAchievements/v1/"
+    }
+  ]
 }
