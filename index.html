@@ -125,6 +125,10 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 
 .fila{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .fila li{display:grid;grid-template-columns:64px 140px minmax(0,1fr) auto;gap:20px;align-items:center;padding:14px 22px 14px 18px;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.fila .sub{display:flex!important;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fila .sub em{font-style:normal;padding:3px 10px;font-size:13px;font-weight:600;color:var(--soft);background:rgba(255,255,255,.06)}
+.fila .sub em.agora{color:var(--ink);background:rgba(255,65,87,.18)}
+.fila .sub i{font-style:normal;color:var(--red)}
 .fila li:hover{transform:translateX(4px);border-color:rgba(140,170,255,.4)}
 .fila .n{font-family:"Bebas Neue",sans-serif;font-size:48px;line-height:1;color:rgba(238,242,251,.25);text-align:center}
 .fila li:first-child{border-color:var(--red);background:linear-gradient(90deg,rgba(255,65,87,.16),var(--panel) 60%)}
@@ -690,6 +694,25 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     catch (er) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selecionado"; }
     setTimeout(() => b.textContent = "Copiar", 2000);
   });
+  // fila: jogos da mesma franquia ocupam uma posição só.
+  // Usa o campo "Franquia" do painel; sem ele, agrupa jogos que começam com as mesmas 2+ palavras (ex.: "Resident Evil 2" e "Resident Evil 3").
+  const palavras = t => String(t || "").replace(/[™®©]/g, "").split(/\s+/).filter(Boolean);
+  const prefixo = (a, b) => { const A = palavras(a), B = palavras(b); let n = 0; while (n < A.length && n < B.length && norm(A[n]) && norm(A[n]) === norm(B[n])) n++; return n; };
+  const agrupar = fila => {
+    fila = (fila || []).filter(j => j.titulo);
+    const chave = fila.map((j, i) => {
+      const f = String(j.franquia || "").trim(); if (f) return f;
+      let melhor = 0; fila.forEach((o, k) => { if (k !== i && !String(o.franquia || "").trim()) melhor = Math.max(melhor, prefixo(j.titulo, o.titulo)); });
+      return melhor >= 2 ? palavras(j.titulo).slice(0, melhor).join(" ").replace(/[:\-–]+$/, "") : "";
+    });
+    // dois jogos podem ter prefixos de tamanhos diferentes com a mesma franquia: usa o mais curto em comum
+    const nomes = [...new Set(chave.filter(Boolean))].sort((a, b) => palavras(a).length - palavras(b).length);
+    const final = chave.map(c => c && (nomes.find(n => norm(c).startsWith(norm(n))) || c));
+    const slots = [];
+    fila.forEach((j, i) => { const k = final[i]; const s = k && slots.find(x => x.franquia && norm(x.titulo) === norm(k)); if (s) s.jogos.push(j); else slots.push(k ? {titulo: k, franquia: true, jogos: [j]} : {titulo: j.titulo, jogos: [j]}); });
+    return slots.map(x => x.franquia && x.jogos.length < 2 ? {titulo: x.jogos[0].titulo, jogos: x.jogos} : x);
+  };
+
   // zerados: da nota mais alta para a mais baixa; sem nota vão para o fim, na ordem em que estão
   const temNota = j => j.nota !== "" && j.nota != null && !isNaN(+j.nota);
   const porNota = L => L.map((j, i) => [j, i]).sort(([a, i], [b, k]) => (temNota(b) - temNota(a)) || (temNota(a) ? +b.nota - +a.nota : 0) || i - k).map(([j]) => j);
@@ -855,8 +878,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     }).join("");
     $("horario").textContent = D.horario || "A definir";
 
-    $("listaFila").innerHTML = (D.fila || []).map((j, i) => `
-      <li class="cut"><span class="n">${String(i + 1).padStart(2, "0")}</span>${art(j)}<div>${i ? "" : `<span class="prox">Próxima</span>`}<b>${esc(j.titulo)}</b><span>${esc(j.motivo)}</span></div>${j.plataforma ? `<span class="tag">${esc(j.plataforma)}</span>` : "<span></span>"}</li>`).join("") || `<p class="vazio">A fila está vazia.</p>`;
+    $("listaFila").innerHTML = agrupar(D.fila).map((s, i) => { const j = s.jogos[0], plats = [...new Set(s.jogos.map(x => x.plataforma).filter(Boolean))].join(" / ");
+      return `<li class="cut${s.franquia ? " franquia" : ""}"><span class="n">${String(i + 1).padStart(2, "0")}</span>${art(s.franquia ? {...j, titulo: s.titulo} : j)}<div>${i ? "" : `<span class="prox">Próxima</span>`}<b>${esc(s.titulo)}</b>${s.franquia
+        ? `<span>Franquia · ${s.jogos.length} jogos</span><span class="sub">${s.jogos.map((x, k) => `<em${k ? "" : ` class="agora"`}>${k ? "" : "<i>Começa por</i> "}${esc(x.titulo)}</em>`).join("")}</span>`
+        : `<span>${esc(j.motivo)}</span>`}</div>${plats ? `<span class="tag">${esc(plats)}</span>` : "<span></span>"}</li>`; }).join("") || `<p class="vazio">A fila está vazia.</p>`;
 
     const az = Object.fromEntries((auto?.zerados || []).map(x => [x.id, x]));
     const z = porNota((D.zerados || []).map(j => { const a = az[j.auto]; return a ? {...j, horas: j.horas || a.horas, capa: j.capa || a.capa} : j; }));
@@ -983,12 +1008,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   let votos = null, meuId = "", comunidadeOk = false, msgVoto = ["", true];
   const rodada = () => +dados.rodada || 0;
   const contagem = (D = dados) => {
-    const nomes = new Set((D.fila || []).map(j => j.titulo)), c = {};
+    const nomes = new Set(agrupar(D.fila).map(s => s.titulo)), c = {};
     (votos || []).forEach(v => { if (v.rodada === (+D.rodada || 0) && nomes.has(v.jogo)) c[v.jogo] = (c[v.jogo] || 0) + 1; });
     return c;
   };
   const desenharVotos = () => {
-    const box = $("votacao"), fila = (dados.fila || []).filter(j => j.titulo);
+    const box = $("votacao"), fila = agrupar(dados.fila);
     box.hidden = !comunidadeOk || dados.votacao === false || fila.length < 2;
     if (box.hidden) return;
     const c = contagem(), total = Object.values(c).reduce((a, b) => a + b, 0);
@@ -1089,7 +1114,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const ESQ = {
     redes: {t: "Redes sociais", item: "rede", c: [["nome", "Nome (ex.: YouTube)"], ["usuario", "@ ou texto"], ["link", "Link", "url"]]},
     jogandoAgora: {t: "Jogando agora", item: "jogo", dica: "O primeiro é a missão atual; os outros aparecem como 'também na live'.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["progresso", "Progresso (%)", "number"], ["nota", "Comentário curto"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
-    fila: {t: "Fila de jogos", item: "jogo", dica: "Use as setas para mudar a ordem. O primeiro é o próximo.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["motivo", "Motivo (ex.: pedido do chat)"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
+    fila: {t: "Fila de jogos", item: "jogo", dica: "Use as setas para mudar a ordem. O primeiro é o próximo. Jogos da mesma franquia viram uma posição só no site: o site agrupa sozinho os que começam igual (ex.: Resident Evil 2 e 3), ou use o campo Franquia.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["franquia", "Franquia (opcional)"], ["motivo", "Motivo (ex.: pedido do chat)"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     zerados: {t: "Jogos zerados", item: "jogo", dica: "A ordem é automática: da nota mais alta para a mais baixa. Os jogos sem nota ficam no fim.", c: [["titulo", "Jogo"], ["live", "Zerei em live", "check"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     resident: {t: "Resident Evil", item: "Resident", dica: "Cada Resident vira um botão na aba. Nos puzzles, separe cada um com uma linha em branco: a primeira linha é o nome do puzzle e as de baixo, a solução.", c: [["titulo", "Jogo (ex.: Resident Evil 2 Remake)"], ["ano", "Ano de lançamento", "number"], ["nota", "Comentário curto"], ["lore", "Vídeo da lore completa (link do YouTube)", "url"], ["playlist", "Playlist do gameplay (link do YouTube)", "url"], ["puzzlesLink", "Vídeo ou página com os puzzles (opcional)", "url"], ["puzzles", "Solução dos puzzles", "area"], ["capa", "Imagem do jogo (16:9)", "img"]]},
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
@@ -1185,7 +1210,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       ${pend.map(z => `<div class="detect">${art(z)}<div><b>${esc(z.titulo)}</b><span>${esc(z.plataforma)} · ${esc(z.ano)}${z.horas ? " · " + esc(z.horas) + "h" : ""} · <span class="ok">${esc(z.motivo)}</span></span></div>
         <div class="acoes"><button type="button" data-op="zconf" data-id="${esc(z.id)}">Confirmar</button><button type="button" class="del" data-op="zign" data-id="${esc(z.id)}">Não zerei</button></div></div>`).join("")}
     </fieldset>`;
-    const c = contagem(d), lista = (d.fila || []).filter(j => j.titulo), novas = (sugs || []).filter(x => !sugApagar.has(x.id));
+    const c = contagem(d), lista = agrupar(d.fila), novas = (sugs || []).filter(x => !sugApagar.has(x.id));
     const galera = `<fieldset class="bloco cut"><legend>Votação e sugestões <small>${novas.length ? novas.length + " sugest" + (novas.length > 1 ? "ões" : "ão") + " nova" + (novas.length > 1 ? "s" : "") : "galera"}</small></legend>
       ${comunidadeOk ? "" : `<p class="autoInfo erro">Ainda desligado: falta atualizar as regras do Firebase e ativar o login anônimo (veja o LEIA-ME).</p>`}
       <label class="chk"><input id="a-votacao" type="checkbox"${d.votacao !== false ? " checked" : ""}> Votação aberta na página da fila</label>
