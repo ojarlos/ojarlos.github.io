@@ -688,6 +688,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     catch (er) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selecionado"; }
     setTimeout(() => b.textContent = "Copiar", 2000);
   });
+  // zerados: da nota mais alta para a mais baixa; sem nota vão para o fim, na ordem em que estão
+  const temNota = j => j.nota !== "" && j.nota != null && !isNaN(+j.nota);
+  const porNota = L => L.map((j, i) => [j, i]).sort(([a, i], [b, k]) => (temNota(b) - temNota(a)) || (temNota(a) ? +b.nota - +a.nota : 0) || i - k).map(([j]) => j);
+
   // ---------- quiz: qual herói você seria? ----------
   const HEROIS = {
     aranha: {n: "Homem-Aranha", c: "#e23636", d: "Você carrega o peso do mundo nas costas e ainda arruma tempo para uma piada. Ajuda quem precisa sem esperar nada em troca, mesmo quando a vida pessoal está um caos."},
@@ -853,7 +857,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <li class="cut"><span class="n">${String(i + 1).padStart(2, "0")}</span>${art(j)}<div>${i ? "" : `<span class="prox">Próxima</span>`}<b>${esc(j.titulo)}</b><span>${esc(j.motivo)}</span></div>${j.plataforma ? `<span class="tag">${esc(j.plataforma)}</span>` : "<span></span>"}</li>`).join("") || `<p class="vazio">A fila está vazia.</p>`;
 
     const az = Object.fromEntries((auto?.zerados || []).map(x => [x.id, x]));
-    const z = (D.zerados || []).map(j => { const a = az[j.auto]; return a ? {...j, horas: j.horas || a.horas, capa: j.capa || a.capa} : j; });
+    const z = porNota((D.zerados || []).map(j => { const a = az[j.auto]; return a ? {...j, horas: j.horas || a.horas, capa: j.capa || a.capa} : j; }));
     const ano = new Date().getFullYear();
     const horas = z.reduce((s, j) => s + (+j.horas || 0), 0);
     $("stats").innerHTML = [[z.length, "jogos zerados"], [horas.toLocaleString("pt-BR"), "horas de jogo"], [z.filter(j => +j.ano === ano).length, `zerados em ${ano}`]]
@@ -1083,7 +1087,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     redes: {t: "Redes sociais", item: "rede", c: [["nome", "Nome (ex.: YouTube)"], ["usuario", "@ ou texto"], ["link", "Link", "url"]]},
     jogandoAgora: {t: "Jogando agora", item: "jogo", dica: "O primeiro é a missão atual; os outros aparecem como 'também na live'.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["progresso", "Progresso (%)", "number"], ["nota", "Comentário curto"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     fila: {t: "Fila de jogos", item: "jogo", dica: "Use as setas para mudar a ordem. O primeiro é o próximo.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["motivo", "Motivo (ex.: pedido do chat)"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
-    zerados: {t: "Jogos zerados", item: "jogo", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
+    zerados: {t: "Jogos zerados", item: "jogo", dica: "A ordem é automática: da nota mais alta para a mais baixa. Os jogos sem nota ficam no fim.", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     resident: {t: "Resident Evil", item: "Resident", dica: "Cada Resident vira um botão na aba. Nos puzzles, separe cada um com uma linha em branco: a primeira linha é o nome do puzzle e as de baixo, a solução.", c: [["titulo", "Jogo (ex.: Resident Evil 2 Remake)"], ["ano", "Ano de lançamento", "number"], ["nota", "Comentário curto"], ["lore", "Vídeo da lore completa (link do YouTube)", "url"], ["playlist", "Playlist do gameplay (link do YouTube)", "url"], ["puzzlesLink", "Vídeo ou página com os puzzles (opcional)", "url"], ["puzzles", "Solução dos puzzles", "area"], ["capa", "Imagem do jogo (16:9)", "img"]]},
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
     fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["sistema", "Sistema (ex.: Mutants & Masterminds)"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"], ["pdf", "Ficha completa em PDF (até 6 MB)", "pdf"]]},
@@ -1420,6 +1424,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const confirmar = b => { if (b.dataset.certeza) return true; b.dataset.certeza = 1; b.textContent = "Clique de novo para remover"; setTimeout(() => { if (b.isConnected) { delete b.dataset.certeza; b.textContent = "Remover"; } }, 3000); return false; };
   $("adminSalvar").addEventListener("click", async () => {
     ler();
+    if (rasc.zerados) rasc.zerados = porNota(rasc.zerados);
     $("adminSalvar").disabled = true; aviso("Salvando...", true);
     try {
       if (fb) await fb.salvar(rasc); else localStorage.setItem(CHAVE, JSON.stringify(rasc));
