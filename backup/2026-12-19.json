@@ -1,0 +1,550 @@
+{
+ "redes": [
+  {
+   "usuario": "@ojarlos",
+   "nome": "YouTube",
+   "link": "https://www.youtube.com/ojarlos"
+  },
+  {
+   "usuario": "@ojarlos",
+   "link": "https://www.instagram.com/ojarlos/",
+   "nome": "Instagram"
+  },
+  {
+   "usuario": "@ojarlos",
+   "link": "https://www.tiktok.com/@ojarlos",
+   "nome": "TikTok"
+  },
+  {
+   "link": "https://discord.gg/pG6Exa5JJB",
+   "nome": "Discord",
+   "usuario": "Servidor da comunidade"
+  },
+  {
+   "nome": "MesaQuest",
+   "link": "https://mesaquest.com.br/usuario/o-jarlos-mp5wnypy",
+   "usuario": ""
+  }
+ ],
+ "fundo": "capa:mxsgv4m0o87n0b",
+ "avatar": "capa:mxtlvyrmb7eaxw",
+ "votacao": true,
+ "fichas": [],
+ "cupons": [
+  {
+   "descricao": "Uso único",
+   "loja": "MesaQuest",
+   "desconto": "10% OFF",
+   "codigo": "OJARLOS10",
+   "link": "https://mesaquest.com.br/",
+   "logo": "",
+   "validade": ""
+  },
+  {
+   "desconto": "10% OFF",
+   "codigo": "OJARLOS",
+   "link": "https://enxadahost.com/",
+   "validade": "",
+   "logo": "https://ajuda.enxadahost.com/hc/theming_assets/01KX2JA1T1Q0ST885G23PH5KZ2",
+   "loja": "EnxadaHost",
+   "descricao": ""
+  }
+ ],
+ "linkLive": "https://youtube.com/ojarlos",
+ "resident": [
+  {
+   "titulo": "Resident Evil 0",
+   "playlist": "https://www.youtube.com/playlist?list=PLTx41l6Ryj9Q",
+   "puzzles": "",
+   "lore": "https://youtu.be/Ngmk03OPOZk",
+   "nota": "",
+   "puzzlesLink": "https://steamcommunity.com/sharedfiles/filedetails/?id=2035504063",
+   "ano": 2002,
+   "capa": "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_download_software_1/H2x1_NSwitchDS_ResidentEvil0_image1600w.jpg"
+  },
+  {
+   "lore": "",
+   "titulo": "Resident Evil HD Remaster",
+   "puzzlesLink": "",
+   "playlist": "",
+   "puzzles": "",
+   "nota": "",
+   "ano": 2002,
+   "capa": "https://attackofthefanboy.com/wp-content/uploads/2015/01/Resident-Evil-HD-Remaster-Review-Featured.jpg"
+  },
+  {
+   "lore": "",
+   "puzzles": "",
+   "ano": 2015,
+   "nota": "",
+   "playlist": "",
+   "capa": "https://jogandocasualmente.com.br/wp-content/uploads/2020/01/resident-evil-2-capa-1024x576.jpg",
+   "titulo": "Resident Evil 2 Remake",
+   "puzzlesLink": ""
+  }
+ ],
+ "jogandoAgora": [
+  {
+   "plataforma": "PC",
+   "titulo": "Resident Evil",
+   "capa": "capa:mxsfgvt7w9hkan",
+   "nota": "",
+   "progresso": ""
+  },
+  {
+   "plataforma": "PC",
+   "progresso": 85,
+   "titulo": "Hades",
+   "capa": "capa:mxsff8j97k9jdu",
+   "nota": "COOP ft. Strike e Nalu"
+  }
+ ],
+ "horario": "Segunda a Sexta às 13hrs",
+ "ideias": [],
+ "bio": "Jogos, RPG de Supers e Conversa Boa, Ao Vivo.",
+ "aoVivo": false,
+ "jogandoAuto": false,
+ "ignorados": [
+  "psn:NPWR11243_00",
+  "psn:NPWR07228_00",
+  "psn:NPWR07240_00",
+  "psn:NPWR07243_00",
+  "psn:NPWR07875_00",
+  "steam:730"
+ ],
+ "mesas": [
+  {
+   "link": "https://mesaquest.com.br/mesas/24-horas-sem-os-vingadores-a-noite-dos-seis-09cmj02g",
+   "status": "Encerrada",
+   "papel": "Mestre",
+   "quando": "",
+   "vagas": 0,
+   "resumo": "",
+   "sessoes": 2,
+   "sistema": "Marvel Multiverse RPG",
+   "nome": "24 Horas Sem os Vingadores - A Noite dos Seis",
+   "jogadores": 4
+  },
+  {
+   "status": "Encerrada",
+   "vagas": 0,
+   "papel": "Mestre",
+   "nome": "O Cerco de Nova York",
+   "quando": "",
+   "resumo": "",
+   "link": "",
+   "sessoes": 1,
+   "sistema": "Marvel Multiverse RPG",
+   "jogadores": 4
+  },
+  {
+   "status": "Encerrada",
+   "resumo": "",
+   "sessoes": 1,
+   "quando": "",
+   "sistema": "Cyberpunk",
+   "link": "https://mesaquest.com.br/mesas/cyber-sinfonia-71swpxby",
+   "vagas": "",
+   "papel": "Jogador",
+   "nome": "Cyber-Sinfonia",
+   "jogadores": 3
+  },
+  {
+   "status": "Em andamento",
+   "resumo": "",
+   "quando": "",
+   "sessoes": 2,
+   "sistema": "DaggerHeart",
+   "jogadores": 5,
+   "link": "https://mesaquest.com.br/mesas/a-era-de-umbra-z4a065vs",
+   "papel": "Jogador",
+   "vagas": "",
+   "nome": "Era de Umbra"
+  },
+  {
+   "status": "Em andamento",
+   "vagas": "",
+   "papel": "Jogador",
+   "nome": "Demon Slayer - Kimetsu no Yaiba",
+   "sessoes": 1,
+   "sistema": "Invencível",
+   "jogadores": 4,
+   "quando": "",
+   "resumo": "",
+   "link": ""
+  },
+  {
+   "nome": "Colar Perdido de Arvandor",
+   "resumo": "",
+   "sistema": "D&D",
+   "sessoes": "",
+   "papel": "Jogador",
+   "quando": "",
+   "vagas": "",
+   "status": "Em andamento",
+   "jogadores": 5,
+   "link": ""
+  },
+  {
+   "sessoes": "",
+   "sistema": "D&D",
+   "vagas": "",
+   "papel": "Jogador",
+   "nome": "Ecos de Magia e Ruínas",
+   "status": "Em andamento",
+   "jogadores": 4,
+   "link": "",
+   "quando": "",
+   "resumo": ""
+  }
+ ],
+ "nome": "oJarlos",
+ "recomendacoes": [
+  {
+   "link": "https://www.crunchyroll.com/pt-br/series/G6NQ5DWZ6/my-hero-academia",
+   "titulo": "My Hero Academia",
+   "categoria": "Animes",
+   "texto": "Anime sobre Super-Heróis"
+  },
+  {
+   "link": "https://www.primevideo.com/detail/0RI8K407MG2FJ6F2GBY1PQTIGX?ref_=atv_dp_share_cu_r",
+   "titulo": "Invencível",
+   "categoria": "Séries",
+   "texto": "Se você gosta de Super-Heróis, você não pode deixar de ver essa série que é melhor que 90% do MCU e 100% do DCU"
+  },
+  {
+   "texto": "Uma ótima série para conhecer a mitologia grega",
+   "titulo": "Percy Jackson",
+   "categoria": "Séries",
+   "link": "https://www.disneyplus.com/pt-br/browse/entity-f1c31566-ec05-4d30-b23f-3177442233f4"
+  },
+  {
+   "titulo": "Shangri-la Frontier",
+   "texto": "A melhor representação de um Anime sobre Video-Games",
+   "categoria": "Animes",
+   "link": "https://www.crunchyroll.com/pt-br/series/G79H23Z8P/shangri-la-frontier"
+  },
+  {
+   "titulo": "Your Lie in April",
+   "texto": "Um anime emocionante pra você que quer chorar um pouco.",
+   "categoria": "Animes",
+   "link": "https://www.crunchyroll.com/pt-br/series/G63V7KN9Y/your-lie-in-april"
+  },
+  {
+   "link": "https://link.amazon/B08II8XRm",
+   "categoria": "Produtos",
+   "texto": "Microfone que o Jarlos usa nas Lives",
+   "titulo": "Microfone Fifine Am8"
+  },
+  {
+   "link": "https://link.amazon/B0h8OXYjn",
+   "titulo": "Mesa de Som Fifine SC3",
+   "categoria": "Produtos",
+   "texto": "Mesa de Som que o Jarlos usa nas Lives"
+  },
+  {
+   "texto": "Fone que o Jarlos usa nas lives",
+   "titulo": "Fone HyperX Earbuds 3",
+   "link": "https://link.amazon/B0fYSihV2",
+   "categoria": "Produtos"
+  },
+  {
+   "link": "https://www.crunchyroll.com/pt-br/series/GJ0H7QGQK/zom-100-bucket-list-of-the-dead",
+   "categoria": "Animes",
+   "texto": "Esse Anime tem uma mensagem muito bonita",
+   "titulo": "ZOM 100: Bucket List of The Dead"
+  },
+  {
+   "link": "https://www.crunchyroll.com/pt-br/series/GY5P48XEY/demon-slayer-kimetsu-no-yaiba",
+   "titulo": "Demon Slayer: Kimetsu no Yaiba",
+   "categoria": "Animes",
+   "texto": "O Anime é lindo."
+  },
+  {
+   "link": "https://www.crunchyroll.com/pt-br/series/GDKHZEP8W/mashle-magic-and-muscles",
+   "titulo": "MASHLE: MAGIA E MUSCULOS",
+   "texto": "Anime super divertido e engraçado.",
+   "categoria": "Animes"
+  },
+  {
+   "categoria": "Animes",
+   "titulo": "To be Hero X",
+   "texto": "A Arte desse anime é algo diferente de tudo que já vi",
+   "link": "https://www.crunchyroll.com/pt-br/series/GQWH0M1J3/to-be-hero-x"
+  }
+ ],
+ "zerados": [
+  {
+   "capa": "capa:mxsfe70ftacn8v",
+   "nota": "",
+   "horas": 12,
+   "titulo": "Resident Evil 0",
+   "ano": 2026,
+   "auto": "steam:339340"
+  },
+  {
+   "horas": 82,
+   "nota": "",
+   "titulo": "Grand Theft Auto VI",
+   "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202606/1818/1c8e3e304f0bad2d99ffed828ad460ebe5949608cb82a5dd.png",
+   "auto": "psn:NPWR21085_00",
+   "ano": 2026
+  },
+  {
+   "ano": 2015,
+   "auto": "psn:NPWR09798_00",
+   "capa": "https://image.api.playstation.com/trophy/np/NPWR09798_00_0004C451BA0D520B43DBB2C20D0EB0B47AEEB9FEAF/B4203E044C57963E48475359B3DF9E0C5E3885FC.PNG",
+   "titulo": "Uncharted: Drake’s Fortune™ Remastered",
+   "nota": "",
+   "horas": ""
+  },
+  {
+   "titulo": "Uncharted 2: Among Thieves™ Remastered",
+   "auto": "psn:NPWR09799_00",
+   "ano": 2015,
+   "horas": "",
+   "capa": "https://image.api.playstation.com/trophy/np/NPWR09799_00_0009FFAF42CF52FE5336A7C64CF4E1C0ECC1AE2D98/24B608015A2419B349F0D9A29C439C6AA7FD63A7.PNG",
+   "nota": ""
+  },
+  {
+   "auto": "psn:NPWR09801_00",
+   "ano": 2018,
+   "horas": "",
+   "capa": "https://image.api.playstation.com/trophy/np/NPWR09801_00_0003DB32F8F3DD21C49BEFE52FE4341AC768FEC122/A66289B0C7CFF0FF4C2FB3B6E6D23BDA03D90A38.PNG",
+   "nota": "",
+   "titulo": "Uncharted 3: Drake’s Deception™ Remastered"
+  },
+  {
+   "auto": "psn:NPWR07028_00",
+   "horas": "",
+   "nota": "",
+   "ano": 2017,
+   "capa": "https://image.api.playstation.com/trophy/np/NPWR07028_00_00328912165EFFF45B65627D1975AB169F7A096025/0CAA52366C0F14C85A71FACB36BDD29122DF85D6.PNG",
+   "titulo": "Uncharted 4: A Thief’s End™"
+  },
+  {
+   "horas": 33,
+   "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2122/LbSCli0LHy5Ou5yRfts6X7UB.png",
+   "nota": "",
+   "ano": 2017,
+   "titulo": "inFAMOUS Second Son™",
+   "auto": "psn:NPWR05740_00"
+  },
+  {
+   "ano": 2017,
+   "auto": "psn:NPWR08268_00",
+   "horas": 36,
+   "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2917/qKv4pRqoGFvnoUKyDSLg17ne.png",
+   "nota": "",
+   "titulo": "God of War III Remastered"
+  },
+  {
+   "titulo": "Batman: Return to Arkham - Arkham Asylum",
+   "capa": "https://image.api.playstation.com/trophy/np/NPWR10793_00_001C51C206F64F7E24DC45425E265840126C5B420C/1B863E6C4394F3C084915F80BFF34D3A20711ED0.PNG",
+   "nota": "",
+   "horas": "",
+   "ano": 2018,
+   "auto": "psn:NPWR10793_00"
+  },
+  {
+   "nota": "",
+   "capa": "https://image.api.playstation.com/vulcan/img/rnd/202011/0204/FJ6nTizpJ2fM52kD2QyCUrLr.png",
+   "horas": 29,
+   "titulo": "A Way Out",
+   "auto": "psn:NPWR13087_00",
+   "ano": 2018
+  },
+  {
+   "horas": 69,
+   "nota": "",
+   "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202010/0508/NGPtdnXRyC6OryazkwCTBfZK.png",
+   "auto": "psn:NPWR10600_00",
+   "titulo": "RESIDENT EVIL 5",
+   "ano": 2019
+  },
+  {
+   "auto": "psn:NPWR12518_00",
+   "horas": 73,
+   "ano": 2019,
+   "titulo": "God of War",
+   "nota": "",
+   "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2217/KAmUQWQ5V9QF3XDzmty1VkKj.png"
+  },
+  {
+   "nota": "",
+   "horas": "",
+   "capa": "https://image.api.playstation.com/trophy/np/NPWR05706_00_003C44BDCCF6EB21301F194F8CEF00BD1F4DC538D0/82D9739A2BD62B99475DD8B0E1ABE8C33C7A58D1.PNG",
+   "ano": 2020,
+   "titulo": "Minecraft: PlayStation®4 Edition",
+   "auto": "psn:NPWR05706_00"
+  },
+  {
+   "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/0613/ZzehOQTSSTpBRaUta653LZf6.jpg",
+   "nota": "",
+   "horas": 106,
+   "ano": 2020,
+   "auto": "psn:NPWR17396_00",
+   "titulo": "DRAGON BALL Z: KAKAROT"
+  },
+  {
+   "horas": 153,
+   "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2614/O2Z66UWrZH8zcejxopwWxhGu.png",
+   "titulo": "Bloodborne",
+   "nota": "",
+   "ano": 2020,
+   "auto": "psn:NPWR05818_00"
+  },
+  {
+   "auto": "psn:NPWR09167_00",
+   "titulo": "Marvel's Spider-Man",
+   "nota": "",
+   "ano": 2018,
+   "horas": 79,
+   "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2122/19xis9VT5XfnXsLSMkxUjvVd.png"
+  },
+  {
+   "titulo": "Marvel's Spider-Man Remastered",
+   "capa": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20813_00/19515081-883c-41e2-9c49-8a8706c59efc.png",
+   "nota": "",
+   "ano": 2025,
+   "horas": "",
+   "auto": "psn:NPWR20813_00"
+  },
+  {
+   "ano": 2023,
+   "auto": "psn:NPWR20684_00",
+   "capa": "https://image.api.playstation.com/vulcan/img/rnd/202010/2417/tnCutdREPv6Pa7atqb8MTxGW.png",
+   "nota": "",
+   "titulo": "Marvel's Spider-Man: Miles Morales",
+   "horas": 34
+  },
+  {
+   "nota": "",
+   "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202306/1219/97e9f5fa6e50c185d249956c6f198a2652a9217e69a59ecd.jpg",
+   "titulo": "Marvel's Spider-Man 2",
+   "horas": 82,
+   "ano": 2023,
+   "auto": "psn:NPWR23378_00"
+  },
+  {
+   "titulo": "LEGO® Batman™: Legacy of the Dark Knight",
+   "capa": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR46362_00/0eae9c21-b96e-4e78-802c-fc00e644608c.png",
+   "nota": "",
+   "ano": 2026,
+   "horas": "",
+   "auto": "psn:NPWR46362_00"
+  },
+  {
+   "titulo": "Baldur's Gate 3",
+   "ano": 2025,
+   "nota": 10,
+   "capa": "capa:mxsgs4n4ru9mzg",
+   "horas": 130
+  },
+  {
+   "titulo": "Resident Evil Requiem",
+   "nota": 10,
+   "horas": 25,
+   "ano": 2026,
+   "capa": "capa:mxsg5qjvn7m6jy"
+  },
+  {
+   "ano": 2026,
+   "nota": 9,
+   "titulo": "Zelda Ocarina of Time Remake",
+   "capa": "capa:mxsg3azvykbeqw",
+   "horas": 14
+  },
+  {
+   "titulo": "Dispatch",
+   "capa": "capa:mxsganieuklyug",
+   "nota": 9,
+   "ano": 2026,
+   "horas": 7
+  },
+  {
+   "horas": 30,
+   "capa": "capa:mxt38mimtp8699",
+   "nota": 8,
+   "ano": 2026,
+   "titulo": "Hollow Knight"
+  },
+  {
+   "ano": 2026,
+   "titulo": "Batman Arkham Origins",
+   "horas": 11,
+   "nota": 8,
+   "capa": "capa:mxsg7q1g633ole"
+  },
+  {
+   "titulo": "Rain World",
+   "ano": 2026,
+   "capa": "capa:mxt3630vuv5gjt",
+   "nota": 8,
+   "horas": 40
+  },
+  {
+   "nota": 8,
+   "titulo": "Cuphead",
+   "capa": "capa:mxt3b1hsgifcw6",
+   "ano": 2026,
+   "horas": 18
+  },
+  {
+   "titulo": "Spider-Man Shattered Dimensions",
+   "ano": 2026,
+   "capa": "capa:mxt3cmqi5zfq1m",
+   "horas": 9,
+   "nota": 7.5
+  },
+  {
+   "horas": 15,
+   "nota": 7.5,
+   "capa": "capa:mxsgdvmu4805mo",
+   "titulo": "Marvel's Wolverine",
+   "ano": 2026
+  },
+  {
+   "horas": 17,
+   "ano": 2025,
+   "nota": 7.5,
+   "capa": "capa:mxt3egwbwqlyat",
+   "titulo": "Indiana Jones"
+  },
+  {
+   "titulo": "Mouse: P.I. For Hire",
+   "nota": 6.5,
+   "capa": "capa:mxt3hlcllh4wqx",
+   "horas": 13,
+   "ano": 2026
+  },
+  {
+   "horas": 38,
+   "capa": "capa:mxt3iekwgzldar",
+   "titulo": "Never Grave",
+   "nota": 6,
+   "ano": 2026
+  },
+  {
+   "ano": 2026,
+   "horas": 29,
+   "capa": "capa:mxt32ugqfhafzh",
+   "nota": 6,
+   "titulo": "Hollow Knight Silksong"
+  }
+ ],
+ "fila": [
+  {
+   "plataforma": "PC",
+   "motivo": "Maratona Resident",
+   "titulo": "Resident Evil 2",
+   "capa": "capa:mxsfhm1gd9sl8c"
+  }
+ ],
+ "finais": {
+  "psn:NPWR21085_00": "6",
+  "steam:1030300": "ENDING_A",
+  "steam:1145360": "AchReachedEnding",
+  "steam:339340": "ACHIEVEMENT_Revenge"
+ }
+}
