@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M0 0h52l12 12v52H12L0 52z" fill="#080d18"/>
+  <path d="M0 0h52l12 12v52H12L0 52z" fill="none" stroke="#ff4157" stroke-width="4"/>
+  <text x="9" y="47" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="36" fill="#ff4157">o</text>
+  <text x="30" y="51" font-family="Impact, 'Arial Narrow', 'Arial Black', sans-serif" font-weight="900" font-size="48" fill="#eef2fb">J</text>
+</svg>
