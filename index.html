@@ -29,6 +29,9 @@
 <meta name="twitter:image" content="https://ojarlos.github.io/img/compartilhar.jpg">
 <meta name="claude:search" content="Site pessoal de um streamer de jogos e mestre de RPG de super-heróis. Abre com uma ilustração em estilo anime de quatro heróis num terraço sob a chuva, olhando uma cidade à noite, e um avatar do streamer como super-herói. Mostra o jogo da live como missão atual, redes sociais, a fila de próximos jogos, os jogos zerados, as mesas de RPG e recomendações, cada um numa aba, além de um painel de admin para editar o conteúdo. Visual escuro e cinematográfico, em azul elétrico, vermelho e dourado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="img/herois.webp" media="(min-width:761px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/herois-pequena.webp" media="(max-width:760px)" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#080d18;--bg2:#0d1424;--ink:#eef2fb;--soft:#93a0bb;--blue:#4d8dff;--red:#ff4157;--gold:#f5b942;--teal:#2bb3a8;--line:rgba(140,170,255,.16);--panel:rgba(16,24,42,.72)}
@@ -57,7 +60,7 @@ nav a:hover{color:var(--ink)}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
 
 /* início */
-.hero{position:relative;min-height:max(640px,100vh);display:flex;align-items:center;background:#070b14 var(--fundo,url(img/herois.jpg)) 78% center/cover no-repeat}
+.hero{position:relative;min-height:max(640px,100vh);display:flex;align-items:center;background:#070b14 var(--fundo,url(img/herois.webp)) 78% center/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,24,.94) 0%,rgba(8,13,24,.75) 30%,rgba(8,13,24,0) 58%),linear-gradient(0deg,var(--bg) 0%,rgba(8,13,24,0) 28%)}
 .hero .wrap{position:relative;width:100%;padding-top:100px;padding-bottom:64px}
 .txt{max-width:540px}
@@ -117,7 +120,7 @@ h1{font-size:clamp(84px,13vw,176px);margin:18px 0 0;text-shadow:0 6px 40px rgba(
 /* abas internas */
 .pag{position:relative;padding:clamp(110px,12vw,150px) 0 80px;min-height:100vh;
 background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent 70%),radial-gradient(600px 400px at 100% 10%,rgba(255,65,87,.13),transparent 70%),var(--bg)}
-.pag::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:var(--fundoP,url(img/herois-pequena.jpg)) 70% 30%/cover;opacity:.16;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
+.pag::before{content:"";position:absolute;inset:0 0 auto;height:420px;background:var(--fundoP,url(img/herois-pequena.webp)) 70% 30%/cover;opacity:.16;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);pointer-events:none}
 .pag .wrap{position:relative}
 .cab{margin-bottom:44px;max-width:640px}
 .cab h2{font-size:clamp(56px,8vw,96px);margin-top:6px}
@@ -422,7 +425,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   .hero{display:block;min-height:0;background:var(--bg)}
   .hero::before{display:none}
   .hero .wrap{padding-top:0}
-  .banner{display:block;height:min(62vw,380px);margin:0 calc(-1 * max(4vw,16px)) -40px;background:var(--fundoP,url(img/herois-pequena.jpg)) 72% center/cover;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent);margin-top:68px}
+  .banner{display:block;height:min(62vw,380px);margin:0 calc(-1 * max(4vw,16px)) -40px;background:var(--fundoP,url(img/herois-pequena.webp)) 72% center/cover;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent);margin-top:68px}
   h1{margin-top:12px}
   .redes .hor{margin-left:0;width:100%}
 }
@@ -445,7 +448,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div class="banner" role="img" aria-label="Quatro super-heróis num terraço sob a chuva, olhando a cidade à noite"></div>
       <div class="txt">
         <div class="eu">
-          <img class="avatar cut" id="avatarRosto" src="img/avatar-rosto.jpg" alt="Jarlos desenhado como super-herói, de headset e com um d20 dourado na mão">
+          <img class="avatar cut" id="avatarRosto" src="img/avatar-rosto.webp" alt="Jarlos desenhado como super-herói, de headset e com um d20 dourado na mão">
           <span class="status" id="status"><i></i><span id="statusTxt">Offline</span></span>
         </div>
         <h1 id="nome">Jarlos</h1>
@@ -499,7 +502,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   </div></section>
 
   <section class="view pag" id="v-rpg" hidden><div class="wrap">
-    <div class="cab mestre"><img class="cut" id="avatarMestre" src="img/avatar.jpg" alt="Avatar de Jarlos como super-herói"><div><span class="rot">Mesas de RPG</span><h2>O quartel-general</h2><p>Campanhas de supers e outras que eu mestro ou jogo, as fichas dos heróis e as ideias da galera para a mesa.</p></div></div>
+    <div class="cab mestre"><img class="cut" id="avatarMestre" src="img/avatar.webp" alt="Avatar de Jarlos como super-herói"><div><span class="rot">Mesas de RPG</span><h2>O quartel-general</h2><p>Campanhas de supers e outras que eu mestro ou jogo, as fichas dos heróis e as ideias da galera para a mesa.</p></div></div>
     <div class="tabs" id="rpgTabs" role="toolbar" aria-label="Partes do quartel-general"></div>
     <div class="rpgParte" data-parte="mestre"><div class="mesas" id="mesasMestre"></div></div>
     <div class="rpgParte" data-parte="jogador" hidden><div class="mesas" id="mesasJogador"></div></div>
@@ -598,7 +601,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const bg = `radial-gradient(circle at 70% 20%,${a}cc,transparent 60%),linear-gradient(165deg,${a},${b} 75%)`;
     const ini = String(j.titulo || "").split(/[\s:]+/).filter(Boolean).slice(0, 2).map(p => p[0]).join("");
     const c = String(j.capa || "").trim() || capaAuto("jogo", j.titulo);
-    const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="" onerror="this.remove()">` : "";
+    const img = c.startsWith("capa:") ? `<img loading="lazy" decoding="async" data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img loading="lazy" decoding="async" src="${esc(imgSrc(c))}" alt="" onerror="this.remove()">` : "";
     return `<div class="art cut" style="background:${bg}">${img || (label ? esc(ini) : "")}</div>`;
   };
   // "oJarlos": o "o" minúsculo fica com outra fonte, porque a fonte dos títulos só tem maiúsculas
@@ -685,7 +688,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     if (!cats.includes(atual)) atual = "Tudo";
     $("tabs").innerHTML = cats.map(c => `<button class="tab cut" type="button" data-c="${esc(c)}" aria-pressed="${c === atual}">${esc(c)}</button>`).join("");
     $("listaRecs").innerHTML = recs.filter(r => atual === "Tudo" || r.categoria === atual).map(r => `
-      <article class="ind cut${capaAuto(r.categoria, r.titulo) ? " comPoster" : ""}" style="--c:${corCat[r.categoria] || "var(--gold)"}">${capaAuto(r.categoria, r.titulo) ? `<img class="poster" src="${esc(capaAuto(r.categoria, r.titulo))}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('comPoster');this.remove()">` : ""}<div class="indTxt"><small>${esc(r.categoria)}</small><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p>${seguro(r.link) ? `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">Ver mais ↗</a>` : ""}</div></article>`).join("") || `<p class="vazio">Nada por aqui ainda.</p>`;
+      <article class="ind cut${capaAuto(r.categoria, r.titulo) ? " comPoster" : ""}" style="--c:${corCat[r.categoria] || "var(--gold)"}">${capaAuto(r.categoria, r.titulo) ? `<img loading="lazy" decoding="async" class="poster" src="${esc(capaAuto(r.categoria, r.titulo))}" alt="" loading="lazy" onerror="this.parentElement.classList.remove('comPoster');this.remove()">` : ""}<div class="indTxt"><small>${esc(r.categoria)}</small><h3>${esc(r.titulo)}</h3><p>${esc(r.texto)}</p>${seguro(r.link) ? `<a href="${esc(seguro(r.link))}" target="_blank" rel="noopener">Ver mais ↗</a>` : ""}</div></article>`).join("") || `<p class="vazio">Nada por aqui ainda.</p>`;
   };
 
   document.addEventListener("click", async e => {
@@ -844,7 +847,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       $("favicon").href = src; document.querySelectorAll('link[rel="icon"]:not(#favicon)').forEach(l => l.remove());
     });
     resolver(D.avatar).then(src => {
-      $("avatarRosto").src = src || "img/avatar-rosto.jpg"; $("avatarMestre").src = src || "img/avatar.jpg";
+      $("avatarRosto").src = src || "img/avatar-rosto.webp"; $("avatarMestre").src = src || "img/avatar.webp";
       $("avatarRosto").classList.toggle("proprio", !!src);
     });
     $("rodape").textContent = `${nome} · ${new Date().getFullYear()}`;
@@ -873,7 +876,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     $("redes").innerHTML = (D.redes || []).filter(r => seguro(r.link)).map(r => {
       const u = seguro(r.link), i = icone(r);
       const rot = `${r.nome || (i && i.t) || "Link"}${r.usuario ? " · " + r.usuario : ""}`;
-      return i ? `<a class="ico" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(rot)}" title="${esc(rot)}" style="--marca:${/^#(000000|181717)$/i.test(i.c) ? "#ffffff" : i.c}">${i.img ? `<img src="${i.img}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i.d}"/></svg>`}</a>`
+      return i ? `<a class="ico" href="${esc(u)}" target="_blank" rel="noopener" aria-label="${esc(rot)}" title="${esc(rot)}" style="--marca:${/^#(000000|181717)$/i.test(i.c) ? "#ffffff" : i.c}">${i.img ? `<img loading="lazy" decoding="async" src="${i.img}" alt="">` : `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${i.d}"/></svg>`}</a>`
                : `<a class="txt" href="${esc(u)}" target="_blank" rel="noopener">${esc(r.nome)}</a>`;
     }).join("");
     $("horario").textContent = D.horario || "A definir";
@@ -905,7 +908,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const grupos = new Map(); (D.fichas || []).filter(f => f.heroi).forEach(f => { const k = sisDe(f); grupos.set(k, [...(grupos.get(k) || []), f]); });
     const fichaHtml = f => {
       const [a, b] = paleta[hash(f.heroi) % paleta.length], c = String(f.imagem || "").trim();
-      const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="" onerror="this.remove()">` : "";
+      const img = c.startsWith("capa:") ? `<img loading="lazy" decoding="async" data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img loading="lazy" decoding="async" src="${esc(imgSrc(c))}" alt="" onerror="this.remove()">` : "";
       const poderes = String(f.poderes || "").split(/[,;\n]/).map(x => x.trim()).filter(Boolean);
       return `<article class="ficha cut"><div class="foto cut" style="background:linear-gradient(165deg,${a},${b})">${esc(String(f.heroi).slice(0, 1))}${img}</div>
         <div><h3>${esc(f.heroi)}</h3><span class="quem">${[f.jogador && `Jogador: ${esc(f.jogador)}`, f.mesa && esc(f.mesa), f.nivel !== "" && f.nivel != null && `<b>Nível ${esc(f.nivel)}</b>`].filter(Boolean).join(" · ")}</span>
@@ -922,7 +925,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     desenharRe();
     const fas = (D.fanarts || []).filter(x => x.titulo || x.imagem);
     $("listaFanarts").innerHTML = fas.map(x => { const c = String(x.imagem || "").trim();
-      const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="${esc(x.titulo)}" loading="lazy">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="${esc(x.titulo)}" loading="lazy">` : `<span class="semImg">Ver a arte ↗</span>`;
+      const img = c.startsWith("capa:") ? `<img loading="lazy" decoding="async" data-capa="${esc(c.slice(5))}" alt="${esc(x.titulo)}">` : imgSrc(c) ? `<img loading="lazy" decoding="async" src="${esc(imgSrc(c))}" alt="${esc(x.titulo)}">` : `<span class="semImg">Ver a arte ↗</span>`;
       const tag = seguro(x.link) ? "a" : "div";
       return `<${tag} class="fanart cut"${tag === "a" ? ` href="${esc(seguro(x.link))}" target="_blank" rel="noopener"` : ""}>${img}<span class="cred"><b>${esc(x.titulo)}</b>${x.autor ? `por ${esc(x.autor)}` : ""}</span></${tag}>`; }).join("")
       || `<p class="vazio">O mural ainda está vazio. Que tal ser a primeira fan art?</p>`;
@@ -946,7 +949,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     $("navCupons").hidden = !cupons.length;
     $("listaCupons").innerHTML = cupons.map((c, i) => {
       const l = String(c.logo || "").trim(), ic = !l && icone({link: c.link, nome: c.loja});
-      const logo = l.startsWith("capa:") ? `<img data-capa="${esc(l.slice(5))}" alt="">` : imgSrc(l) ? `<img src="${esc(imgSrc(l))}" alt="">` : ic?.img ? `<img src="${esc(ic.img)}" alt="">` : esc(String(c.loja).slice(0, 1));
+      const logo = l.startsWith("capa:") ? `<img loading="lazy" decoding="async" data-capa="${esc(l.slice(5))}" alt="">` : imgSrc(l) ? `<img loading="lazy" decoding="async" src="${esc(imgSrc(l))}" alt="">` : ic?.img ? `<img loading="lazy" decoding="async" src="${esc(ic.img)}" alt="">` : esc(String(c.loja).slice(0, 1));
       return `<article class="cupom cut"><div class="cTopo"><span class="cLogo cut">${logo}</span><div><h3>${esc(c.loja)}</h3>${c.validade ? `<small>Válido até ${esc(c.validade)}</small>` : ""}</div></div>
         ${c.desconto ? `<b class="cDesc">${esc(c.desconto)}</b>` : ""}${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
         ${c.codigo ? `<div class="cCodigo"><code>${esc(c.codigo)}</code><button type="button" data-copiar="${esc(c.codigo)}">Copiar</button></div>` : ""}
@@ -1144,7 +1147,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     if (Array.isArray(tipo)) ctl = `<select id="${id}">${tipo.map(o => `<option${o === val ? " selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
     else if (String(tipo).startsWith("img")) {
       const formato = String(tipo).split(":")[1] || "capa";
-      const c = String(val || ""), prev = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : "<span>Sem imagem</span>";
+      const c = String(val || ""), prev = c.startsWith("capa:") ? `<img loading="lazy" decoding="async" data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img loading="lazy" decoding="async" src="${esc(imgSrc(c))}" alt="">` : "<span>Sem imagem</span>";
       return `<div class="campo largo capaCampo"><span>${esc(rot)}</span><div class="capaLinha"><div class="mini f-${formato}">${prev}</div>
         <div class="capaCtl"><label class="up">Enviar imagem<input type="file" accept="image/*" data-capa-para="${id}" data-formato="${formato}"></label>
         <input id="${id}" type="text" value="${/^(data|capa):/.test(c) ? "" : v}" placeholder="ou cole o link de uma imagem" data-dados="${/^(data|capa):/.test(c) ? esc(c) : ""}">
@@ -1191,7 +1194,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       const imgF = s.c.find(([, , t]) => String(t || "").startsWith("img"))?.[0];
       return `<fieldset class="bloco cut"><legend>${esc(s.t)} <small>${itens.length}</small></legend>${s.dica ? `<p class="dica">${esc(s.dica)}</p>` : ""}
         <div class="itens">${itens.map((it, i) => { const c = imgF ? String(it[imgF] || "") : "";
-          const th = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="">` : "";
+          const th = c.startsWith("capa:") ? `<img loading="lazy" decoding="async" data-capa="${esc(c.slice(5))}" alt="">` : imgSrc(c) ? `<img loading="lazy" decoding="async" src="${esc(imgSrc(c))}" alt="">` : "";
           return `<details class="item"${abertos.has(k + "-" + i) ? " open" : ""} data-ab="${k}-${i}">
           <summary><span class="num">${i + 1}</span>${imgF ? `<span class="th">${th || esc(String(it[tf] || "?").slice(0, 1))}</span>` : ""}<span class="tt"><b data-tt="a-${k}-${i}-${tf}">${esc(it[tf] || "Sem nome")}</b>${sf && it[sf] ? `<small>${esc(it[sf])}</small>` : ""}</span>
             <span class="ord"><button type="button" data-op="sobe" data-k="${k}" data-i="${i}" aria-label="Subir"${i ? "" : " disabled"}>↑</button><button type="button" data-op="desce" data-k="${k}" data-i="${i}" aria-label="Descer"${i < itens.length - 1 ? "" : " disabled"}>↓</button></span><span class="seta" aria-hidden="true"></span></summary>
@@ -1340,7 +1343,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     if (d.length > 380000) { const c2 = document.createElement("canvas"); c2.width = Math.round(c.width * 0.75); c2.height = Math.round(c.height * 0.75); c2.getContext("2d").drawImage(c, 0, 0, c2.width, c2.height); d = c2.toDataURL("image/jpeg", 0.7); }
     return d;
   };
-  const mostrarMini = (id, d) => { const m = $(id)?.closest(".capaLinha")?.querySelector(".mini"); if (m) m.innerHTML = d ? `<img src="${esc(d)}" alt="">` : "<span>Sem imagem</span>"; };
+  const mostrarMini = (id, d) => { const m = $(id)?.closest(".capaLinha")?.querySelector(".mini"); if (m) m.innerHTML = d ? `<img loading="lazy" decoding="async" src="${esc(d)}" alt="">` : "<span>Sem imagem</span>"; };
   // PDF: dividido em pedaços de até 380 mil caracteres, guardados como "capas" (mesma regra do Firebase)
   const PEDACO = 380000;
   $("adminForm").addEventListener("change", async e => {
