@@ -924,8 +924,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     carregarComunidade();
     carregarYT().then(y => { YT = y; desenharYT(); render(dados); });
     carregarCapasAuto().then(c => { CAPAS = c; if (Object.keys(c).length) { render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); } } });
-    if (!fb) carregarSugs();
-    if (fb) fb.quem(u => { const antes = usuario; usuario = u && !u.isAnonymous ? u : null; if (usuario && !antes) carregarSugs(); desenharAdmin(); });
+    if (!fb) { carregarSugs(); carregarBackups(); }
+    if (fb) fb.quem(u => { const antes = usuario; usuario = u && !u.isAnonymous ? u : null; if (usuario && !antes) { carregarSugs(); carregarBackups(); } desenharAdmin(); });
     carregarAuto().then(a => { if (!a) return; auto = a; render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); autoAvancar(); desenharForm(); } });
     desenharAdmin();
   };
@@ -944,6 +944,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
   let usuario = null, rasc = null, sujo = false, sugs = null, sugApagar = new Set(), abertos = new Set();
+  let backups = null;
+  const carregarBackups = async () => {
+    try { const r = await fetch("https://raw.githubusercontent.com/ojarlos/ojarlos.github.io/main/backup/indice.json", {cache: "no-store"}); backups = r.ok ? (await r.json()).backups || [] : []; } catch (e) { backups = []; }
+    if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); }
+  };
   let secao = "perfil"; try { secao = localStorage.getItem("jarlos-secao") || "perfil"; } catch (e) {}
   const carregarSugs = async () => {
     try { sugs = (await com().sugestoes()).sort((a, b) => (b.t || 0) - (a.t || 0)); } catch (e) { sugs = null; }
@@ -1040,7 +1045,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       ["resident", "Resident Evil", "Lore, gameplay e puzzles de cada Resident.", blocoLista("resident"), 0],
       ["rpg", "RPG", "Mesas, fichas dos heróis e ideias da galera.", blocoLista("mesas") + blocoLista("fichas") + blocoLista("ideias"), 0],
       ["recs", "Recomendações", "Animes, séries, livros e produtos.", blocoLista("recomendacoes"), 0],
-      ["cupons", "Cupons", "Códigos de desconto das lojas parceiras.", blocoLista("cupons"), 0]
+      ["cupons", "Cupons", "Códigos de desconto das lojas parceiras.", blocoLista("cupons"), 0],
+      ["backup", "Backups", "Uma cópia de todo o conteúdo é guardada no GitHub todo domingo de manhã. As 12 últimas ficam aqui.", `<fieldset class="bloco cut"><legend>Cópias guardadas</legend>
+        <p class="dica">Restaurar coloca o conteúdo daquele dia no painel. Nada muda no site até você conferir e clicar em <b>Salvar alterações</b>. As imagens enviadas continuam guardadas no Firebase.</p>
+        ${backups === null ? `<p class="vazio">Carregando...</p>` : backups.length ? backups.map(b => `<div class="sugItem"><div><b>${esc(new Date(b.dia + "T12:00:00").toLocaleDateString("pt-BR", {weekday: "long", day: "2-digit", month: "long", year: "numeric"}))}</b></div><div class="acoes"><button type="button" data-op="restaurar" data-arq="${esc(b.arquivo)}">Restaurar</button></div></div>`).join("") : `<p class="vazio">Nenhum backup ainda. O primeiro sai no próximo domingo.</p>`}
+      </fieldset>`, 0]
     ];
     if (!secoes.some(x => x[0] === secao)) secao = "perfil";
     $("adminForm").innerHTML = `<div class="painel"><nav class="pMenu" aria-label="Seções do painel">${secoes.map(([id, t, , , n]) => `<button type="button" data-secao="${id}" aria-current="${id === secao}">${t}${n ? `<i>${n}</i>` : ""}</button>`).join("")}</nav>
@@ -1216,6 +1225,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const b = e.target.closest("button[data-op]"); if (!b) return;
     e.preventDefault();
     ler();
+    if (b.dataset.op === "restaurar") {
+      if (!b.dataset.certeza) { b.dataset.certeza = 1; b.textContent = "Clique de novo para restaurar"; setTimeout(() => { if (b.isConnected) { delete b.dataset.certeza; b.textContent = "Restaurar"; } }, 3000); return; }
+      b.disabled = true; b.textContent = "Carregando...";
+      fetch("https://raw.githubusercontent.com/ojarlos/ojarlos.github.io/main/" + b.dataset.arq, {cache: "no-store"}).then(r => r.json()).then(d => {
+        rasc = {...copia(BASE), ...d}; sujo = true; desenharForm();
+        aviso("Backup carregado no painel. Confira e clique em Salvar alterações para valer (ou Descartar).", false);
+      }).catch(() => { b.disabled = false; b.textContent = "Restaurar"; aviso("Não consegui abrir esse backup.", false); });
+      return;
+    }
     if (b.dataset.op === "zerarVotos") { rasc.rodada = (+rasc.rodada || 0) + 1; sujo = true; aviso("Votos zerados. Salve para valer.", false); desenharForm(); return; }
     if (b.dataset.sid) {
       const x = (sugs || []).find(y => y.id === b.dataset.sid); if (!x) return;
@@ -1275,7 +1293,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const ir = () => {
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
     views.forEach(x => $("v-" + x).hidden = x !== v);
-    if (v === "admin" && (usuario || (!CONF && rasc))) carregarSugs();
+    if (v === "admin" && (usuario || (!CONF && rasc))) { carregarSugs(); if (backups === null) carregarBackups(); }
     document.querySelectorAll("#nav a").forEach(a => a.getAttribute("href") === "#" + v ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
     scrollTo(0, 0);
   };

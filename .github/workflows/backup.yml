@@ -1,0 +1,29 @@
+name: Backup semanal do conteúdo
+
+on:
+  schedule:
+    - cron: "0 9 * * 0"   # todo domingo, 6h da manhã (horário de Brasília)
+  workflow_dispatch:        # botão "Run workflow" para fazer um backup na hora
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copiar o conteúdo do site
+        run: node scripts/backup.mjs
+
+      - name: Guardar no GitHub
+        run: |
+          git add -A backup
+          if git diff --cached --quiet; then echo "Sem mudanças."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Backup semanal do conteúdo"
+          git pull --rebase -q || true
+          git push
