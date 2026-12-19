@@ -20,11 +20,15 @@ const json = async (u, op) => { const r = await fetch(u, {...op, headers: {"User
 // nome parecido o bastante: um contém o outro, ignorando acentos e símbolos
 const parecido = (a, b) => { a = norm(a); b = norm(b); return a && b && (a === b || a.includes(b) || b.includes(a)); };
 
+const steamId = async t => {
+  const d = await json(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(t)}&l=english&cc=BR`);
+  const it = (d.items || []).find(x => norm(x.name) === norm(t)) || (d.items || []).find(x => parecido(x.name, t));
+  return it?.id || 0;
+};
 const BUSCAS = {
   async jogo(t) {
-    const d = await json(`https://store.steampowered.com/api/storesearch/?term=${encodeURIComponent(t)}&l=english&cc=BR`);
-    const it = (d.items || []).find(x => norm(x.name) === norm(t)) || (d.items || []).find(x => parecido(x.name, t));
-    return it ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${it.id}/header.jpg` : "";
+    const id = await steamId(t);
+    return id ? `https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/${id}/header.jpg` : "";
   },
   async Animes(t) {
     const q = "query($s:String){Media(search:$s,type:ANIME){coverImage{large}}}";
@@ -48,7 +52,7 @@ const doc = await json(DOC);
 const D = dec({mapValue: {fields: doc.fields || {}}});
 const tem = x => String(x?.capa || "").trim();
 const pedidos = new Map();
-for (const k of ["jogandoAgora", "fila", "zerados", "resident"]) for (const j of D[k] || []) if (j.titulo && !tem(j)) pedidos.set(`jogo:${norm(j.titulo)}`, ["jogo", j.titulo]);
+for (const k of ["jogandoAgora", "fila", "zerados", "resident", "desejos"]) for (const j of D[k] || []) if (j.titulo && !tem(j)) pedidos.set(`jogo:${norm(j.titulo)}`, ["jogo", j.titulo]);
 for (const r of D.recomendacoes || []) if (r.titulo && BUSCAS[r.categoria] && !tem(r)) pedidos.set(`${r.categoria}:${norm(r.titulo)}`, [r.categoria, r.titulo]);
 
 const antes = await lerJson(ARQ, {capas: {}, faltou: {}});
@@ -63,9 +67,23 @@ for (const [chave, [tipo, titulo]] of pedidos) {
   } catch (e) { console.warn(`Erro buscando ${titulo}: ${e.message}`); }
   await espera(700);
 }
+// lista de desejos: data de lançamento pela Steam (quando você não preencheu a data no painel)
+const lancamentos = {};
+for (const j of D.desejos || []) {
+  if (!j.titulo || String(j.lancamento || "").trim()) continue;
+  try {
+    const id = await steamId(j.titulo); if (!id) continue;
+    const d = await json(`https://store.steampowered.com/api/appdetails?appids=${id}&cc=br&l=english`);
+    const rd = d?.[id]?.data?.release_date; if (!rd) continue;
+    const ms = Date.parse(rd.date);
+    lancamentos[norm(j.titulo)] = {texto: rd.date || "", emBreve: !!rd.coming_soon, data: isNaN(ms) ? "" : new Date(ms + 12 * 3600e3).toISOString().slice(0, 10), link: `https://store.steampowered.com/app/${id}/`};
+    console.log(`Lançamento: ${j.titulo} -> ${rd.date}`);
+  } catch (e) { console.warn(`Erro na data de ${j.titulo}: ${e.message}`); }
+  await espera(700);
+}
 // guarda só o que ainda está no site
 for (const k of Object.keys(capas)) if (!pedidos.has(k)) delete capas[k];
 for (const k of Object.keys(faltou)) if (!pedidos.has(k)) delete faltou[k];
-const saida = JSON.stringify({capas, faltou}, null, 1) + "\n";
+const saida = JSON.stringify({capas, faltou, lancamentos}, null, 1) + "\n";
 if (saida !== JSON.stringify(antes, null, 1) + "\n") await writeFile(ARQ, saida);
 console.log(`${novas} capa(s) nova(s), ${Object.keys(capas).length} no total.`);

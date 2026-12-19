@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>oJarlos | Lives, RPG e recomendações</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080d18">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="oJarlos">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Veja o que estou jogando ao vivo, a fila de próximas missões, os jogos zerados e minhas recomendações de animes, séries e livros.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="oJarlos">
@@ -240,6 +247,45 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 .ytV span{color:var(--soft);font-size:13px}
 @media(max-width:760px){.aoVivo{grid-template-columns:minmax(0,1fr)}}
 
+/* quiz */
+.quiz{max-width:760px;padding:32px;background:linear-gradient(150deg,color-mix(in srgb,var(--h,var(--blue)) 22%,transparent),var(--panel) 55%);border:1px solid var(--line)}
+.quiz h3{font-size:clamp(34px,4vw,48px);line-height:1;margin:14px 0 22px}
+.qRot{font-weight:700;font-size:14px;color:var(--gold)}
+.qBarra{height:4px;margin-top:10px;background:rgba(255,255,255,.08)}
+.qBarra i{display:block;height:100%;background:var(--red);transition:width .3s}
+.qOps{display:grid;gap:10px}
+.qRes{display:flex;align-items:center;gap:20px;margin-top:16px}
+.qEmb{flex:none;width:96px;height:96px;display:grid;place-items:center;background:var(--h);color:#0b0f1a;font:400 48px "Bebas Neue",sans-serif}
+.qRes h3{margin:0;font-size:clamp(44px,6vw,72px);color:var(--h)}
+.qPre{margin:0;color:var(--soft)}
+.qDesc{color:var(--ink);font-size:18px;margin:20px 0 24px}
+.qBotoes{display:flex;flex-wrap:wrap;gap:12px}.qBotoes .btn{border:0;cursor:pointer}
+.qMsg{color:var(--teal);font-size:14px;min-height:1.2em}
+
+/* mural de fan arts */
+.mural{padding:24px 0 64px}
+.muralSub{margin:-8px 0 20px;color:var(--soft)}
+.fanarts{columns:4 220px;column-gap:16px}
+.fanart{position:relative;display:block;break-inside:avoid;margin-bottom:16px;background:var(--panel);border:1px solid var(--line);overflow:hidden;color:var(--ink)}
+.fanart img{display:block;width:100%;height:auto;transition:transform .3s}
+.fanart:hover img{transform:scale(1.03)}
+.fanart .semImg{display:grid;place-items:center;aspect-ratio:4/3;color:var(--gold);font-weight:700}
+.fanart .cred{display:block;padding:10px 12px;font-size:13px;color:var(--soft)}
+.fanart .cred b{display:block;color:var(--ink);font-size:15px}
+.sugDet{margin-top:8px}
+.sugDet>summary{list-style:none;cursor:pointer;display:inline-flex}
+.sugDet>summary::-webkit-details-marker{display:none}
+.sugDet .sug{margin-top:20px}
+
+/* lista de desejos */
+.desejos{margin-top:72px}
+.cab2{margin-bottom:28px}.cab2 h2{font-size:clamp(44px,6vw,72px)}
+.desejo{position:relative;display:block;color:var(--ink)}
+.desejo .contagem{white-space:nowrap;position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;background:rgba(8,13,24,.88);color:var(--ink);font-size:13px;font-weight:600;border:1px solid var(--line)}
+.desejo .contagem b{color:var(--gold)}
+.desejo.saiu .contagem{background:var(--teal);color:#06231f;border-color:transparent}
+.desejo .porque{display:block;margin-top:4px;font-size:14px;color:var(--soft);font-style:italic}
+
 /* cupons */
 .cupons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
 .cupom{display:flex;flex-direction:column;gap:12px;padding:24px;background:linear-gradient(160deg,rgba(245,185,66,.1),var(--panel) 45%);border:1px solid var(--line)}
@@ -414,12 +460,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <div class="aoVivo cut" id="aoVivoBox" hidden></div>
       <div id="ytVideos"></div>
     </div></div>
+    <div class="mural"><div class="wrap">
+      <div class="ytTit"><h3>Mural da galera</h3></div>
+      <p class="muralSub">Fan arts que a comunidade fez de mim e dos heróis da mesa.</p>
+      <div class="fanarts" id="listaFanarts"></div>
+      <details class="sugDet" id="fanartDet" hidden><summary class="btn ghost cut">Mandar a minha fan art</summary><div class="sug cut" data-sug="Fan art" data-grupo="fanart" hidden></div></details>
+    </div></div>
   </section>
 
   <section class="view pag" id="v-fila" hidden><div class="wrap">
     <div class="cab"><span class="rot">Fila de jogos</span><h2>Próximas missões</h2><p>Os jogos que vêm por aí na live, em ordem.</p></div>
     <div class="voto cut" id="votacao" hidden></div>
     <ol class="fila" id="listaFila"></ol>
+    <div class="desejos" id="desejosBox" hidden>
+      <div class="cab cab2"><span class="rot">Lista de desejos</span><h2>No radar</h2><p>Jogos que eu quero muito jogar, com a contagem até o lançamento.</p></div>
+      <div class="grade" id="listaDesejos"></div>
+    </div>
     <div class="sug cut" data-sug="Jogo para a live" hidden></div>
   </div></section>
 
@@ -442,6 +498,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div class="rpgParte" data-parte="jogador" hidden><div class="mesas" id="mesasJogador"></div></div>
     <div class="rpgParte" data-parte="fichas" hidden><div id="listaFichas"></div></div>
     <div class="rpgParte" data-parte="ideias" hidden><div class="ideias" id="listaIdeias"></div><div class="sug cut" data-sug="História" data-grupo="rpg" hidden></div></div>
+    <div class="rpgParte" data-parte="quiz" hidden><div class="quiz cut" id="quiz"></div></div>
   </div></section>
 
   <section class="view pag" id="v-cupons" hidden><div class="wrap">
@@ -556,11 +613,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     return null;
   };
   // capas achadas sozinhas pela tarefa do GitHub (auto/capas.json)
-  let CAPAS = {};
+  let CAPAS = {}, LANC = {};
   const capaAuto = (tipo, t) => CAPAS[`${tipo}:${norm(t)}`] || "";
   const carregarCapasAuto = async () => {
     for (const u of ["https://raw.githubusercontent.com/ojarlos/ojarlos.github.io/main/auto/capas.json", "auto/capas.json"]) {
-      try { const r = await fetch(u, {cache: "no-store"}); if (r.ok) return (await r.json()).capas || {}; } catch (e) {}
+      try { const r = await fetch(u, {cache: "no-store"}); if (r.ok) { const j = await r.json(); LANC = j.lancamentos || {}; return j.capas || {}; } } catch (e) {}
     }
     return {};
   };
@@ -630,6 +687,56 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     catch (er) { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selecionado"; }
     setTimeout(() => b.textContent = "Copiar", 2000);
   });
+  // ---------- quiz: qual herói você seria? ----------
+  const HEROIS = {
+    aranha: {n: "Homem-Aranha", c: "#e23636", d: "Você carrega o peso do mundo nas costas e ainda arruma tempo para uma piada. Ajuda quem precisa sem esperar nada em troca, mesmo quando a vida pessoal está um caos."},
+    batman: {n: "Batman", c: "#8a93a6", d: "Estratégia é com você. Pensa dez passos à frente, confia em poucas pessoas e não descansa enquanto o caso não estiver resolvido."},
+    superman: {n: "Superman", c: "#3a7bff", d: "Você é a pessoa em quem todo mundo confia. Tem uma força enorme, mas o que te define mesmo é a gentileza e a vontade de fazer o certo."},
+    mulher: {n: "Mulher-Maravilha", c: "#f5b942", d: "Guerreira de coração aberto. Luta pelo que acredita, defende quem não pode se defender e sempre aposta na verdade."},
+    wolverine: {n: "Wolverine", c: "#ffcf3a", d: "Pavio curto, coração leal. Você não foge de briga, aguenta pancada como ninguém e protege os seus até o fim."},
+    ferro: {n: "Homem de Ferro", c: "#ff4157", d: "Gênio, inventivo e um pouco convencido. Quando algo dá errado, você constrói a solução, de preferência com estilo."},
+    capitao: {n: "Capitão América", c: "#4d8dff", d: "Líder nato. Você mantém o grupo unido, não abandona ninguém para trás e segue firme nos seus valores, mesmo quando é difícil."},
+    tempestade: {n: "Tempestade", c: "#2bb3a8", d: "Calma por fora, força da natureza por dentro. Você lidera com serenidade e, quando precisa, faz o céu inteiro tremer."}
+  };
+  const PERGUNTAS = [
+    ["Seu sábado ideal é...", [["Ajudar alguém e fazer piada no caminho", {aranha: 2}], ["Investigar um mistério de madrugada", {batman: 2}], ["Montar alguma invenção na garagem", {ferro: 2}], ["Treinar até o limite", {mulher: 2, wolverine: 1}]]],
+    ["Que poder você escolheria?", [["Voar e ter força absurda", {superman: 2}], ["Controlar o clima", {tempestade: 2}], ["Se curar de qualquer ferimento", {wolverine: 2}], ["Sentir o perigo antes de acontecer", {aranha: 2}]]],
+    ["No grupo de amigos, você é...", [["Quem planeja tudo", {batman: 2, capitao: 1}], ["Quem lidera e motiva", {capitao: 2, mulher: 1}], ["O gênio que resolve com tecnologia", {ferro: 2}], ["O protetor tranquilo", {superman: 2, tempestade: 1}]]],
+    ["Um vilão ameaça a cidade. Você...", [["Parte pra cima sem pensar duas vezes", {wolverine: 2}], ["Estuda o vilão e prepara um plano", {batman: 2}], ["Tenta fazer o vilão mudar de lado", {mulher: 2, superman: 1}], ["Tira as pessoas do perigo primeiro", {capitao: 2, aranha: 1}]]],
+    ["Seu maior defeito é...", [["Assumir responsabilidade demais", {aranha: 2}], ["Desconfiar de todo mundo", {batman: 2}], ["Um ego do tamanho do mundo", {ferro: 2}], ["Pavio curto", {wolverine: 2}]]],
+    ["Onde você se sente em casa?", [["Nos telhados de uma cidade grande", {aranha: 1, batman: 1}], ["Ao ar livre, olhando o céu", {tempestade: 2}], ["Numa fazenda tranquila no interior", {superman: 2}], ["Numa ilha cheia de guerreiros", {mulher: 2}]]],
+    ["Qual frase combina com você?", [["Eu não desisto, nem que leve o dia todo", {capitao: 2}], ["Sou o melhor no que faço", {wolverine: 2}], ["Se dá pra melhorar, eu melhoro", {ferro: 2}], ["A natureza responde quando eu chamo", {tempestade: 2}]]],
+    ["Escolha um equipamento:", [["Um cinto cheio de bugigangas", {batman: 1, ferro: 1}], ["Um escudo indestrutível", {capitao: 2}], ["Um laço e braceletes", {mulher: 2}], ["Nada. Eu mesmo sou a arma", {superman: 1, wolverine: 1}]]]
+  ];
+  let quizPasso = 0, quizPontos = {};
+  const desenharQuiz = () => {
+    const box = $("quiz");
+    if (quizPasso >= PERGUNTAS.length) {
+      const [id] = Object.entries(quizPontos).sort((a, b) => b[1] - a[1])[0] || ["aranha"], h = HEROIS[id];
+      box.style.setProperty("--h", h.c);
+      box.innerHTML = `<span class="qRot">Seu resultado</span><div class="qRes"><span class="qEmb cut">${esc(h.n.split(/[\s-]/).filter(Boolean).map(p => p[0]).join("").slice(0, 2))}</span><div><p class="qPre">Você seria...</p><h3>${esc(h.n)}</h3></div></div><p class="qDesc">${esc(h.d)}</p>
+        <div class="qBotoes"><button type="button" class="btn cut" data-quiz="compartilhar" data-h="${esc(h.n)}">Compartilhar</button><button type="button" class="btn ghost cut" data-quiz="denovo">Fazer de novo</button></div><p class="qMsg" role="status"></p>`;
+      return;
+    }
+    const [q, ops] = PERGUNTAS[quizPasso];
+    box.style.removeProperty("--h");
+    box.innerHTML = `<span class="qRot">Pergunta ${quizPasso + 1} de ${PERGUNTAS.length}</span><div class="qBarra"><i style="width:${quizPasso * 100 / PERGUNTAS.length}%"></i></div><h3>${esc(q)}</h3>
+      <div class="qOps">${ops.map(([t], i) => `<button type="button" class="opcao" data-quiz="${i}"><span>${esc(t)}</span></button>`).join("")}</div>`;
+  };
+  $("quiz").addEventListener("click", async e => {
+    const b = e.target.closest("[data-quiz]"); if (!b) return;
+    const q = b.dataset.quiz;
+    if (q === "denovo") { quizPasso = 0; quizPontos = {}; return desenharQuiz(); }
+    if (q === "compartilhar") {
+      const txt = `Fiz o quiz do oJarlos e eu seria ${b.dataset.h}! E você?`, url = "https://ojarlos.github.io/#rpg";
+      try { if (navigator.share) await navigator.share({title: "Qual herói você seria?", text: txt, url}); else { await navigator.clipboard.writeText(`${txt} ${url}`); $("quiz").querySelector(".qMsg").textContent = "Copiado! É só colar onde quiser."; } } catch (er) {}
+      return;
+    }
+    for (const [k, v] of Object.entries(PERGUNTAS[quizPasso][1][+q][1])) quizPontos[k] = (quizPontos[k] || 0) + v;
+    quizPasso++; desenharQuiz();
+  });
+  desenharQuiz();
+
   // ---------- quartel-general: partes ----------
   const pdfLink = v => { v = String(v || "").trim(); if (!v) return "";
     if (/^(pdf:|data:application\/pdf)/.test(v)) return `<a class="verFicha" href="#rpg" data-pdf="${esc(v)}">Ver ficha completa (PDF) ↗</a>`;
@@ -638,7 +745,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   let rpgAtual = "mestre"; try { rpgAtual = localStorage.getItem("jarlos-rpg") || "mestre"; } catch (e) {}
   const desenharRpgTabs = (D = dados) => {
     const jogo = m => /jogador/i.test(m.papel || ""), ms = D.mesas || [];
-    const partes = [["mestre", "Mesas que eu mestro", ms.filter(m => !jogo(m)).length], ["jogador", "Mesas que eu jogo", ms.filter(jogo).length], ["fichas", "Fichas dos heróis", (D.fichas || []).filter(f => f.heroi).length], ["ideias", "Ideias da galera", (D.ideias || []).filter(x => x.titulo).length]];
+    const partes = [["mestre", "Mesas que eu mestro", ms.filter(m => !jogo(m)).length], ["jogador", "Mesas que eu jogo", ms.filter(jogo).length], ["fichas", "Fichas dos heróis", (D.fichas || []).filter(f => f.heroi).length], ["ideias", "Ideias da galera", (D.ideias || []).filter(x => x.titulo).length], ["quiz", "Qual herói você seria?", 0]];
     if (!partes.some(p => p[0] === rpgAtual)) rpgAtual = "mestre";
     $("rpgTabs").innerHTML = partes.map(([k, t, n]) => `<button class="tab cut" type="button" data-parte="${k}" aria-pressed="${k === rpgAtual}">${t}${n ? ` <small>${n}</small>` : ""}</button>`).join("");
     document.querySelectorAll(".rpgParte").forEach(el => el.hidden = el.dataset.parte !== rpgAtual);
@@ -776,6 +883,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     desenharRecs();
     resident = D.resident || [];
     desenharRe();
+    const fas = (D.fanarts || []).filter(x => x.titulo || x.imagem);
+    $("listaFanarts").innerHTML = fas.map(x => { const c = String(x.imagem || "").trim();
+      const img = c.startsWith("capa:") ? `<img data-capa="${esc(c.slice(5))}" alt="${esc(x.titulo)}" loading="lazy">` : imgSrc(c) ? `<img src="${esc(imgSrc(c))}" alt="${esc(x.titulo)}" loading="lazy">` : `<span class="semImg">Ver a arte ↗</span>`;
+      const tag = seguro(x.link) ? "a" : "div";
+      return `<${tag} class="fanart cut"${tag === "a" ? ` href="${esc(seguro(x.link))}" target="_blank" rel="noopener"` : ""}>${img}<span class="cred"><b>${esc(x.titulo)}</b>${x.autor ? `por ${esc(x.autor)}` : ""}</span></${tag}>`; }).join("")
+      || `<p class="vazio">O mural ainda está vazio. Que tal ser a primeira fan art?</p>`;
+    // lista de desejos: data do painel (dd/mm/aaaa) ou a da Steam
+    const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    const lanc = j => {
+      const m = String(j.lancamento || "").trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/), a = LANC[norm(j.titulo)];
+      const data = m ? new Date(+m[3], m[2] - 1, +m[1]) : a?.data ? new Date(a.data + "T00:00:00") : null;
+      return {data, texto: m ? "" : String(j.lancamento || "").trim() || (a && !a.data ? a.texto : ""), link: seguro(j.link) || a?.link || ""};
+    };
+    const desejos = (D.desejos || []).filter(j => j.titulo).map(j => ({j, l: lanc(j)})).sort((a, b) => (a.l.data || 9e15) - (b.l.data || 9e15));
+    $("desejosBox").hidden = !desejos.length;
+    $("listaDesejos").innerHTML = desejos.map(({j, l}) => {
+      const dias = l.data ? Math.round((l.data - hoje) / 864e5) : null;
+      const selo = dias == null ? (l.texto ? (/coming soon|to be announced|tba/i.test(l.texto) ? "Em breve" : esc(l.texto)) : "Sem data") : dias > 1 ? `Lança em <b>${dias}</b> dias` : dias === 1 ? "Lança <b>amanhã</b>" : dias === 0 ? "<b>Lança hoje!</b>" : "Já disponível";
+      const dt = l.data ? l.data.toLocaleDateString("pt-BR", {day: "2-digit", month: "short", year: "numeric"}) : "";
+      const tag = l.link ? "a" : "div", attr = l.link ? ` href="${esc(l.link)}" target="_blank" rel="noopener"` : "";
+      return `<${tag} class="jogo desejo${dias != null && dias <= 0 ? " saiu" : ""}"${attr}>${art(j)}<span class="contagem">${selo}</span><b>${esc(j.titulo)}</b><span>${[esc(j.plataforma || ""), dt].filter(Boolean).join(" · ")}</span>${j.nota ? `<span class="porque">${esc(j.nota)}</span>` : ""}</${tag}>`;
+    }).join("");
     const cupons = (D.cupons || []).filter(c => c.loja && (c.codigo || seguro(c.link)));
     $("navCupons").hidden = !cupons.length;
     $("listaCupons").innerHTML = cupons.map((c, i) => {
@@ -870,10 +999,22 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
   const TIPOS = ["Jogo para a live", "Anime", "Série", "Livro", "Produto"];
   const TIPOS_RPG = ["História", "Personagem", "Vilão", "Plot"];
-  const desenharSugForms = () => document.querySelectorAll(".sug[data-sug]").forEach((box, n) => {
+  const desenharSugForms = () => { $("fanartDet").hidden = !comunidadeOk; desenharSugForms0(); };
+  const desenharSugForms0 = () => document.querySelectorAll(".sug[data-sug]").forEach((box, n) => {
     box.hidden = !comunidadeOk;
     if (box.hidden || box.childElementCount) return;
     const t = box.dataset.sug, rpg = box.dataset.grupo === "rpg";
+    if (box.dataset.grupo === "fanart") {
+      box.innerHTML = `<h3>Mande a sua fan art</h3><p>Poste a arte onde quiser (Instagram, X, Drive, DeviantArt...) e cole o link aqui. Se eu aprovar, ela entra no mural com o seu crédito.</p>
+        <form novalidate><input type="hidden" name="tipo" value="Fan art">
+          <label class="campo"><span>Nome da arte (ex.: Jarlos versão vilão)</span><input name="titulo" maxlength="120" required></label>
+          <label class="campo"><span>Seu @ (aparece como crédito)</span><input name="nome" maxlength="60"></label>
+          <label class="campo largo"><span>Link da arte</span><input name="texto" type="url" maxlength="500" required placeholder="https://"></label>
+          <label class="isca" aria-hidden="true">Não preencha<input name="site" tabindex="-1" autocomplete="off"></label>
+          <button class="btn cut" type="submit">Enviar fan art</button>
+        </form><p class="msg" role="status"></p>`;
+      return;
+    }
     box.innerHTML = `<h3>${rpg ? "Mande uma ideia para a mesa" : t === "Jogo para a live" ? "Sugira um jogo" : "Sugira uma recomendação"}</h3><p>${rpg ? "Uma história, um personagem, um vilão ou um plot para o RPG de supers. Eu leio todas, e as que eu aprovar aparecem aqui." : "Manda a sua ideia. Eu leio todas, e as que eu aprovar aparecem aqui no site."}</p>
       <form novalidate>
         <label class="campo"><span>${rpg ? "Tipo de ideia" : "O que é"}</span><select name="tipo">${(rpg ? TIPOS_RPG : TIPOS).map(x => `<option${x === t ? " selected" : ""}>${x}</option>`).join("")}</select></label>
@@ -889,10 +1030,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     e.preventDefault();
     const box = f.parentElement, msg = box.querySelector(".msg"), v = Object.fromEntries(new FormData(f));
     const diz = (t, ok) => { msg.textContent = t; msg.className = "msg" + (ok ? "" : " erro"); };
-    const ok = box.dataset.grupo === "rpg" ? "Ideia enviada. Valeu!" : "Sugestão enviada. Valeu!";
+    const fan = box.dataset.grupo === "fanart";
+    const ok = fan ? "Fan art enviada. Valeu! Assim que eu aprovar, ela aparece no mural." : box.dataset.grupo === "rpg" ? "Ideia enviada. Valeu!" : "Sugestão enviada. Valeu!";
     if (v.site) return diz(ok, true);
     const titulo = String(v.titulo || "").trim();
-    const rpg = box.dataset.grupo === "rpg", tipos = rpg ? TIPOS_RPG : TIPOS;
+    const rpg = box.dataset.grupo === "rpg", tipos = fan ? ["Fan art"] : rpg ? TIPOS_RPG : TIPOS;
+    if (fan && !seguro(v.texto)) { f.texto.focus(); return diz("Cole o link da arte (começando com https://).", false); }
     if (!titulo) { f.titulo.focus(); return diz(rpg ? "Dê um título para a sua ideia." : "Escreva o nome do que você está sugerindo.", false); }
     if (rpg && !String(v.texto || "").trim()) { f.texto.focus(); return diz("Conte a ideia no campo de baixo.", false); }
     const ult = +lerLocal("jarlos-sug-ult", 0);
@@ -923,7 +1066,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     render(dados);
     carregarComunidade();
     carregarYT().then(y => { YT = y; desenharYT(); render(dados); });
-    carregarCapasAuto().then(c => { CAPAS = c; if (Object.keys(c).length) { render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); } } });
+    carregarCapasAuto().then(c => { CAPAS = c; if (Object.keys(c).length || Object.keys(LANC).length) { render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); desenharForm(); } } });
     if (!fb) { carregarSugs(); carregarBackups(); }
     if (fb) fb.quem(u => { const antes = usuario; usuario = u && !u.isAnonymous ? u : null; if (usuario && !antes) { carregarSugs(); carregarBackups(); } desenharAdmin(); });
     carregarAuto().then(a => { if (!a) return; auto = a; render(dados); if ($("adminForm").childElementCount) { if (rasc) ler(); autoAvancar(); desenharForm(); } });
@@ -940,6 +1083,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
     fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["sistema", "Sistema (ex.: Mutants & Masterminds)"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"], ["pdf", "Ficha completa em PDF (até 6 MB)", "pdf"]]},
     ideias: {t: "Ideias da galera (RPG)", item: "ideia", dica: "Aparecem na parte 'Ideias da galera' do quartel-general. As que você aprova nas sugestões entram aqui.", c: [["tipo", "Tipo", ["História", "Personagem", "Vilão", "Plot"]], ["titulo", "Título"], ["texto", "Ideia", "area"], ["autor", "Quem mandou"]]},
+    desejos: {t: "Lista de desejos", item: "jogo", dica: "Aparece na página da Fila, em 'No radar'. Sem data, o site busca o lançamento na Steam sozinho (a cada 3 horas).", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["lancamento", "Lançamento (dd/mm/aaaa, opcional)"], ["nota", "Por que quero jogar (opcional)"], ["link", "Link da loja (opcional)", "url"], ["capa", "Imagem do jogo (16:9, opcional)", "img"]]},
+    fanarts: {t: "Mural de fan arts", item: "fan art", dica: "Aparece no fim da página inicial. Se o link não for direto de uma imagem (ex.: post do Instagram), salve a arte e use 'Enviar imagem'.", c: [["titulo", "Nome da arte"], ["autor", "Crédito (@ de quem fez)"], ["link", "Link original", "url"], ["imagem", "Imagem da arte", "img:fundo"]]},
     cupons: {t: "Cupons de desconto", item: "cupom", dica: "A aba Cupons só aparece no site quando tem pelo menos um cupom. Sem logo, o site usa a das redes conhecidas (MesaQuest etc.) ou a inicial da loja.", c: [["loja", "Loja ou site"], ["desconto", "Desconto (ex.: 10% OFF)"], ["codigo", "Código do cupom"], ["link", "Link da loja", "url"], ["validade", "Válido até (opcional)"], ["descricao", "Detalhes (opcional)", "area"], ["logo", "Logo da loja (quadrada, opcional)", "img:avatar"]]},
     recomendacoes: {t: "Recomendações", item: "recomendação", c: [["categoria", "Categoria", ["Animes", "Séries", "Livros", "Produtos"]], ["titulo", "Título"], ["texto", "Por que você recomenda", "area"], ["link", "Link (opcional)", "url"]]}
   };
@@ -1033,15 +1178,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
       <p class="dica" style="margin-top:12px">${lista.map(j => `${esc(j.titulo)}: <b>${c[j.titulo] || 0}</b>`).join(" · ") || "A fila está vazia."}</p>
       <button type="button" class="sair" data-op="zerarVotos">Zerar votos (começa uma votação nova ao salvar)</button>
       <p class="dica" style="margin-top:18px"><b>Sugestões da galera.</b> Aprovar coloca no fim da fila (jogos), nas recomendações ou nas ideias de RPG; depois é só salvar.</p>
-      ${novas.map(x => `<div class="sugItem"><div><b>${esc(x.titulo)}</b><span>${TIPOS_RPG.includes(x.tipo) ? "Ideia de RPG · " : ""}${esc(x.tipo)}${x.nome ? " · por " + esc(x.nome) : ""}${x.t ? " · " + esc(new Date(x.t).toLocaleDateString("pt-BR")) : ""}</span>${x.texto ? `<p>${esc(x.texto)}</p>` : ""}</div>
+      ${novas.map(x => `<div class="sugItem"><div><b>${esc(x.titulo)}</b><span>${TIPOS_RPG.includes(x.tipo) ? "Ideia de RPG · " : ""}${esc(x.tipo)}${x.nome ? " · por " + esc(x.nome) : ""}${x.t ? " · " + esc(new Date(x.t).toLocaleDateString("pt-BR")) : ""}</span>${x.texto ? (x.tipo === "Fan art" && seguro(x.texto) ? `<p><a href="${esc(seguro(x.texto))}" target="_blank" rel="noopener">Ver a arte ↗</a></p>` : `<p>${esc(x.texto)}</p>`) : ""}</div>
         <div class="acoes"><button type="button" data-op="sugOk" data-sid="${esc(x.id)}">Aprovar</button><button type="button" class="del" data-op="sugNao" data-sid="${esc(x.id)}">Recusar</button></div></div>`).join("") || `<p class="vazio">${sugs ? "Nenhuma sugestão nova." : comunidadeOk ? "Carregando..." : ""}</p>`}
     </fieldset>`;
     const secoes = [
       ["perfil", "Perfil e live", "Seu nome, frase, imagens e o aviso de ao vivo.", sobre, 0],
-      ["galera", "Comunidade", "Votação da próxima missão e sugestões que a galera mandou.", galera, novas.length],
+      ["galera", "Comunidade", "Votação da próxima missão, sugestões que a galera mandou e o mural de fan arts.", galera + blocoLista("fanarts"), novas.length],
       ["auto", "Steam e PlayStation", "O que o site puxa sozinho das suas contas.", automatico, pend.length],
       ["redes", "Redes sociais", "Os botões com logo que aparecem no início.", blocoLista("redes"), 0],
-      ["jogos", "Jogos", "Missão atual, fila e jogos zerados.", blocoLista("jogandoAgora") + blocoLista("fila") + blocoLista("zerados"), 0],
+      ["jogos", "Jogos", "Missão atual, fila, zerados e lista de desejos.", blocoLista("jogandoAgora") + blocoLista("fila") + blocoLista("zerados") + blocoLista("desejos"), 0],
       ["resident", "Resident Evil", "Lore, gameplay e puzzles de cada Resident.", blocoLista("resident"), 0],
       ["rpg", "RPG", "Mesas, fichas dos heróis e ideias da galera.", blocoLista("mesas") + blocoLista("fichas") + blocoLista("ideias"), 0],
       ["recs", "Recomendações", "Animes, séries, livros e produtos.", blocoLista("recomendacoes"), 0],
@@ -1238,10 +1383,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     if (b.dataset.sid) {
       const x = (sugs || []).find(y => y.id === b.dataset.sid); if (!x) return;
       if (b.dataset.op === "sugOk") {
-        if (TIPOS_RPG.includes(x.tipo)) (rasc.ideias = rasc.ideias || []).push({tipo: x.tipo, titulo: x.titulo, texto: x.texto || "", autor: x.nome || ""});
+        if (x.tipo === "Fan art") (rasc.fanarts = rasc.fanarts || []).unshift({titulo: x.titulo, autor: x.nome || "", link: seguro(x.texto), imagem: /\.(png|jpe?g|gif|webp)(\?|$)/i.test(x.texto) ? seguro(x.texto) : ""});
+        else if (TIPOS_RPG.includes(x.tipo)) (rasc.ideias = rasc.ideias || []).push({tipo: x.tipo, titulo: x.titulo, texto: x.texto || "", autor: x.nome || ""});
         else if (CAT_SUG[x.tipo]) (rasc.recomendacoes = rasc.recomendacoes || []).push({categoria: CAT_SUG[x.tipo], titulo: x.titulo, texto: x.texto || "", link: ""});
         else (rasc.fila = rasc.fila || []).push({titulo: x.titulo, plataforma: "", motivo: x.nome ? `Sugestão de ${x.nome}` : "Sugestão da galera", capa: ""});
-        sugApagar.add(x.id); sujo = true; aviso(`${x.titulo} entrou ${TIPOS_RPG.includes(x.tipo) ? "nas ideias da galera" : CAT_SUG[x.tipo] ? "nas recomendações" : "na fila"}. Salve para valer.`, false); desenharForm();
+        sugApagar.add(x.id); sujo = true; aviso(`${x.titulo} entrou ${x.tipo === "Fan art" ? "no mural (abra a fan art no painel e envie a imagem, se o link não for direto da imagem)" : TIPOS_RPG.includes(x.tipo) ? "nas ideias da galera" : CAT_SUG[x.tipo] ? "nas recomendações" : "na fila"}. Salve para valer.`, false); desenharForm();
       } else {
         b.disabled = true;
         com().apagarSugestao(x.id).then(() => { sugs = sugs.filter(y => y !== x); desenharForm(); }).catch(e => { b.disabled = false; aviso("Não consegui recusar: " + (e.code || e.message), false); });
@@ -1298,6 +1444,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     scrollTo(0, 0);
   };
   addEventListener("hashchange", ir);
+  // app instalável (só no site de verdade, não na prévia)
+  if ("serviceWorker" in navigator && location.protocol === "https:" && /github\.io$/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
   ir();
   render(dados);
   const boot = h => { if (h?.rasc) { rasc = h.rasc; sujo = !!h.sujo; } iniciar(); };
