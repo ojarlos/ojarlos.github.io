@@ -4,6 +4,8 @@
 (() => {
   const $ = id => document.getElementById(id);
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let desligado = (() => { try { return localStorage.getItem("ojarlos-efeitos") === "off"; } catch { return false; } })();
+  document.body.classList.toggle("semEfeitos", desligado);
 
   // ---------------------------------------------------------------- datas especiais
   const dia = (a, m, d) => new Date(a, m - 1, d);
@@ -70,7 +72,7 @@
 
   // ---------------------------------------------------------------- clima animado (canvas no topo)
   const clima = (() => {
-    const cv = $("clima"); if (!cv || calmo) return {modo() {}, explodir() {}};
+    const cv = $("clima"); if (!cv || calmo) return {modo() {}, explodir() {}, ligar() {}};
     const ctx = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 1.5);
     const r = (a, b) => a + Math.random() * (b - a);
     const MORCEGO = new Path2D("M50 14L46 4 43 14C35 8 22 6 6 11c9 4 12 10 8 17 8-4 15-1 18 6 6-6 12-4 18 8 6-12 12-14 18-8 3-7 10-10 18-6-4-7-1-13 8-17-16-5-29-3-37 3L54 4z");
@@ -153,15 +155,26 @@
       ctx.globalAlpha = 1; extra = extra.filter(e => e.vida > 0);
       requestAnimationFrame(passo);
     };
-    const ligar = () => { const deve = visivel && !document.hidden && !!modo; if (deve && !rodando) { rodando = true; t0 = 0; requestAnimationFrame(passo); } else if (!deve) rodando = false; };
+    const ligar = () => { const deve = visivel && !document.hidden && !!modo && !desligado; if (deve && !rodando) { rodando = true; t0 = 0; requestAnimationFrame(passo); } else if (!deve) { rodando = false; if (desligado) ctx.clearRect(0, 0, W, H); } };
     new IntersectionObserver(([e]) => { visivel = e.isIntersecting; if (visivel) tam(); ligar(); }).observe(cv);
     document.addEventListener("visibilitychange", ligar);
     addEventListener("resize", () => { const w = W; tam(); if (Math.abs(W - w) > 80) iniciar(); });
     return {
+      ligar,
       modo(m) { if (m === modo) return; modo = m; tam(); iniciar(); proxRaio = 0; proxFogo = 0; ligar(); },
       explodir(x, y, cores) { const b = cv.getBoundingClientRect(); for (let i = 0; i < 60; i++) { const a = r(0, 7), v = r(80, 240); extra.push({x: x - b.left, y: y - b.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, vida: 1, c: cores[i % cores.length]}); } }
     };
   })();
+
+  // ---------------------------------------------------------------- botão para o visitante ligar/desligar os efeitos
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "btnEfeitos";
+  const rotulo = () => { btn.setAttribute("aria-pressed", String(!desligado)); btn.innerHTML = `<i aria-hidden="true">${desligado ? "○" : "✦"}</i>Efeitos ${desligado ? "desligados" : "ligados"}`; btn.title = desligado ? "Ligar chuva, neve e animações" : "Desligar chuva, neve e animações"; };
+  btn.addEventListener("click", () => {
+    desligado = !desligado; try { localStorage.setItem("ojarlos-efeitos", desligado ? "off" : "on"); } catch {}
+    document.body.classList.toggle("semEfeitos", desligado); rotulo(); clima.ligar();
+  });
+  if (!calmo) { rotulo(); document.querySelector(".hero")?.append(btn); }
 
   // ---------------------------------------------------------------- d20
   const d20 = $("d20"), res = $("d20res"); let ocupado = false, apagar;
@@ -173,7 +186,7 @@
       d20.classList.remove("rolando"); ocupado = false; clearTimeout(apagar);
       res.textContent = n === 20 ? "20! CRÍTICO!" : n === 1 ? "1... falha crítica" : String(n);
       res.className = "d20res ver" + (n === 20 ? " crit" : n === 1 ? " fal" : "");
-      if (n === 20) { const b = d20.getBoundingClientRect(); clima.explodir(b.left + b.width / 2, b.top + b.height / 2, ["#f5b942", "#ffe08a", "#ffffff", "#ff4157"]); }
+      if (n === 20 && !desligado) { const b = d20.getBoundingClientRect(); clima.explodir(b.left + b.width / 2, b.top + b.height / 2, ["#f5b942", "#ffe08a", "#ffffff", "#ff4157"]); }
       if (n === 1) d20.classList.add("falha");
       apagar = setTimeout(() => res.classList.remove("ver"), 2600);
     }, calmo ? 0 : 800);

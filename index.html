@@ -77,6 +77,11 @@ nav a[aria-current=page]{color:var(--ink);border-color:var(--red)}
 .chapeu{position:absolute;left:44px;top:-34px;width:68px;height:60px;transform:rotate(18deg);pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
 .chapeu:empty{display:none}
 @media(max-width:560px){.chapeu{left:30px;top:-28px;width:54px;height:48px}}
+.btnEfeitos{position:absolute;right:max(4vw,16px);top:84px;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:7px 14px;font:600 13px/1 Barlow,sans-serif;color:var(--soft);background:rgba(8,13,24,.7);border:1px solid var(--line);border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);transition:color .2s,border-color .2s}
+.btnEfeitos:hover{color:var(--ink);border-color:rgba(255,255,255,.35)}
+.btnEfeitos i{font-style:normal;color:var(--gold)}
+@media(max-width:760px){.btnEfeitos{top:80px}}@media(max-width:560px){.btnEfeitos{top:116px}}
+.semEfeitos *,.semEfeitos *::before,.semEfeitos *::after{animation:none!important}
 .faixaTema{display:inline-block;margin:18px 0 -6px;padding:6px 16px;font-weight:700;font-size:15px;color:#0a0f1c;background:var(--gold)}
 .holo .art::after{background:linear-gradient(115deg,transparent 25%,rgba(255,90,210,.55) 38%,rgba(90,235,255,.55) 48%,rgba(255,240,130,.55) 58%,transparent 72%) var(--hx,50%) var(--hy,50%)/300% 300%,radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.3px) 0 0/6px 6px;mix-blend-mode:color-dodge;opacity:.3;transition:opacity .3s}
 .jogo:hover .holo .art::after{opacity:1}
