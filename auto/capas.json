@@ -8,8 +8,25 @@
   "Animes:demon slayer kimetsu no yaiba": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx101922-WBsBl0ClmgYL.jpg",
   "Animes:mashle magia e musculos": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx151801-XxVf22Le6C8o.png",
   "Animes:to be hero x": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx156092-yHqgQZOF2mbg.jpg",
-  "Animes:your lie in april": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20665-TLgkL8T8IRFd.png"
+  "Animes:your lie in april": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/medium/bx20665-TLgkL8T8IRFd.png",
+  "jogo:resident evil 5": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/21690/header.jpg",
+  "jogo:resident evil 6": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/221040/header.jpg",
+  "jogo:resident evil 7": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/header.jpg",
+  "jogo:resident evil village": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1196590/header.jpg",
+  "jogo:resident evil requiem": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3764200/header.jpg",
+  "jogo:resident evil veronica": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4824610/header.jpg"
  },
- "faltou": {},
- "lancamentos": {}
+ "faltou": {
+  "jogo:resident evil 3 remake": 1797655093781,
+  "jogo:resident evil 4 remake": 1797655094578,
+  "jogo:echoes of spencer dlc": 1797655100101
+ },
+ "lancamentos": {
+  "resident evil veronica": {
+   "texto": "2027",
+   "emBreve": true,
+   "data": "2027-01-01",
+   "link": "https://store.steampowered.com/app/4824610/"
+  }
+ }
 }
