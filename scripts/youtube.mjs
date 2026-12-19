@@ -33,7 +33,7 @@ const discord = async (content, embed) => {
 };
 
 const antes = await lerJson(ARQ, {});
-const avisos = await lerJson(AVISOS, {videos: [], zerados: null, rodada: null, live: ""});
+const avisos = await lerJson(AVISOS, {videos: [], desde: "", zerados: null, rodada: null});
 let saida = antes, erro = "";
 
 // ---------------------------------------------------------------- YouTube
@@ -66,10 +66,14 @@ else try {
   };
   // avisos no Discord
   // aviso de live no Discord fica com o bot que o Jarlos já usa lá
-  const vistos = new Set(avisos.videos);
-  if (avisos.videos.length) for (const v of lista.filter(v => !vistos.has(v.id) && !v.live).reverse())
-    await discord(v.short ? "📱 **Short novo no canal!**" : "🎬 **Vídeo novo no canal!**", {title: v.titulo, url: `https://www.youtube.com/watch?v=${v.id}`, color: 0x4d8dff, image: {url: v.thumb}});
-  avisos.videos = [...new Set([...lista.map(v => v.id), ...avisos.videos])].slice(0, 60);
+  // só avisa o vídeo/short mais recente publicado depois do último aviso (nunca os antigos)
+  const ultimo = lista.filter(v => !v.live)[0];
+  if (!avisos.desde) avisos.desde = ultimo?.data || new Date().toISOString();
+  else if (ultimo && ultimo.data > avisos.desde && !avisos.videos.includes(ultimo.id)) {
+    await discord(ultimo.short ? "📱 **Short novo no canal!**" : "🎬 **Vídeo novo no canal!**", {title: ultimo.titulo, url: `https://www.youtube.com/watch?v=${ultimo.id}`, color: 0x4d8dff, image: {url: ultimo.thumb}});
+    avisos.desde = ultimo.data;
+  }
+  avisos.videos = [...new Set([...(ultimo ? [ultimo.id] : []), ...avisos.videos])].slice(0, 20);
 } catch (e) { erro = e.message; console.error(e); }
 
 // ---------------------------------------------------------------- site: zerados e votação
