@@ -170,6 +170,7 @@ async function psn(prev, finais) {
   const zerados = [];
   for (const t of trofeus) {
     const id = "psn:" + t.npCommunicationId;
+    if (/resident evil 4/i.test(t.trophyTitleName)) console.log("RE4:", JSON.stringify({nome: t.trophyTitleName, plataforma: t.trophyTitlePlatform, progresso: t.progress, grupos: t.hasTrophyGroups, definidos: t.definedTrophies, ganhos: t.earnedTrophies}));
     const platina = t.definedTrophies?.platinum && t.earnedTrophies?.platinum;
     let cem = !t.definedTrophies?.platinum && t.progress === 100;
     // jogo sem platina que tem DLC: conta 100% quando o jogo base (grupo "default") está completo

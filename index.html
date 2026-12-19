@@ -137,7 +137,9 @@ background:radial-gradient(600px 400px at 0% 0%,rgba(77,141,255,.16),transparent
 
 .stats{display:flex;flex-wrap:wrap;gap:16px 64px;margin-bottom:44px}
 .stats b{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(56px,7vw,84px);line-height:.9}
-.stats div:nth-child(1) b{color:var(--gold)}.stats div:nth-child(2) b{color:var(--blue)}.stats div:nth-child(3) b{color:var(--red)}.stats div:nth-child(4) b{background:linear-gradient(135deg,#f4f8ff,#b9c9dc 50%,#7f93ad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats div:nth-child(1) b{color:var(--gold)}.stats div:nth-child(2) b{color:var(--blue)}.stats div:nth-child(3) b{color:var(--red)}.capaZ .emLive{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:6px;padding:3px 9px;background:rgba(8,13,24,.88);border:1px solid rgba(255,65,87,.6);font-size:12px;font-weight:700;color:var(--ink)}
+.capaZ .emLive i{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red)}
+.stats div:nth-child(4) b{background:linear-gradient(135deg,#f4f8ff,#b9c9dc 50%,#7f93ad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats span{color:var(--soft);font-size:15px;font-weight:500}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:28px 20px}
 .jogo .art{margin-bottom:12px;font-size:40px;transition:transform .25s}
@@ -864,7 +866,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     $("stats").innerHTML = [[z.length, "jogos zerados"], [horas.toLocaleString("pt-BR"), "horas de jogo"], [z.filter(j => +j.ano === ano).length, `zerados em ${ano}`], ...(plat ? [[plat, "platinas e 100%"]] : [])]
       .map(([n, l]) => `<div><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
     const platinado = j => (az[j.auto] || (auto?.zerados || []).find(x => norm(x.titulo) === norm(j.titulo)))?.motivo === "Platina";
-    $("listaZerados").innerHTML = z.map(j => `<div class="jogo"><div class="capaZ">${art(j)}${platinado(j) ? TROFEU : ""}</div><b>${esc(j.titulo)}</b><span>${esc(j.ano)}${j.horas ? " · " + esc(j.horas) + "h" : ""}${j.nota !== "" && j.nota != null ? ` · <span class="nota">${esc(j.nota)}/10</span>` : ""}</span></div>`).join("");
+    $("listaZerados").innerHTML = z.map(j => `<div class="jogo"><div class="capaZ">${art(j)}${platinado(j) ? TROFEU : ""}${j.live ? `<span class="emLive"><i></i>Zerado em live</span>` : ""}</div><b>${esc(j.titulo)}</b><span>${esc(j.ano)}${j.horas ? " · " + esc(j.horas) + "h" : ""}${j.nota !== "" && j.nota != null ? ` · <span class="nota">${esc(j.nota)}/10</span>` : ""}</span></div>`).join("");
 
     const mesaHtml = m => `
       <article class="mesa cut" style="--c:${corSt[cls(m.status)]}"><span class="st"><i></i>${esc(m.status)}</span>
@@ -1088,7 +1090,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     redes: {t: "Redes sociais", item: "rede", c: [["nome", "Nome (ex.: YouTube)"], ["usuario", "@ ou texto"], ["link", "Link", "url"]]},
     jogandoAgora: {t: "Jogando agora", item: "jogo", dica: "O primeiro é a missão atual; os outros aparecem como 'também na live'.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["progresso", "Progresso (%)", "number"], ["nota", "Comentário curto"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     fila: {t: "Fila de jogos", item: "jogo", dica: "Use as setas para mudar a ordem. O primeiro é o próximo.", c: [["titulo", "Jogo"], ["plataforma", "Plataforma"], ["motivo", "Motivo (ex.: pedido do chat)"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
-    zerados: {t: "Jogos zerados", item: "jogo", dica: "A ordem é automática: da nota mais alta para a mais baixa. Os jogos sem nota ficam no fim.", c: [["titulo", "Jogo"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
+    zerados: {t: "Jogos zerados", item: "jogo", dica: "A ordem é automática: da nota mais alta para a mais baixa. Os jogos sem nota ficam no fim.", c: [["titulo", "Jogo"], ["live", "Zerei em live", "check"], ["ano", "Ano em que zerou", "number"], ["horas", "Horas (aprox.)", "number"], ["nota", "Nota (0 a 10)", "number"], ["capa", "Imagem do jogo (16:9, ex.: thumb da live)", "img"]]},
     resident: {t: "Resident Evil", item: "Resident", dica: "Cada Resident vira um botão na aba. Nos puzzles, separe cada um com uma linha em branco: a primeira linha é o nome do puzzle e as de baixo, a solução.", c: [["titulo", "Jogo (ex.: Resident Evil 2 Remake)"], ["ano", "Ano de lançamento", "number"], ["nota", "Comentário curto"], ["lore", "Vídeo da lore completa (link do YouTube)", "url"], ["playlist", "Playlist do gameplay (link do YouTube)", "url"], ["puzzlesLink", "Vídeo ou página com os puzzles (opcional)", "url"], ["puzzles", "Solução dos puzzles", "area"], ["capa", "Imagem do jogo (16:9)", "img"]]},
     mesas: {t: "Mesas de RPG", item: "mesa", c: [["nome", "Nome da mesa"], ["sistema", "Sistema"], ["papel", "Você é", ["Mestre", "Jogador"]], ["status", "Status", ["Recrutando", "Em andamento", "Encerrada"]], ["quando", "Dia e horário"], ["vagas", "Vagas", "number"], ["sessoes", "Sessões", "number"], ["jogadores", "Jogadores", "number"], ["resumo", "Resumo", "area"], ["link", "Link (Discord etc.)", "url"]]},
     fichas: {t: "Fichas dos heróis", item: "ficha", c: [["heroi", "Nome do herói"], ["sistema", "Sistema (ex.: Mutants & Masterminds)"], ["jogador", "Jogador"], ["mesa", "Mesa"], ["nivel", "Nível", "number"], ["poderes", "Poderes (separe por vírgula)"], ["resumo", "Quem é", "area"], ["imagem", "Arte do herói (quadrada)", "img:avatar"], ["pdf", "Ficha completa em PDF (até 6 MB)", "pdf"]]},
@@ -1130,6 +1132,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <input id="${id}" type="text" value="${c.startsWith("pdf:") || c.startsWith("data:") ? "" : v}" placeholder="${nome ? esc(nome) + " (enviado)" : "ou cole um link (Google Drive etc.)"}" data-dados="${c.startsWith("pdf:") || c.startsWith("data:") ? esc(c) : ""}">
         ${c ? `<button type="button" class="tira" data-tira="${id}">Tirar PDF</button>` : ""}</div></div></div>`;
     }
+    else if (tipo === "check") return `<label class="chk"><input id="${id}" type="checkbox"${val ? " checked" : ""}> ${esc(rot)}</label>`;
     else if (tipo === "area") ctl = `<textarea id="${id}" rows="3">${v}</textarea>`;
     else ctl = `<input id="${id}" type="${tipo === "number" ? "number" : tipo === "url" ? "url" : "text"}" value="${v}"${tipo === "number" ? ' inputmode="decimal"' : ""}>`;
     return `<label class="campo${tipo === "area" ? " largo" : ""}"><span>${esc(rot)}</span>${ctl}</label>`;
@@ -1238,7 +1241,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     document.querySelectorAll("#adminForm select[data-final-id]").forEach(el => { d.finais = d.finais || {}; if (el.value) d.finais[el.dataset.finalId] = el.value; else delete d.finais[el.dataset.finalId]; });
     for (const [k, s] of Object.entries(ESQ)) (d[k] || []).forEach((it, i) => s.c.forEach(([f, , tipo]) => {
       const el = g(`a-${k}-${i}-${f}`); if (!el) return;
-      it[f] = tipo === "number" ? (el.value === "" ? "" : +el.value) : (String(tipo).startsWith("img") || tipo === "pdf") && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
+      it[f] = tipo === "check" ? el.checked : tipo === "number" ? (el.value === "" ? "" : +el.value) : (String(tipo).startsWith("img") || tipo === "pdf") && !el.value.trim() ? (el.dataset.dados || "") : el.value.trim();
     }));
   };
 
