@@ -3,7 +3,7 @@
 // continuam no Firebase; o backup guarda o texto, as listas e as referências a elas.
 // Para restaurar: painel do site > Backups > Restaurar > Salvar alterações.
 
-import {readdir, unlink, writeFile} from "node:fs/promises";
+import {mkdir, readdir, unlink, writeFile} from "node:fs/promises";
 import {fileURLToPath} from "node:url";
 
 const PASTA = fileURLToPath(new URL("../backup/", import.meta.url));
@@ -13,6 +13,7 @@ const dec = v => !v ? null : "stringValue" in v ? v.stringValue : "integerValue"
   : "booleanValue" in v ? v.booleanValue : "nullValue" in v ? null : "timestampValue" in v ? v.timestampValue : "arrayValue" in v ? (v.arrayValue.values || []).map(dec)
   : "mapValue" in v ? Object.fromEntries(Object.entries(v.mapValue.fields || {}).map(([k, x]) => [k, dec(x)])) : null;
 
+await mkdir(PASTA, {recursive: true});
 const r = await fetch(DOC);
 if (!r.ok) throw new Error(`Firebase respondeu ${r.status}`);
 const doc = await r.json();
