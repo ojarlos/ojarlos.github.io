@@ -1,6 +1,6 @@
 // Deixa o site instalável como app e abrir mesmo sem internet (mostra a última versão vista).
 // Sempre tenta a internet primeiro, então nada fica desatualizado.
-const CACHE = "ojarlos-v2";
+const CACHE = "ojarlos-v3";
 const BASE = ["./", "index.html", "dados.js", "firebase-config.js", "manifest.webmanifest", "img/herois.jpg", "img/herois-pequena.jpg", "img/avatar.jpg", "img/avatar-rosto.jpg", "img/icone-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
