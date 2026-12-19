@@ -171,7 +171,15 @@ async function psn(prev, finais) {
   for (const t of trofeus) {
     const id = "psn:" + t.npCommunicationId;
     const platina = t.definedTrophies?.platinum && t.earnedTrophies?.platinum;
-    const cem = !t.definedTrophies?.platinum && t.progress === 100;
+    let cem = !t.definedTrophies?.platinum && t.progress === 100;
+    // jogo sem platina que tem DLC: conta 100% quando o jogo base (grupo "default") está completo
+    if (!cem && !t.definedTrophies?.platinum && t.hasTrophyGroups && t.progress >= 30) {
+      if (jaTinha.get(id)?.motivo === "100% dos troféus") cem = true;
+      else try {
+        const g = await P.getUserTrophyGroupEarningsForTitle(auth, "me", t.npCommunicationId, {npServiceName: t.npServiceName});
+        cem = (g.trophyGroups || []).find(x => x.trophyGroupId === "default")?.progress === 100;
+      } catch {}
+    }
     let motivo = platina ? "Platina" : cem ? "100% dos troféus" : "", quando = Date.parse(t.lastUpdatedDateTime);
     if (!motivo && finalDe[id] != null) {
       try {
