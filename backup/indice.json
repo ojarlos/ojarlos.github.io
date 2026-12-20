@@ -1,6 +1,10 @@
 {
- "atualizado": "2026-12-19T00:13:33.312Z",
+ "atualizado": "2026-12-20T14:56:51.004Z",
  "backups": [
+  {
+   "dia": "2026-12-20",
+   "arquivo": "backup/2026-12-20.json"
+  },
   {
    "dia": "2026-12-19",
    "arquivo": "backup/2026-12-19.json"
