@@ -1,7 +1,671 @@
 {
-  "atualizado": "2026-12-19T21:20:58.573Z",
+  "atualizado": "2026-12-20T05:03:15.743Z",
   "steamVarrido": true,
   "recentes": [
+    {
+      "id": "psn:NPWR13567_00",
+      "titulo": "LEGO® MARVEL Super Heroes 2",
+      "plataforma": "PS4",
+      "horas": 64,
+      "progresso": 80,
+      "conquistas": "56/76",
+      "ultimaVez": "2026-12-20T04:43:23.970000Z",
+      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202010/2921/laWnxVU5DltzFjuE1FC9aJJc.jpg",
+      "lista": [
+        {
+          "id": "1",
+          "nome": "404: Xandar Não Encontrado",
+          "ok": true
+        },
+        {
+          "id": "2",
+          "nome": "Sem Mais Amanhãs",
+          "ok": true
+        },
+        {
+          "id": "3",
+          "nome": "Ninguém Passará",
+          "ok": true
+        },
+        {
+          "id": "4",
+          "nome": "Mostre Suas Garras",
+          "ok": true
+        },
+        {
+          "id": "5",
+          "nome": "Voe e Deixe Voar",
+          "ok": true
+        },
+        {
+          "id": "6",
+          "nome": "O circo do crime não compensa!",
+          "ok": true
+        },
+        {
+          "id": "7",
+          "nome": "Ruína-gard",
+          "ok": true
+        },
+        {
+          "id": "8",
+          "nome": "Vasculhando o Santuário",
+          "ok": true
+        },
+        {
+          "id": "9",
+          "nome": "Uma Ponte muito Noir",
+          "ok": true
+        },
+        {
+          "id": "10",
+          "nome": "E Agora, Shou-Lao?",
+          "ok": true
+        },
+        {
+          "id": "11",
+          "nome": "Carnoooommm",
+          "ok": true
+        },
+        {
+          "id": "12",
+          "nome": "Um, Dois, Krees Vigilantes",
+          "ok": true
+        },
+        {
+          "id": "13",
+          "nome": "Rixa Familiar",
+          "ok": true
+        },
+        {
+          "id": "14",
+          "nome": "Se Rala em Hala",
+          "ok": true
+        },
+        {
+          "id": "15",
+          "nome": "É um amigo do trabalho",
+          "ok": true
+        },
+        {
+          "id": "16",
+          "nome": "Comoção no Oceano",
+          "ok": true
+        },
+        {
+          "id": "17",
+          "nome": "Situação Enrolada",
+          "ok": true
+        },
+        {
+          "id": "18",
+          "nome": "EGO, o planeta LEGO",
+          "ok": true
+        },
+        {
+          "id": "19",
+          "nome": "Por uma Crina",
+          "ok": true
+        },
+        {
+          "id": "20",
+          "nome": "Memórias de Kang",
+          "ok": true
+        },
+        {
+          "id": "21",
+          "nome": "Kang, o Conquistado",
+          "ok": true
+        },
+        {
+          "id": "22",
+          "nome": "Ser Herói Nunca É Fácil",
+          "ok": true
+        },
+        {
+          "id": "23",
+          "nome": "Não Pare, Obstinado!",
+          "ok": true
+        },
+        {
+          "id": "24",
+          "nome": "Coleção de Quadrinhos",
+          "ok": true
+        },
+        {
+          "id": "25",
+          "nome": "Jogo de Tijolos",
+          "ok": false
+        },
+        {
+          "id": "26",
+          "nome": "Os habitantes de Chronopolis",
+          "ok": false
+        },
+        {
+          "id": "27",
+          "nome": "Aventure-se no tempo e no espaço",
+          "ok": true
+        },
+        {
+          "id": "28",
+          "nome": "Nada Mais a Dizer",
+          "ok": false
+        },
+        {
+          "id": "29",
+          "nome": "O Tempo Não Espera por Kang",
+          "ok": true
+        },
+        {
+          "id": "30",
+          "nome": "Olá, Mundo!",
+          "ok": true
+        },
+        {
+          "id": "31",
+          "nome": "É Só Um Arranhão!",
+          "ok": true
+        },
+        {
+          "id": "32",
+          "nome": "Batalhas Bicentenárias",
+          "ok": true
+        },
+        {
+          "id": "33",
+          "nome": "Fúria na Estrada 2",
+          "ok": true
+        },
+        {
+          "id": "34",
+          "nome": "Somos Groot",
+          "ok": true
+        },
+        {
+          "id": "35",
+          "nome": "Esquadrão Monstro",
+          "ok": true
+        },
+        {
+          "id": "36",
+          "nome": "Não Está Se Divertindo?",
+          "ok": true
+        },
+        {
+          "id": "37",
+          "nome": "Fin Fang Fã",
+          "ok": true
+        },
+        {
+          "id": "38",
+          "nome": "Saudações do Grão-Mestre",
+          "ok": true
+        },
+        {
+          "id": "39",
+          "nome": "Operação: Renascer",
+          "ok": true
+        },
+        {
+          "id": "40",
+          "nome": "Conselho de Kangs",
+          "ok": true
+        },
+        {
+          "id": "41",
+          "nome": "De Volta ao Começo",
+          "ok": true
+        },
+        {
+          "id": "42",
+          "nome": "Cão e Cão",
+          "ok": true
+        },
+        {
+          "id": "43",
+          "nome": "Desafio Aceito",
+          "ok": true
+        },
+        {
+          "id": "44",
+          "nome": "Selfie Celestial",
+          "ok": true
+        },
+        {
+          "id": "45",
+          "nome": "Dançando com Moon Knight",
+          "ok": true
+        },
+        {
+          "id": "46",
+          "nome": "A galáxia não se salvará sozinha",
+          "ok": true
+        },
+        {
+          "id": "47",
+          "nome": "Quer comprar uns Minikits?",
+          "ok": false
+        },
+        {
+          "id": "48",
+          "nome": "Fiz porque quis",
+          "ok": true
+        },
+        {
+          "id": "49",
+          "nome": "Raízes felizes",
+          "ok": false
+        },
+        {
+          "id": "50",
+          "nome": "Milhares de unidades cada uma",
+          "ok": false
+        },
+        {
+          "id": "51",
+          "nome": "Um resgate ou só uma tentativa?",
+          "ok": true
+        },
+        {
+          "id": "52",
+          "nome": "Todos eles? Tem Certeza?",
+          "ok": false
+        },
+        {
+          "id": "53",
+          "nome": "Herói. Lenda. Rei.",
+          "ok": true
+        },
+        {
+          "id": "54",
+          "nome": "Eu Tarleton, você Jane",
+          "ok": false
+        },
+        {
+          "id": "55",
+          "nome": "Fala séRino!",
+          "ok": false
+        },
+        {
+          "id": "56",
+          "nome": "É apenas o começo...",
+          "ok": true
+        },
+        {
+          "id": "57",
+          "nome": "Sob o manto da escuridão",
+          "ok": false
+        },
+        {
+          "id": "58",
+          "nome": "Sob a luz da escuridão",
+          "ok": true
+        },
+        {
+          "id": "59",
+          "nome": "Dupla negativa",
+          "ok": false
+        },
+        {
+          "id": "60",
+          "nome": "Adaga de dois gumes",
+          "ok": false
+        },
+        {
+          "id": "61",
+          "nome": "Como é que se navega essa coisa?",
+          "ok": true
+        },
+        {
+          "id": "62",
+          "nome": "Orgulho da mamãe",
+          "ok": false
+        },
+        {
+          "id": "63",
+          "nome": "Melhor que trabalhar pro Rhymin",
+          "ok": true
+        },
+        {
+          "id": "64",
+          "nome": "Mais forte do que aparenta...",
+          "ok": false
+        },
+        {
+          "id": "65",
+          "nome": "Óculos escuros dos Gibborim",
+          "ok": false
+        },
+        {
+          "id": "66",
+          "nome": "O rei lhe aguarda",
+          "ok": true
+        },
+        {
+          "id": "67",
+          "nome": "Tá. Faço-o eu mesmo",
+          "ok": true
+        },
+        {
+          "id": "68",
+          "nome": "Um tributo digno",
+          "ok": true
+        },
+        {
+          "id": "69",
+          "nome": "Até que Thanos nos separe",
+          "ok": false
+        },
+        {
+          "id": "70",
+          "nome": "O Titã louco",
+          "ok": true
+        },
+        {
+          "id": "71",
+          "nome": "Um gigante entre insetos",
+          "ok": true
+        },
+        {
+          "id": "72",
+          "nome": "Eggxploração Eggxtraordiária",
+          "ok": false
+        },
+        {
+          "id": "73",
+          "nome": "Não é pouca coisa não!",
+          "ok": true
+        },
+        {
+          "id": "74",
+          "nome": "Cutucando o ninho da Vespa",
+          "ok": false
+        },
+        {
+          "id": "75",
+          "nome": "Cabeça-de-Ovo bem frito",
+          "ok": false
+        }
+      ]
+    },
+    {
+      "id": "steam:3712080",
+      "titulo": "Funnel Runners",
+      "plataforma": "PC",
+      "horas": 3,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3712080/header.jpg",
+      "progresso": 17,
+      "conquistas": "9/53",
+      "ultimaVez": "2026-12-20T04:35:25.000Z",
+      "lista": [
+        {
+          "id": "ACH_MARY_POPPINS",
+          "nome": "Mary Poppins",
+          "ok": false
+        },
+        {
+          "id": "ACH_BULLS_EYE",
+          "nome": "Na Mosca",
+          "ok": false
+        },
+        {
+          "id": "ACH_ELECTRIC_FRIENDSHIP",
+          "nome": "Amizade Elétrica",
+          "ok": false
+        },
+        {
+          "id": "ACH_BENJAMIN_WHO",
+          "nome": "Benjamin Franklin não tá com nada",
+          "ok": false
+        },
+        {
+          "id": "ACH_TIRED",
+          "nome": "Cansei, Chefe",
+          "ok": false
+        },
+        {
+          "id": "ACH_DEAD_ME",
+          "nome": "Passo Bem",
+          "ok": true
+        },
+        {
+          "id": "ACH_FIRST_DAY_FAIL",
+          "nome": "Fracasso do Primeiro Dia",
+          "ok": true
+        },
+        {
+          "id": "ACH_WORST_MECHANIC",
+          "nome": "Pior Mecânico",
+          "ok": false
+        },
+        {
+          "id": "ACH_FIRST_DAY_STAR",
+          "nome": "Estrela do Primeiro Dia",
+          "ok": true
+        },
+        {
+          "id": "ACH_ENERGY_DRUNK",
+          "nome": "Bebedeira Energética",
+          "ok": false
+        },
+        {
+          "id": "ACH_DESIGNATED_DRIVER",
+          "nome": "Motorista da Vez",
+          "ok": false
+        },
+        {
+          "id": "ACH_HIGH_UP",
+          "nome": "Lá no Alto",
+          "ok": true
+        },
+        {
+          "id": "ACH_ON_FIRE",
+          "nome": "Em Chamas",
+          "ok": false
+        },
+        {
+          "id": "ACH_ELECTRIFIED",
+          "nome": "Eletrizante",
+          "ok": true
+        },
+        {
+          "id": "ACH_PORCUPINE",
+          "nome": "Porco-Espinho",
+          "ok": false
+        },
+        {
+          "id": "ACH_UP_HERE",
+          "nome": "Aqui em Cima!",
+          "ok": false
+        },
+        {
+          "id": "ACH_FIRST_ESCAPE",
+          "nome": "Primeira Escapada!",
+          "ok": true
+        },
+        {
+          "id": "ACH_LONE_WOLF",
+          "nome": "Lobo Solitário",
+          "ok": false
+        },
+        {
+          "id": "ACH_WALKER_1",
+          "nome": "Andarilho I",
+          "ok": true
+        },
+        {
+          "id": "ACH_WALKER_2",
+          "nome": "Andarilho II",
+          "ok": false
+        },
+        {
+          "id": "ACH_WALKER_3",
+          "nome": "Andarilho III",
+          "ok": false
+        },
+        {
+          "id": "ACH_HISTORIAN_1",
+          "nome": "Historiador I",
+          "ok": false
+        },
+        {
+          "id": "ACH_HISTORIAN_2",
+          "nome": "Historiador II",
+          "ok": false
+        },
+        {
+          "id": "ACH_HISTORIAN_3",
+          "nome": "Historiador III",
+          "ok": false
+        },
+        {
+          "id": "ACH_TRANQUILIZER",
+          "nome": "Dardos Tranquilizantes",
+          "ok": false
+        },
+        {
+          "id": "ACH_NOT_THIS_TIME",
+          "nome": "Não Deu",
+          "ok": true
+        },
+        {
+          "id": "ACH_SCAVENGER_1",
+          "nome": "Catador I",
+          "ok": false
+        },
+        {
+          "id": "ACH_SCAVENGER_2",
+          "nome": "Catador II",
+          "ok": false
+        },
+        {
+          "id": "ACH_SCAVENGER_3",
+          "nome": "Catador III",
+          "ok": false
+        },
+        {
+          "id": "ACH_LITTLE_TREAT",
+          "nome": "Lanchinho",
+          "ok": false
+        },
+        {
+          "id": "ACH_BIG_SPENDER_1",
+          "nome": "Bolso Fundo I",
+          "ok": false
+        },
+        {
+          "id": "ACH_BIG_SPENDER_2",
+          "nome": "Bolso Fundo II",
+          "ok": false
+        },
+        {
+          "id": "ACH_BIG_SPENDER_3",
+          "nome": "Bolso Fundo III",
+          "ok": false
+        },
+        {
+          "id": "ACH_PROTOCOL_NERD",
+          "nome": "Nerd de Protocolo",
+          "ok": false
+        },
+        {
+          "id": "ACH_SUCK_ZONE",
+          "nome": "A Zona de Sucção",
+          "ok": false
+        },
+        {
+          "id": "ACH_MUD_BATH",
+          "nome": "Banho de Lama",
+          "ok": false
+        },
+        {
+          "id": "ACH_PAPER_CUTS",
+          "nome": "Mil Cortes de Papel",
+          "ok": false
+        },
+        {
+          "id": "ACH_STORM_CHASER",
+          "nome": "Perseguindo Tempestades",
+          "ok": false
+        },
+        {
+          "id": "ACH_ALL_GRAVY",
+          "nome": "Eu Tenho o Molho",
+          "ok": false
+        },
+        {
+          "id": "ACH_MEMORIES_TO_REMEMBER",
+          "nome": "Memórias para Guardar",
+          "ok": true
+        },
+        {
+          "id": "ACH_LEAVE_A_MARK",
+          "nome": "Isso Vai Deixar Marca",
+          "ok": false
+        },
+        {
+          "id": "ACH_EMBARRASSING",
+          "nome": "Ai, Que Vergonha",
+          "ok": false
+        },
+        {
+          "id": "ACH_JUST_DRIVE",
+          "nome": "Só Dirige!",
+          "ok": false
+        },
+        {
+          "id": "ACH_FRIENDS_4EVER",
+          "nome": "Amigos Pra Vida Toda",
+          "ok": false
+        },
+        {
+          "id": "ACH_IMPOSTER",
+          "nome": "O Impostor",
+          "ok": false
+        },
+        {
+          "id": "ACH_EMPLOYEE_OF_THE_MONTH",
+          "nome": "Funcionário do Mês",
+          "ok": false
+        },
+        {
+          "id": "ACH_HAZARD_DUTY",
+          "nome": "Encargo de Risco",
+          "ok": false
+        },
+        {
+          "id": "ACH_TURTLE_NINJA",
+          "nome": "Tartaruga Ninja",
+          "ok": false
+        },
+        {
+          "id": "ACH_CATCH_ALL_OF_THEM",
+          "nome": "Pegue Todos",
+          "ok": false
+        },
+        {
+          "id": "ACH_DOROTHY_IS_FLYING",
+          "nome": "Olha a Dorothy Voando",
+          "ok": false
+        },
+        {
+          "id": "ACH_WE_GOT_COWS",
+          "nome": "Temos Vacas!",
+          "ok": false
+        },
+        {
+          "id": "ACH_WITCH_IS_DEAD",
+          "nome": "A Bruxa Morreu!",
+          "ok": false
+        },
+        {
+          "id": "ACH_MOVIE_DATE",
+          "nome": "Encontro no Cinema",
+          "ok": false
+        }
+      ]
+    },
     {
       "id": "steam:339340",
       "titulo": "Resident Evil 0",
