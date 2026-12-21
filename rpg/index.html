@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portal do Mestre | oJarlos</title>
-<meta name="theme-color" content="#070b14">
+<meta name="theme-color" content="#ffd400">
 <meta name="description" content="O portal da campanha de super-heróis do oJarlos: wiki do universo, linha do tempo e personagens. Cada jogador vê o que o seu herói sabe.">
 <link rel="canonical" href="https://ojarlos.github.io/rpg/">
 <meta property="og:title" content="Portal do Mestre | oJarlos">
@@ -243,6 +243,127 @@ footer a{color:#c3cce0}footer a:hover{color:#fff}
 .toast{position:fixed;right:16px;bottom:16px;z-index:30;padding:12px 16px;background:#13203a;border:1px solid var(--line);font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5)}
 .toast.erro{border-color:var(--red)}
 @media (prefers-reduced-motion:no-preference){main>*{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+
+/* ===================================================================
+   IDENTIDADE "INVENCÍVEL": azul do uniforme, amarelo de título, tinta preta,
+   quadros de HQ com sombra dura, retícula (pontinhos) e linhas de velocidade.
+   =================================================================== */
+:root{--bg:#0a1f4d;--bg2:#0d2860;--ink:#ffffff;--soft:#b4c4e6;--blue:#2f6bff;--red:#ec2330;--gold:#ffd400;--line:#000;--panel:#11295e;--tinta:#05070d;--sombra:6px 6px 0 var(--tinta)}
+html,body{background:var(--bg)}
+body{background:
+  radial-gradient(circle,rgba(255,255,255,.07) 1.2px,transparent 1.6px) 0 0/11px 11px,
+  radial-gradient(1100px 650px at 85% -10%,rgba(80,140,255,.35),transparent 60%),
+  radial-gradient(900px 600px at -10% 110%,rgba(0,0,0,.45),transparent 60%),var(--bg);background-attachment:fixed}
+::selection{background:var(--gold);color:#000}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2{color:var(--gold);-webkit-text-stroke:1.5px var(--tinta);paint-order:stroke fill;text-shadow:3px 3px 0 var(--tinta);letter-spacing:.02em}
+h3{letter-spacing:.02em}
+.rot{color:var(--gold)}
+
+/* topo: faixa amarela de título */
+header{background:var(--gold);color:#000;border-bottom:4px solid var(--tinta);backdrop-filter:none;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.marca .selo{background:var(--tinta);color:var(--gold);width:44px;height:44px;font-size:30px;transform:skew(-8deg);box-shadow:3px 3px 0 var(--blue)}
+.marca b{color:#000;font-size:30px;-webkit-text-stroke:0;text-shadow:none}
+.marca small{color:#1d2a52;font-weight:700}
+nav a{color:#14203f;font-weight:700;min-height:44px;display:flex;align-items:center;border-bottom:0;text-transform:uppercase;font-size:14px;letter-spacing:.06em}
+nav a:hover{color:#000;background:rgba(0,0,0,.08)}
+nav a[aria-current=page]{color:var(--gold);background:var(--tinta);transform:skew(-8deg)}
+.conta{color:#000}
+.conta img{border:2px solid var(--tinta)}
+header .link{color:#14203f;font-weight:700;min-height:44px;padding:4px 10px}
+header .link:hover{color:#000;text-decoration:underline}
+.vercomo{color:#14203f;font-weight:700}
+.vercomo select{background:#fff;color:#000;border:2px solid var(--tinta)}
+header .btn{background:var(--tinta);color:var(--gold);box-shadow:3px 3px 0 var(--blue)}
+
+/* botões de HQ */
+.btn{border:3px solid var(--tinta);box-shadow:4px 4px 0 var(--tinta);text-transform:uppercase;letter-spacing:.04em;font-size:14px;color:#000;min-height:44px;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--tinta)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--tinta)}
+.btn.sec{background:var(--blue);color:#fff}
+.btn.perigo{background:var(--red);color:#fff}
+.btn.peq{min-height:38px}
+.link{color:var(--soft)}
+.link:hover{color:var(--gold)}
+select,input,textarea{background:#071637;border:2px solid var(--tinta);box-shadow:inset 3px 3px 0 rgba(0,0,0,.35)}
+input:focus,textarea:focus,select:focus{border-color:var(--gold)}
+
+/* faixa do "ver como" */
+.faixa{background:var(--red);color:#fff;border-bottom:3px solid var(--tinta);text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+
+/* capa: quadro de abertura com linhas de velocidade */
+.capa{min-height:380px;border:4px solid var(--tinta);box-shadow:8px 8px 0 var(--tinta);background:
+  repeating-conic-gradient(from 0deg at 72% 40%,rgba(255,255,255,.09) 0deg 3deg,transparent 3deg 9deg),
+  radial-gradient(circle at 72% 40%,#3d7bff 0%,#1747b8 35%,#0a2466 75%)}
+.capa img{opacity:.8}
+.capa::after{background:linear-gradient(180deg,transparent 30%,rgba(5,12,32,.92)),radial-gradient(circle,rgba(0,0,0,.25) 1px,transparent 1.6px) 0 0/6px 6px}
+.capa h1{font-size:clamp(60px,10vw,124px);-webkit-text-stroke:3px var(--tinta);text-shadow:6px 6px 0 var(--tinta);transform:rotate(-2deg);transform-origin:left bottom;line-height:.9}
+.capa .rot{display:inline-block;background:var(--gold);color:#000;padding:3px 10px;border:2px solid var(--tinta);margin-bottom:12px;transform:skew(-8deg)}
+.capa p{color:#fff;font-weight:600;text-shadow:2px 2px 0 rgba(0,0,0,.7)}
+
+/* quadros de HQ */
+.painel,.card,.evento,.mini,.jog,.segEd,.vazio,.ficha{border:3px solid var(--tinta);box-shadow:var(--sombra)}
+.painel{background:linear-gradient(160deg,#143273,#0e2556)}
+.painel h2{display:inline-block;font-size:38px}
+.card{background:#10285c}
+.card:hover{transform:translate(-3px,-3px);border-color:var(--tinta);box-shadow:9px 9px 0 var(--gold)}
+.card .img{border-bottom:3px solid var(--tinta);background:radial-gradient(circle,rgba(255,255,255,.08) 1.2px,transparent 1.6px) 0 0/8px 8px,linear-gradient(135deg,#1c4bb8,#0b2263)}
+.card .img .ini{color:rgba(255,212,0,.35);-webkit-text-stroke:2px rgba(0,0,0,.5)}
+.card h3{color:#fff;font-size:29px}
+.tipo{background:var(--c,var(--gold));color:#000;border:2px solid var(--tinta);transform:skew(-8deg);box-shadow:2px 2px 0 var(--tinta)}
+.vis{background:var(--tinta);border:2px solid var(--tinta)}
+.chip{border:2px solid var(--tinta);background:#0d2459;color:#dfe7fb;box-shadow:3px 3px 0 var(--tinta);min-height:40px;text-transform:uppercase;font-size:13px;letter-spacing:.05em}
+.chip:hover{color:#fff;background:#163478}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--tinta);color:#000}
+.tag{border:2px solid var(--tinta);background:#0d2459;color:#dfe7fb}
+.mini{background:#10285c}
+.mini:hover{border-color:var(--tinta);box-shadow:6px 6px 0 var(--gold)}
+.mini .m{background:linear-gradient(135deg,#1c4bb8,#0b2263);border:2px solid var(--tinta);color:rgba(255,212,0,.5)}
+
+/* verbete */
+.ent .foto{border:4px solid var(--tinta);box-shadow:8px 8px 0 var(--tinta);background:radial-gradient(circle,rgba(255,255,255,.08) 1.2px,transparent 1.6px) 0 0/8px 8px,linear-gradient(135deg,#1c4bb8,#0b2263)}
+.ent .foto .ini{color:rgba(255,212,0,.35)}
+.ent h1{transform:rotate(-1.5deg);transform-origin:left bottom}
+.texto{color:#e6ecfa}
+.texto a.wl{color:var(--gold);border-bottom:2px solid rgba(255,212,0,.45)}
+.segredo{position:relative;border:3px dashed var(--red);background:repeating-linear-gradient(-45deg,rgba(236,35,48,.07) 0 12px,transparent 12px 24px),#12204a;box-shadow:var(--sombra);padding-top:22px}
+.segredo::after{content:"Confidencial";position:absolute;top:-14px;right:14px;font:20px/1 "Bebas Neue",sans-serif;letter-spacing:.12em;color:var(--red);background:#0a1f4d;border:3px solid var(--red);padding:4px 10px 2px;transform:rotate(3deg)}
+.segredo .rot{color:#ff8a92}
+
+/* linha do tempo */
+.linha::before{width:6px;left:8px;background:repeating-linear-gradient(var(--gold) 0 18px,var(--tinta) 18px 24px)}
+.evento{background:#10285c}
+.evento:hover{border-color:var(--tinta);box-shadow:8px 8px 0 var(--gold)}
+.evento::before{border-color:var(--tinta);background:var(--c,var(--gold));width:18px;height:18px;left:-34px}
+.evento .q{color:var(--gold);-webkit-text-stroke:1px var(--tinta);paint-order:stroke fill;text-shadow:2px 2px 0 var(--tinta)}
+
+/* seu herói: quadro amarelo */
+.heroi{background:var(--gold);color:#000;border:4px solid var(--tinta);box-shadow:8px 8px 0 var(--tinta)}
+.heroi h2{color:#000;-webkit-text-stroke:0;text-shadow:3px 3px 0 rgba(47,107,255,.6)}
+.heroi .rot,.heroi .mut{color:#1d2a52}
+.heroi .m{border:3px solid var(--tinta);background:var(--blue)}
+
+/* avisos, jogadores, rodapé */
+.aviso{border-left:6px solid var(--gold);background:#0d2459;box-shadow:4px 4px 0 var(--tinta)}
+.aviso.erro{border-color:var(--red)}
+.jog{background:#10285c}
+.porta h1{font-size:72px}
+footer{background:var(--tinta);border-top:4px solid var(--gold);color:#9fb0d6}
+footer a{color:var(--gold);display:inline-block;padding:10px 0}
+footer a:hover{color:#fff}
+.toast{background:var(--gold);color:#000;border:3px solid var(--tinta);box-shadow:5px 5px 0 var(--tinta)}
+.toast.erro{background:var(--red);color:#fff;border-color:var(--tinta)}
+
+/* mapa: tecnologia da GDA, holograma dentro do quadro de HQ */
+.holoMapa{border:4px solid var(--tinta)!important;box-shadow:8px 8px 0 var(--tinta),inset 0 0 80px rgba(62,240,255,.12)!important}
+.indice .chip{min-height:40px}
+.card .img .ini,.ent .foto .ini,.mini .m{color:var(--gold);-webkit-text-stroke:1.5px var(--tinta);paint-order:stroke fill;text-shadow:3px 3px 0 var(--tinta)}.card .img .ini,.ent .foto .ini{opacity:.85}
+.chip[aria-pressed=true] .mut{color:#000}.ent .tipo{margin-bottom:10px}
+.btn.cut,.heroi.cut,.chip{clip-path:none}.card .vis{top:auto;bottom:10px}
+
+.indice .mini,.indice .item{border-width:1px;box-shadow:none}.indice .mini:hover{box-shadow:none;border-color:var(--c,#3ef0ff)}
+
+@media (max-width:700px){.capa{min-height:300px}.capa h1{-webkit-text-stroke:2px var(--tinta);text-shadow:4px 4px 0 var(--tinta)}h1,h2{text-shadow:2px 2px 0 var(--tinta)}.painel,.card,.evento,.mini,.jog,.ficha{box-shadow:4px 4px 0 var(--tinta)}}
 </style>
 </head>
 <body>
@@ -495,7 +616,7 @@ paginas.wiki = () => {
   <div class="grade3" id="gradeWiki"></div>`;
 };
 const desenharWiki = () => {
-  const q = norm(busca), l = entradas().filter(e => (!filtroTipo || e.tipo === filtroTipo) && (!q || norm([e.titulo, e.subtitulo, e.resumo, (e.tags || []).join(" ")].join(" ")).includes(q)))
+  const q = norm(busca), l = entradas().filter(e => (!filtroTipo || e.tipo === filtroTipo) && (!q || norm([e.titulo, e.subtitulo, e.resumo, e.texto, e.tipo, (e.tags || []).join(" ")].join(" ")).includes(q)))
     .sort((a, b) => a.titulo.localeCompare(b.titulo));
   $("gradeWiki").innerHTML = l.length ? l.map(cartao).join("") : `<div style="grid-column:1/-1">${vazio(entradas().length ? "Nada encontrado com esse filtro." : "Nenhum verbete por aqui ainda.", ["#editar/novo", "Criar o primeiro verbete"])}</div>`;
 };
@@ -527,7 +648,7 @@ paginas.e = id => {
       ${e.credito && imgOk(e.imagem) ? `<p class="credito">Arte: ${esc(e.credito)}</p>` : ""}
       ${mostraMestre() ? `<label class="btn sec peq cut" style="margin-top:10px">${imgOk(e.imagem) ? "Trocar imagem" : "Subir imagem"}<input type="file" accept="image/*" id="arqRapido" data-id="${esc(e.id)}" hidden></label>` : ""}</div>
     <div>
-      <span class="tipo" style="--c:${corTipo(e.tipo)};background:transparent;padding:0">${esc(e.tipo)}${e.pj ? " · herói de jogador" : ""}</span>
+      <span class="tipo" style="--c:${corTipo(e.tipo)}">${esc(e.tipo)}${e.pj ? " · herói de jogador" : ""}</span>
       <h1>${esc(e.titulo)}</h1>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
       <div class="meta">${e.mapa?.m ? `<a class="tag" href="#mapa/${encodeURIComponent(e.id)}" style="color:var(--gold)">📍 Ver no mapa</a>` : e.local && porId(e.local)?.mapa?.m ? `<a class="tag" href="#mapa/${encodeURIComponent(e.local)}" style="color:var(--gold)">📍 ${esc(porId(e.local).titulo)}</a>` : ""}${e.quando ? `<span class="tag">⏱ ${esc(e.quando)}</span>` : ""}${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${mostraMestre() ? selo(e) : ""}${mostraMestre() && e.pj ? `<span class="tag">🎮 ${j ? "Jogado por " + esc(j.nome) : "Sem jogador ligado"}</span>` : ""}</div>
       ${mostraMestre() ? `<div class="acoes" style="margin-top:16px"><a class="btn cut peq" href="#editar/${encodeURIComponent(e.id)}">Editar verbete e segredos</a></div>` : ""}
@@ -717,7 +838,7 @@ const painelIndice = () => {
   return `<button class="link voltar" type="button" data-acao="voltarIdx">← Todos os lugares</button>
     <div class="ficha" style="--c:${corTipo(e.tipo)}">
       ${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="">` : ""}
-      <span class="tipo" style="background:none;padding:0">${esc(e.tipo)}</span><h2>${esc(e.titulo)}</h2>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
+      <span class="tipo" style="background:none;padding:0;border:0;box-shadow:none;transform:none">${esc(e.tipo)}</span><h2>${esc(e.titulo)}</h2>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
       ${e.resumo ? `<p>${esc(e.resumo)}</p>` : ""}
       <div class="acoes" style="margin-top:12px"><a class="btn peq cut" href="#e/${encodeURIComponent(e.id)}">Abrir verbete</a>${terra ? `<button class="btn sec peq cut" type="button" data-mapa="terra">Ver mapa da Terra</button>` : ""}${mapaEdit && mostraMestre() ? `<button class="btn perigo peq cut" type="button" data-acao="tirarPino">Tirar do mapa</button>` : ""}</div>
     </div>
@@ -884,7 +1005,7 @@ paginas.mundo = () => {
     <label class="campo"><span>Subtítulo</span><input name="subtitulo" maxlength="140" value="${esc(m.subtitulo || "")}"></label>
     <label class="campo largo"><span>Introdução</span><textarea name="intro" rows="6">${esc(m.intro || "")}</textarea><small>Pode usar [[links]] para verbetes públicos.</small></label>
     <div class="campo largo"><span>Imagem de capa</span><div class="form" style="gap:10px"><input name="capa" value="${esc(m.capa && !m.capa.startsWith("data:") ? m.capa : "")}" placeholder="Link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqCapa" hidden></label></div>
-      <div class="prev" id="prevCapa">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="" style="width:200px">` : ""}</div></div>
+      <div class="prev" id="prevCapa">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="" style="width:200px"><button class="link" type="button" data-acao="tirarCapa">Tirar capa</button>` : ""}</div></div>
   </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>
   ${(() => { const l = S.entradas.filter(e => !imgOk(e.imagem) && e.arte); return l.length ? `<div class="painel cut" style="margin-top:24px"><h2>Artes que faltam</h2><p class="mut" style="margin:0 0 12px">${l.length} verbetes ainda sem imagem. Estes são os prompts para gerar cada uma. Depois é só abrir o verbete e enviar a imagem.</p><textarea id="promptsArte" rows="8" readonly>${esc(l.map(e => prompt(e)).join("\n\n"))}</textarea><div class="acoes"><button class="btn sec cut" type="button" data-acao="copiar" data-de="promptsArte">Copiar todos</button></div></div>` : ""; })()}
   ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar">Importar universo de Invencível</button><button class="btn sec cut" type="button" data-acao="nomesOficiais">Usar nomes oficiais da dublagem</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">Já importou antes? O segundo botão troca os nomes em inglês (Teen Team, Guardiões do Globo...) pelos da dublagem brasileira em todos os verbetes e segredos.</p></div>` : ""}`;
@@ -962,6 +1083,7 @@ document.addEventListener("click", async e => {
   if (a === "cancelar") { sujo = false; }
   if (a === "novoSeg") { lerEditor(); rasc._segs.push({titulo: "", texto: "", visivel: "alguns", personagens: []}); sujo = true; ir.mesma = true; ir(); $("segs").lastElementChild?.querySelector("input")?.focus(); }
   if (a === "tirarSeg") { lerEditor(); rasc._segs.splice(+b.dataset.i, 1); sujo = true; ir.mesma = true; ir(); }
+  if (a === "tirarCapa") { capaNova = ""; $("mundoForm").elements.capa.value = ""; $("prevCapa").innerHTML = ""; }
   if (a === "tirarImg") { lerEditor(); rasc.imagem = ""; $("edForm").elements.imagem.value = ""; $("prevImg").innerHTML = ""; sujo = true; }
   if (a === "apagar") {
     if (!confirm(`Apagar "${rasc.titulo}" e todos os segredos dele? Isso não tem volta.`)) return;
@@ -1058,7 +1180,7 @@ document.addEventListener("change", async e => {
     try {
       const u = await encolher(f, t.id === "arqCapa" ? 1600 : 900);
       if (t.id === "arqImg") { lerEditor(); rasc.imagem = u; $("edForm").elements.imagem.value = ""; $("prevImg").innerHTML = `<img src="${u}" alt=""><button class="link" type="button" data-acao="tirarImg">Tirar imagem</button>`; sujo = true; }
-      else { capaNova = u; $("mundoForm").elements.capa.value = ""; $("prevCapa").innerHTML = `<img src="${u}" alt="" style="width:200px">`; }
+      else { capaNova = u; $("mundoForm").elements.capa.value = ""; $("prevCapa").innerHTML = `<img src="${u}" alt="" style="width:200px"><button class="link" type="button" data-acao="tirarCapa">Tirar capa</button>`; }
     } catch (err) { toast("Não consegui ler essa imagem.", true); }
   }
 });
@@ -1068,7 +1190,7 @@ document.addEventListener("submit", async e => {
   if (f.id === "edForm") return salvarEditor();
   if (f.id === "mundoForm") {
     const link = f.elements.capa.value.trim();
-    const m = {nome: f.elements.nome.value.trim(), subtitulo: f.elements.subtitulo.value.trim(), intro: f.elements.intro.value, capa: capaNova || link || (link === "" && S.mundo?.capa?.startsWith("data:") ? S.mundo.capa : "")};
+    const m = {nome: f.elements.nome.value.trim(), subtitulo: f.elements.subtitulo.value.trim(), intro: f.elements.intro.value, capa: capaNova === "" ? link : capaNova || link || (link === "" && S.mundo?.capa?.startsWith("data:") ? S.mundo.capa : "")};
     try { await api.salvarMundo(m); S.mundo = m; capaNova = null; toast("Mundo salvo."); location.hash = "#inicio"; } catch (err) { toast("Não consegui salvar: " + err.message, true); }
   }
   if (f.id === "pedirForm") {
