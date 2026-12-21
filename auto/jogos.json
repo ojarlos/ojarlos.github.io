@@ -1,7 +1,239 @@
 {
-  "atualizado": "2026-12-21T10:37:44.905Z",
+  "atualizado": "2026-12-21T21:05:03.480Z",
   "steamVarrido": true,
   "recentes": [
+    {
+      "id": "steam:304240",
+      "titulo": "Resident Evil",
+      "plataforma": "PC",
+      "horas": 10,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/header.jpg",
+      "progresso": 32,
+      "conquistas": "14/44",
+      "ultimaVez": "2026-12-21T15:49:47.000Z",
+      "lista": [
+        {
+          "id": "ACHIEVEMENT_0",
+          "nome": "Like Taking Candy from a Baby",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_1",
+          "nome": "Not in the Mood to Die",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_2",
+          "nome": "Take that, Zombies!",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_3",
+          "nome": "Oh, the Horror",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_4",
+          "nome": "We're in This Together",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_5",
+          "nome": "The Survival Horror",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_6",
+          "nome": "Ghost of a Chance",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_7",
+          "nome": "Not Just Any Object",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_8",
+          "nome": "Herbicide",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_9",
+          "nome": "Written Word is Dead",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_10",
+          "nome": "An End to a Poor Girl's Misery",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_11",
+          "nome": "You da Man, Chris",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_12",
+          "nome": "Grave Digger",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_13",
+          "nome": "The Key Master",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_14",
+          "nome": "Giant Snake Got Nothin'",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_15",
+          "nome": "Where the Magic Happens",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_16",
+          "nome": "Alpha Team's Finest",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_17",
+          "nome": "Get Used To It",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_18",
+          "nome": "First Kills Are Special",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_19",
+          "nome": "Not Taking Any Chances",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_20",
+          "nome": "Who's the Hunter Now?",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_21",
+          "nome": "Bravo, Rebecca",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_22",
+          "nome": "What a Great Guy",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_23",
+          "nome": "Delaying the Inevitable",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_24",
+          "nome": "That Was Nice of You",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_25",
+          "nome": "Trust Him",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_26",
+          "nome": "Sorry I Made You Wait",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_27",
+          "nome": "Sorry About the Wait",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_28",
+          "nome": "The Nightmare Ends",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_29",
+          "nome": "I'm a Member of S.T.A.R.S.",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_30",
+          "nome": "Every Man for Himself",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_31",
+          "nome": "Every Woman for Herself",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_32",
+          "nome": "Seeing Red",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_33",
+          "nome": "Not Waiting to Exhale",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_34",
+          "nome": "Deep Sixed",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_35",
+          "nome": "Spider Sense",
+          "ok": true
+        },
+        {
+          "id": "ACHIEVEMENT_36",
+          "nome": "Don't Stop Running",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_37",
+          "nome": "Racing and Pacing",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_38",
+          "nome": "CQC FTW",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_39",
+          "nome": "Ink is for Squids",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_40",
+          "nome": "Break Out the Marshmallows!",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_41",
+          "nome": "Starsenal",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_42",
+          "nome": "Passion for Fashion",
+          "ok": false
+        },
+        {
+          "id": "ACHIEVEMENT_43",
+          "nome": "Every Nook and Cranny",
+          "ok": false
+        }
+      ]
+    },
     {
       "id": "steam:924970",
       "titulo": "Back 4 Blood",
