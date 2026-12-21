@@ -120,26 +120,55 @@ main{padding:34px 0 80px}
 .ent .foto{border:1px solid var(--line);background:#0e1730;aspect-ratio:4/5;position:relative;overflow:hidden}
 .ent .foto img{width:100%;height:100%;object-fit:cover}
 .ent .foto .ini{position:absolute;inset:0;display:grid;place-items:center;font:120px/1 "Bebas Neue",sans-serif;color:rgba(255,255,255,.18)}
-/* mapa */
-.mapa{position:relative;overflow:hidden;border:1px solid var(--line);background:#04070f;touch-action:none;cursor:grab;user-select:none;max-height:78vh;width:100%}
+/* mapa holográfico */
+.holo{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+@media (max-width:900px){.holo{grid-template-columns:1fr}}
+.mapa{position:relative;overflow:hidden;touch-action:none;cursor:grab;user-select:none;width:100%}
 .mapa:active{cursor:grabbing}
 .mapa.mira{cursor:crosshair}
+.holoMapa{--holo:#3ef0ff;background:radial-gradient(ellipse at 50% 45%,#07304a 0%,#03121e 55%,#01070d 100%);border:1px solid rgba(62,240,255,.35);box-shadow:0 0 0 1px rgba(62,240,255,.08),0 0 50px rgba(62,240,255,.14),inset 0 0 80px rgba(62,240,255,.10)}
+.holoMapa::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(1,6,12,.75))}
+@media (prefers-reduced-motion:no-preference){.holoMapa{animation:liga .9s ease both}@keyframes liga{0%{opacity:0;filter:brightness(2) saturate(0)}20%{opacity:.6}28%{opacity:.2}40%{opacity:.9}100%{opacity:1;filter:none}}
+  .radar{animation:gira 9s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+  .pino i::after{animation:pulso 2.4s ease-out infinite}@keyframes pulso{from{transform:scale(.6);opacity:.9}to{transform:scale(2.4);opacity:0}}}
 .plano{position:absolute;left:0;top:0;transform-origin:0 0;--k:1}
 .plano>svg,.plano>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
-.pino{position:absolute;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-100%) scale(var(--k));transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;color:var(--ink);font:700 13px Barlow,sans-serif}
-.pino i{order:2;width:16px;height:16px;background:var(--c);border:3px solid #050a14;box-shadow:0 0 0 2px var(--c),0 0 16px var(--c);transform:rotate(45deg);margin-bottom:4px}
-.pino span{order:1;white-space:nowrap;padding:2px 8px;margin-bottom:6px;background:rgba(5,10,20,.85);border:1px solid rgba(255,255,255,.12)}
-.pino:hover span,.pino:focus-visible span{border-color:var(--c)}
+.plano>img{opacity:.85;filter:saturate(.6) hue-rotate(-10deg)}
+.scan{position:absolute;inset:0;pointer-events:none;z-index:1;background:repeating-linear-gradient(0deg,rgba(62,240,255,.06) 0 1px,transparent 1px 3px)}
+.radar{position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;margin:-80% 0 0 -80%;pointer-events:none;z-index:1;background:conic-gradient(from 0deg,rgba(62,240,255,.16),rgba(62,240,255,0) 40deg,transparent 360deg);border-radius:50%}
+.hud{position:absolute;inset:10px;pointer-events:none;z-index:2;font:600 11px Barlow,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:rgba(62,240,255,.8)}
+.hud b{position:absolute;width:18px;height:18px;border:2px solid rgba(62,240,255,.7)}
+.hud .c1{left:0;top:0;border-right:0;border-bottom:0}.hud .c2{right:0;top:0;border-left:0;border-bottom:0}.hud .c3{left:0;bottom:0;border-right:0;border-top:0}.hud .c4{right:0;bottom:0;border-left:0;border-top:0}
+.hudTit{position:absolute;left:26px;top:2px}.hudCoord{position:absolute;left:26px;bottom:2px;font-variant-numeric:tabular-nums}
+.pino{position:absolute;z-index:1;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-100%) scale(var(--k));transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;color:#e9feff;font:700 11px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;transition:opacity .25s}
+.pino i{order:2;position:relative;width:14px;height:14px;background:rgba(2,16,26,.9);border:2px solid var(--c);box-shadow:0 0 10px var(--c),inset 0 0 6px var(--c);transform:rotate(45deg);margin-bottom:4px}
+.pino i::after{content:"";position:absolute;inset:-6px;border:1px solid var(--c);opacity:0}
+.pino span{order:1;white-space:nowrap;padding:3px 8px;margin-bottom:7px;background:rgba(2,16,26,.82);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);box-shadow:0 0 12px rgba(0,0,0,.5);text-shadow:0 0 6px var(--c)}
+.pino:hover span,.pino:focus-visible span,.pino.sel span{border-color:var(--c);background:color-mix(in srgb,var(--c) 22%,rgba(2,16,26,.9))}
+.pino.sel{z-index:2}.pino.sel i{width:18px;height:18px;background:var(--c);box-shadow:0 0 18px var(--c),0 0 40px var(--c)}
+.pino.apagado{opacity:.12;pointer-events:none}
+.pino span{transition:opacity .2s}.pino.semRotulo span{opacity:0}.pino.semRotulo:hover span,.pino.semRotulo:focus-visible span{opacity:1}
 .editando .pino{cursor:move}
-.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
-.zoom button{width:40px;height:40px;border:1px solid var(--line);background:rgba(7,11,20,.85);color:var(--ink);font:700 20px Barlow,sans-serif;cursor:pointer}
-.pop{position:absolute;z-index:3;width:min(300px,85%);display:flex;gap:12px;padding:12px;background:rgba(10,16,30,.96);border:1px solid rgba(245,185,66,.5);box-shadow:0 12px 40px rgba(0,0,0,.6);cursor:default}
-.pop img{width:70px;height:88px;object-fit:cover;flex:none}
-.pop h3{font-size:26px;margin:2px 0}
-.pop p{margin:0;font-size:14px;color:#c3cce0}
-.mapaVazio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;background:rgba(7,11,20,.85);border:1px dashed var(--line);color:var(--soft);text-align:center;pointer-events:none}
+.zoom{position:absolute;right:16px;bottom:34px;z-index:3;display:flex;flex-direction:column;gap:4px}
+.zoom button{width:40px;height:40px;border:1px solid rgba(62,240,255,.4);background:rgba(2,16,26,.85);color:#bff8ff;font:700 20px Barlow,sans-serif;cursor:pointer}
+.zoom button:hover{background:rgba(62,240,255,.18)}
+.indice{background:linear-gradient(180deg,rgba(5,26,40,.92),rgba(4,12,22,.92));border:1px solid rgba(62,240,255,.28);box-shadow:inset 0 0 40px rgba(62,240,255,.06);padding:16px;max-height:74vh;overflow:auto;scrollbar-width:thin}
+.indice .rot{color:#7ff6ff;font-size:12px}
+.idxTopo{display:grid;gap:10px;margin-bottom:6px}
+.chipsIdx{display:flex;flex-wrap:wrap;gap:6px}.chipsIdx .chip{padding:5px 10px;font-size:13px}
+.grupoIdx{display:grid;gap:6px;margin-top:16px}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:9px 10px;background:rgba(62,240,255,.04);border:1px solid rgba(62,240,255,.14);color:var(--ink);cursor:pointer;font:inherit}
+.item:hover,.item:focus-visible{background:rgba(62,240,255,.12);border-color:var(--c)}
+.item i{flex:none;width:11px;height:11px;border:2px solid var(--c);box-shadow:0 0 8px var(--c);transform:rotate(45deg)}
+.item b{display:block;font-size:15px}.item small{display:block;color:var(--soft);font-size:13px}
+.voltar{color:#7ff6ff;margin-bottom:8px}
+.ficha{padding:14px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,transparent),transparent)}
+.ficha img{width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:10px;border:1px solid rgba(62,240,255,.25)}
+.ficha .tipo{color:var(--c)}
+.ficha h2{font-size:38px;margin-top:4px}.ficha .sub{color:var(--soft);font-weight:600}.ficha p{margin:8px 0 0;font-size:15px;color:#c9d6ea}
+.indice .mini{background:rgba(62,240,255,.04);border-color:rgba(62,240,255,.14)}
 .edMapa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:14px}
-@media (max-width:760px){.edMapa{grid-template-columns:1fr}.pino{font-size:12px}}
+@media (max-width:760px){.edMapa{grid-template-columns:1fr}}
 .credito{font-size:13px;color:var(--soft);margin:8px 0 0}
 .ent h1{font-size:clamp(50px,7vw,84px)}
 .ent .sub{font-size:20px;color:var(--soft);font-weight:600;margin-top:6px}
@@ -310,7 +339,7 @@ const firebase = async () => {
 
 // modo de teste: tudo fica neste navegador, com um seletor de "quem sou eu"
 const local = () => {
-  const K = "portal-mestre-teste-inv3";
+  const K = "portal-mestre-teste-inv4";
   const ler = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
   let db = ler();
   if (!db) {
@@ -500,7 +529,7 @@ paginas.e = id => {
     <div>
       <span class="tipo" style="--c:${corTipo(e.tipo)};background:transparent;padding:0">${esc(e.tipo)}${e.pj ? " · herói de jogador" : ""}</span>
       <h1>${esc(e.titulo)}</h1>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
-      <div class="meta">${e.mapa?.m ? `<a class="tag" href="#mapa/${encodeURIComponent(e.id)}" style="color:var(--gold)">📍 Ver no mapa</a>` : ""}${e.quando ? `<span class="tag">⏱ ${esc(e.quando)}</span>` : ""}${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${mostraMestre() ? selo(e) : ""}${mostraMestre() && e.pj ? `<span class="tag">🎮 ${j ? "Jogado por " + esc(j.nome) : "Sem jogador ligado"}</span>` : ""}</div>
+      <div class="meta">${e.mapa?.m ? `<a class="tag" href="#mapa/${encodeURIComponent(e.id)}" style="color:var(--gold)">📍 Ver no mapa</a>` : e.local && porId(e.local)?.mapa?.m ? `<a class="tag" href="#mapa/${encodeURIComponent(e.local)}" style="color:var(--gold)">📍 ${esc(porId(e.local).titulo)}</a>` : ""}${e.quando ? `<span class="tag">⏱ ${esc(e.quando)}</span>` : ""}${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${mostraMestre() ? selo(e) : ""}${mostraMestre() && e.pj ? `<span class="tag">🎮 ${j ? "Jogado por " + esc(j.nome) : "Sem jogador ligado"}</span>` : ""}</div>
       ${mostraMestre() ? `<div class="acoes" style="margin-top:16px"><a class="btn cut peq" href="#editar/${encodeURIComponent(e.id)}">Editar verbete e segredos</a></div>` : ""}
       ${mostraMestre() && !imgOk(e.imagem) && e.arte ? `<div class="aviso" style="margin-top:18px"><b>Sem imagem ainda.</b> Prompt para gerar a arte:<p style="margin:6px 0 10px" class="prompt">${esc(prompt(e))}</p><button class="btn sec peq cut" type="button" data-acao="copiar" data-texto="${esc(prompt(e))}">Copiar prompt</button> <a class="btn sec peq cut" href="#editar/${encodeURIComponent(e.id)}">Editar imagem e crédito</a></div>` : ""}
       ${e.resumo ? `<p style="font-size:20px;font-weight:600;margin:22px 0 0">${esc(e.resumo)}</p>` : ""}
@@ -537,6 +566,7 @@ paginas.editar = (id, params) => {
       <label class="campo largo"><span>Descrição para gerar a arte</span><input name="arte" maxlength="400" value="${esc(r.arte || "")}" placeholder="Como é a imagem deste verbete (usada no prompt de arte)"></label>
       <label class="campo"><span>Quando (linha do tempo)</span><input name="quando" maxlength="60" value="${esc(r.quando)}" placeholder="Ex.: Ano 2, 1987, Sessão 5"><small>Deixe vazio para não aparecer na linha do tempo.</small></label>
       <label class="campo"><span>Ordem na linha do tempo</span><input name="ordem" type="number" step="any" value="${r.ordem ?? ""}" placeholder="Ex.: 1987"><small>Um número. Os menores vêm primeiro.</small></label>
+      <label class="campo largo"><span>Onde fica (no mapa)</span><select name="local"><option value="">Nenhum lugar</option>${S.entradas.filter(x => x.mapa?.m && x.id !== r.id).sort((a, b) => a.titulo.localeCompare(b.titulo)).map(x => `<option value="${esc(x.id)}" ${r.local === x.id ? "selected" : ""}>${esc(x.titulo)} (${x.mapa.m === "terra" ? "Terra" : "Galáxia"})</option>`).join("")}</select><small>O verbete aparece na ficha desse lugar, no mapa.</small></label>
       <label class="check largo" data-so="Personagem" ${r.tipo === "Personagem" ? "" : "hidden"}><input type="checkbox" name="pj" ${r.pj ? "checked" : ""}> Herói de jogador (aparece na lista para ligar a um jogador)</label>
       <div class="campo largo"><span>Quem pode ver este verbete</span>${visSel(r, "entrada")}${quem(r, "entrada")}<small>O jogador sempre vê o verbete do próprio herói, a menos que esteja como "Só o mestre".</small></div>
     </div>
@@ -559,7 +589,7 @@ paginas.editar = (id, params) => {
 const lerEditor = () => {
   const f = $("edForm"); if (!f || !rasc) return;
   const r = rasc, v = n => f.elements[n].value;
-  Object.assign(r, {credito: v("credito").trim(), arte: v("arte").trim(), tipo: v("tipo"), titulo: v("titulo").trim(), subtitulo: v("subtitulo").trim(), resumo: v("resumo").trim(), texto: v("texto"), quando: v("quando").trim(),
+  Object.assign(r, {local: v("local"), credito: v("credito").trim(), arte: v("arte").trim(), tipo: v("tipo"), titulo: v("titulo").trim(), subtitulo: v("subtitulo").trim(), resumo: v("resumo").trim(), texto: v("texto"), quando: v("quando").trim(),
     ordem: v("ordem") === "" ? null : Number(v("ordem")), pj: v("tipo") === "Personagem" && f.elements.pj.checked,
     tags: v("tags").split(",").map(t => t.trim()).filter(Boolean)});
   const link = v("imagem").trim();
@@ -573,7 +603,7 @@ const lerEditor = () => {
   });
 };
 
-const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], mapa: e.mapa?.m ? {m: e.mapa.m, x: +e.mapa.x, y: +e.mapa.y} : null, arte: e.arte || "", credito: e.credito || "", quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
+const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], mapa: e.mapa?.m ? {m: e.mapa.m, x: +e.mapa.x, y: +e.mapa.y} : null, local: e.local || "", arte: e.arte || "", credito: e.credito || "", quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
 const limpaSegredo = s => ({entrada: s.entrada, titulo: s.titulo || "", texto: s.texto || "", visivel: s.visivel, personagens: s.personagens || [], leitores: leitoresDe(s, false), ordem: s.ordem ?? 0});
 
 const salvarEditor = async () => {
@@ -621,60 +651,107 @@ const recalcularLeitores = async () => {
   if (ops.length) { await api.lote(ops); ops.forEach(aplicarLocal); }
 };
 
-// ---------- mapa interativo ----------
-// Cada verbete pode ter um pino: e.mapa = {m: "terra" | "galaxia", x, y} (x e y em % do mapa).
-// Os pinos vêm só dos verbetes que a pessoa pode ver, então o mapa respeita o que cada herói sabe.
+// ---------- mapa holográfico ----------
+// Pinos: e.mapa = {m: "terra" | "galaxia", x, y} (em % do mapa).
+// Quem está num lugar: e.local = id do verbete com pino (personagens, grupos, eventos...).
+// Tudo sai de entradas(), então o mapa só mostra o que a pessoa pode ver.
 const MAPAS = {terra: ["Terra", 1000 / 460], galaxia: ["Galáxia", 16 / 9]};
-let mapaAtual = "terra", zoom = 1, px = 0, py = 0, mapaEdit = false, pinoAberto = "", colocar = "";
-const imgMapa = {}; // imagem enviada pelo mestre (substitui o desenho padrão)
+let mapaAtual = "terra", zoom = 1, px = 0, py = 0, mapaEdit = false, sel = "", colocar = "", filtroPino = "", buscaMapa = "", voo = "";
+const imgMapa = {}; // imagem de fundo enviada pelo mestre (substitui o desenho padrão)
+const GRUPOS = [["Personagem", "Personagens", "personagem"], ["Organização", "Organizações", "organização"], ["Raça", "Raças", "raça"], ["Evento", "Acontecimentos", "acontecimento"], ["*", "Outros", "outro"]];
 
-const svgTerra = () => `<svg viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="oc" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#0d2547"/><stop offset="1" stop-color="#050c1a"/></radialGradient></defs>
-  <rect width="1000" height="460" fill="url(#oc)"/>
-  <g stroke="rgba(120,160,255,.09)" stroke-width="1">${Array.from({length: 11}, (_, i) => `<line x1="${i * 100}" y1="0" x2="${i * 100}" y2="460"/>`).join("")}${Array.from({length: 6}, (_, i) => `<line x1="0" y1="${i * 92}" x2="1000" y2="${i * 92}"/>`).join("")}</g>
-  <path d="${typeof MAPA_TERRA !== "undefined" ? MAPA_TERRA : ""}" fill="#1a2b4d" stroke="#4d74c4" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+const svgTerra = () => `<svg viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true"><defs>
+  <filter id="brilho" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="pontos" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".9" fill="rgba(62,240,255,.35)"/></pattern></defs>
+  <g stroke="rgba(62,240,255,.10)" stroke-width=".8">${Array.from({length: 13}, (_, i) => `<line x1="${i * 1000 / 12}" y1="0" x2="${i * 1000 / 12}" y2="460"/>`).join("")}${Array.from({length: 7}, (_, i) => `<line x1="0" y1="${i * 460 / 6}" x2="1000" y2="${i * 460 / 6}"/>`).join("")}</g>
+  <path d="${typeof MAPA_TERRA !== "undefined" ? MAPA_TERRA : ""}" fill="url(#pontos)" stroke="#3ef0ff" stroke-width=".9" stroke-linejoin="round" filter="url(#brilho)"/></svg>`;
 const svgGalaxia = (() => {
   let cache = "";
   return () => {
     if (cache) return cache;
     let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
     const W = 1600, H = 900, cx = W / 2, cy = H / 2, est = [];
-    for (let i = 0; i < 2400; i++) { // estrelas nos braços da espiral
+    for (let i = 0; i < 2400; i++) {
       const braco = i % 3, t = Math.pow(r(), .8) * 3.4, a = t + braco * 2.094 + (r() - .5) * (.9 - t * .12), d = 20 + t * 150 + (r() - .5) * (120 - t * 20);
       est.push([cx + Math.cos(a) * d * 1.25, cy + Math.sin(a) * d * .62, r() * 2 + .4, .3 + r() * .7]);
     }
-    for (let i = 0; i < 260; i++) est.push([r() * W, r() * H, r() * 1.1 + .2, .2 + r() * .4]);
+    for (let i = 0; i < 300; i++) est.push([r() * W, r() * H, r() * 1.1 + .2, .2 + r() * .4]);
     cache = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs>
-      <radialGradient id="nucleo"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".9"/><stop offset=".25" stop-color="#f5b942" stop-opacity=".35"/><stop offset="1" stop-color="#4d8dff" stop-opacity="0"/></radialGradient>
-      <radialGradient id="neb1"><stop offset="0" stop-color="#a77bff" stop-opacity=".28"/><stop offset="1" stop-color="#a77bff" stop-opacity="0"/></radialGradient>
-      <radialGradient id="neb2"><stop offset="0" stop-color="#ff4157" stop-opacity=".2"/><stop offset="1" stop-color="#ff4157" stop-opacity="0"/></radialGradient></defs>
-      <rect width="${W}" height="${H}" fill="#04070f"/>
-      <ellipse cx="${cx}" cy="${cy}" rx="640" ry="330" fill="url(#neb1)"/><ellipse cx="420" cy="250" rx="300" ry="170" fill="url(#neb2)"/><ellipse cx="1220" cy="650" rx="280" ry="160" fill="url(#neb1)"/>
+      <radialGradient id="nucleo"><stop offset="0" stop-color="#e8feff" stop-opacity=".95"/><stop offset=".3" stop-color="#3ef0ff" stop-opacity=".35"/><stop offset="1" stop-color="#3ef0ff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="neb1"><stop offset="0" stop-color="#2bb3d8" stop-opacity=".22"/><stop offset="1" stop-color="#2bb3d8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="neb2"><stop offset="0" stop-color="#a77bff" stop-opacity=".2"/><stop offset="1" stop-color="#a77bff" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="${cx}" cy="${cy}" rx="660" ry="340" fill="url(#neb1)"/><ellipse cx="420" cy="250" rx="300" ry="170" fill="url(#neb2)"/><ellipse cx="1220" cy="650" rx="280" ry="160" fill="url(#neb2)"/>
+      <g fill="none" stroke="rgba(62,240,255,.10)" stroke-dasharray="2 6">${[180, 330, 480, 630].map(rx => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${rx * .5}"/>`).join("")}</g>
       <ellipse cx="${cx}" cy="${cy}" rx="230" ry="130" fill="url(#nucleo)"/>
-      <g fill="#dfe8ff">${est.map(([x, y, rr, o]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" opacity="${o.toFixed(2)}"/>`).join("")}</g></svg>`;
+      <g fill="#c9fbff">${est.map(([x, y, rr, o]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" opacity="${o.toFixed(2)}"/>`).join("")}</g></svg>`;
     return cache;
   };
 })();
 
+const pinos = (m = mapaAtual) => entradas().filter(e => e.mapa?.m === m);
+const aqui = id => entradas().filter(x => x.local === id && x.id !== id);
+const casaBusca = e => { const q = norm(buscaMapa); return !q || norm(e.titulo + " " + (e.subtitulo || "")).includes(q) || aqui(e.id).some(x => norm(x.titulo + " " + (x.subtitulo || "")).includes(q)); };
+const filtrados = () => pinos().filter(e => (!filtroPino || e.tipo === filtroPino) && casaBusca(e));
+const contagem = id => { const l = aqui(id); return GRUPOS.map(([t, n, um]) => [c => c === 1 ? um : n.toLowerCase(), l.filter(x => t === "*" ? !GRUPOS.some(g => g[0] === x.tipo) : x.tipo === t).length]).filter(([, c]) => c).map(([f, c]) => `${c} ${f(c)}`).join(" · "); };
+
+const listaIndice = () => {
+  const l = filtrados(), q = norm(buscaMapa);
+  if (!l.length) return `<p class="mut" style="margin:14px 0">${pinos().length ? "Nada encontrado com esse filtro." : mostraMestre() ? "Nenhum pino neste mapa. Clique em Editar o mapa." : "Nenhum lugar conhecido neste mapa ainda."}</p>`;
+  const tipos = [...new Set(l.map(e => e.tipo))];
+  return tipos.map(t => `<div class="grupoIdx"><span class="rot">${esc(t === "Planeta" ? "Planetas" : t === "Lugar" ? "Lugares" : t)} · ${l.filter(e => e.tipo === t).length}</span>
+    ${l.filter(e => e.tipo === t).sort((a, b) => a.titulo.localeCompare(b.titulo)).map(e => {
+      const achou = q && !norm(e.titulo).includes(q) ? aqui(e.id).filter(x => norm(x.titulo).includes(q)).map(x => x.titulo) : [];
+      return `<button class="item" type="button" data-foco="${esc(e.id)}" style="--c:${corTipo(e.tipo)}"><i></i><span><b>${esc(e.titulo)}</b><small>${achou.length ? "Aqui: " + esc(achou.join(", ")) : esc(contagem(e.id) || e.subtitulo || e.tipo)}</small></span></button>`;
+    }).join("")}</div>`).join("");
+};
+const painelIndice = () => {
+  const e = sel && porId(sel);
+  if (!e) {
+    const tipos = [...new Set(pinos().map(x => x.tipo))];
+    return `<div class="idxTopo"><span class="rot">Índice · ${MAPAS[mapaAtual][0]}</span>
+      <input type="search" id="mapaBusca" placeholder="Procurar lugar ou personagem…" value="${esc(buscaMapa)}" aria-label="Procurar no mapa">
+      ${tipos.length > 1 ? `<div class="chipsIdx"><button class="chip" data-fpino="" aria-pressed="${!filtroPino}">Tudo</button>${tipos.map(t => `<button class="chip" data-fpino="${esc(t)}" aria-pressed="${filtroPino === t}">${esc(t)}</button>`).join("")}</div>` : ""}</div>
+      <div id="listaIdx">${listaIndice()}</div>`;
+  }
+  const l = aqui(e.id), terra = mapaAtual === "galaxia" && norm(e.titulo) === "terra" && pinos("terra").length;
+  return `<button class="link voltar" type="button" data-acao="voltarIdx">← Todos os lugares</button>
+    <div class="ficha" style="--c:${corTipo(e.tipo)}">
+      ${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="">` : ""}
+      <span class="tipo" style="background:none;padding:0">${esc(e.tipo)}</span><h2>${esc(e.titulo)}</h2>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
+      ${e.resumo ? `<p>${esc(e.resumo)}</p>` : ""}
+      <div class="acoes" style="margin-top:12px"><a class="btn peq cut" href="#e/${encodeURIComponent(e.id)}">Abrir verbete</a>${terra ? `<button class="btn sec peq cut" type="button" data-mapa="terra">Ver mapa da Terra</button>` : ""}${mapaEdit && mostraMestre() ? `<button class="btn perigo peq cut" type="button" data-acao="tirarPino">Tirar do mapa</button>` : ""}</div>
+    </div>
+    ${GRUPOS.map(([t, n]) => { const g = l.filter(x => t === "*" ? !GRUPOS.some(gg => gg[0] === x.tipo) : x.tipo === t).sort((a, b) => t === "Evento" ? (+a.ordem || 0) - (+b.ordem || 0) : a.titulo.localeCompare(b.titulo)); return g.length ? `<div class="grupoIdx"><span class="rot">${n} · ${g.length}</span>${g.map(x => mini(x, t === "Evento" && x.quando ? x.quando : undefined)).join("")}</div>` : ""; }).join("")}
+    ${!l.length ? `<p class="mut">${mostraMestre() ? "Ninguém ligado a este lugar ainda. No editor de um verbete, use o campo \"Onde fica\"." : "Nada registrado aqui ainda."}</p>` : ""}`;
+};
+
 paginas.mapa = foco => {
-  if (foco) { const e = porId(foco); if (e?.mapa?.m) { mapaAtual = e.mapa.m; pinoAberto = e.id; zoom = 1; px = py = 0; } }
-  const noMapa = entradas().filter(e => e.mapa?.m === mapaAtual);
+  if (foco) {
+    const e = porId(foco), alvo = e?.mapa?.m ? e : e?.local && porId(e.local)?.mapa?.m ? porId(e.local) : null;
+    if (alvo) { mapaAtual = alvo.mapa.m; sel = alvo.id; voo = alvo.id; zoom = 1; px = py = 0; }
+  }
   const semPino = mostraMestre() ? S.entradas.filter(e => !e.mapa?.m).sort((a, b) => a.titulo.localeCompare(b.titulo)) : [];
-  const sugeridos = mostraMestre() && typeof PACOTE_INVENCIVEL !== "undefined" ? PACOTE_INVENCIVEL.entradas.filter(p => p.mapa && S.entradas.some(e => e.id === p.id && !e.mapa?.m)).length : 0;
-  return `<div class="secao"><div><span class="rot">Cartografia</span><h1>Mapa do universo</h1><p>${S.papel === "jogador" ? "Os lugares que o seu herói conhece." : "Clique num pino para abrir o verbete."}</p></div>
+  const sugeridos = mostraMestre() && typeof PACOTE_INVENCIVEL !== "undefined" ? PACOTE_INVENCIVEL.entradas.filter(p => (p.mapa || p.local) && S.entradas.some(e => e.id === p.id && ((p.mapa && !e.mapa?.m) || (p.local && !e.local)))).length : 0;
+  const fl = new Set(filtrados().map(e => e.id));
+  return `<div class="secao"><div><span class="rot">Cartografia</span><h1>Mapa do universo</h1><p>${S.papel === "jogador" ? "Os lugares que o seu herói conhece e quem está em cada um." : "Escolha um lugar no mapa ou no índice para ver quem está lá."}</p></div>
     ${mostraMestre() ? `<button class="btn ${mapaEdit ? "" : "sec"} cut" type="button" data-acao="mapaEdit">${mapaEdit ? "Terminar edição" : "Editar o mapa"}</button>` : ""}</div>
-  <div class="filtros">${Object.entries(MAPAS).map(([k, [t]]) => `<button class="chip" data-mapa="${k}" aria-pressed="${k === mapaAtual}">${t} <small class="mut">${entradas().filter(e => e.mapa?.m === k).length}</small></button>`).join("")}</div>
+  <div class="filtros">${Object.entries(MAPAS).map(([k, [t]]) => `<button class="chip" data-mapa="${k}" aria-pressed="${k === mapaAtual}">${t} <small class="mut">${pinos(k).length}</small></button>`).join("")}</div>
   ${mapaEdit && mostraMestre() ? `<div class="painel cut edMapa">
-    <label class="campo"><span>Colocar no mapa</span><select id="colocar"><option value="">Escolha um verbete…</option>${semPino.map(e => `<option value="${esc(e.id)}" ${colocar === e.id ? "selected" : ""}>${esc(e.titulo)} (${esc(e.tipo)})</option>`).join("")}</select><small>Escolha e clique no lugar do mapa. Para mudar um pino de lugar, arraste.</small></label>
+    <label class="campo"><span>Colocar no mapa</span><select id="colocar"><option value="">Escolha um verbete…</option>${semPino.map(e => `<option value="${esc(e.id)}" ${colocar === e.id ? "selected" : ""}>${esc(e.titulo)} (${esc(e.tipo)})</option>`).join("")}</select><small>Escolha e clique no lugar do mapa. Para mudar um pino de lugar, arraste. Para dizer quem está num lugar, use o campo "Onde fica" no verbete.</small></label>
     <div class="acoes" style="margin:0">
       <label class="btn sec peq cut">${imgMapa[mapaAtual] ? "Trocar" : "Usar minha"} imagem de fundo<input type="file" accept="image/*" id="arqMapa" hidden></label>
       ${imgMapa[mapaAtual] ? `<button class="btn perigo peq cut" type="button" data-acao="tirarFundo">Voltar ao desenho padrão</button>` : ""}
-      ${sugeridos ? `<button class="btn peq cut" type="button" data-acao="sugeridos">Colocar ${sugeridos} pinos sugeridos de Invencível</button>` : ""}</div></div>` : ""}
-  <div class="mapa ${mapaEdit ? "editando" : ""} ${colocar ? "mira" : ""}" id="mapaBox">
-    <div class="plano" id="plano">${imgMapa[mapaAtual] ? `<img src="${esc(imgMapa[mapaAtual])}" alt="" draggable="false">` : mapaAtual === "terra" ? svgTerra() : svgGalaxia()}
-      ${noMapa.map(e => `<button class="pino" type="button" data-pino="${esc(e.id)}" style="left:${+e.mapa.x}%;top:${+e.mapa.y}%;--c:${corTipo(e.tipo)}" aria-label="${esc(e.titulo)}"><i></i><span>${esc(e.titulo)}</span></button>`).join("")}</div>
-    <div class="zoom"><button type="button" data-acao="zoom" data-z="1.5" aria-label="Aproximar">+</button><button type="button" data-acao="zoom" data-z="0.667" aria-label="Afastar">−</button><button type="button" data-acao="zoom" data-z="0" aria-label="Ver o mapa inteiro">⤢</button></div>
-    <div class="pop" id="pop" hidden></div>
-    ${!noMapa.length ? `<div class="mapaVazio">${mostraMestre() ? "Nenhum pino aqui ainda. Clique em Editar o mapa para colocar." : "Nenhum lugar conhecido neste mapa ainda."}</div>` : ""}
+      ${sugeridos ? `<button class="btn peq cut" type="button" data-acao="sugeridos">Aplicar ${sugeridos} posições sugeridas de Invencível</button>` : ""}</div></div>` : ""}
+  <div class="holo">
+    <div class="mapa holoMapa ${mapaEdit ? "editando" : ""} ${colocar ? "mira" : ""}" id="mapaBox">
+      <div class="plano" id="plano">${imgMapa[mapaAtual] ? `<img src="${esc(imgMapa[mapaAtual])}" alt="" draggable="false">` : mapaAtual === "terra" ? svgTerra() : svgGalaxia()}
+        ${pinos().map(e => `<button class="pino ${fl.has(e.id) ? "" : "apagado"} ${sel === e.id ? "sel" : ""}" type="button" data-pino="${esc(e.id)}" style="left:${+e.mapa.x}%;top:${+e.mapa.y}%;--c:${corTipo(e.tipo)}" aria-label="${esc(e.titulo)}"><i></i><span>${esc(e.titulo)}</span></button>`).join("")}</div>
+      <div class="scan"></div><div class="radar"></div>
+      <div class="hud"><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b>
+        <span class="hudTit">Projeção holográfica · ${MAPAS[mapaAtual][0]}</span><span class="hudCoord" id="coord">${mapaAtual === "terra" ? "00.0°N 00.0°L" : "Setor 00 · 00"}</span></div>
+      <div class="zoom"><button type="button" data-acao="zoom" data-z="1.5" aria-label="Aproximar">+</button><button type="button" data-acao="zoom" data-z="0.667" aria-label="Afastar">−</button><button type="button" data-acao="zoom" data-z="0" aria-label="Ver o mapa inteiro">⤢</button></div>
+    </div>
+    <aside class="indice" id="indice">${painelIndice()}</aside>
   </div>`;
 };
 
@@ -683,28 +760,46 @@ let PW = 0, PH = 0;
 const aplicarZoom = () => {
   const m = $("mapaBox"), pl = $("plano"); if (!m || !pl) return;
   const W = m.clientWidth;
-  PW = Math.max(W, 720); PH = PW / MAPAS[mapaAtual][1];
-  m.style.height = Math.min(PH, innerHeight * .78) + "px";
+  const alvoH = Math.min(innerHeight * .72, 600), ratio = MAPAS[mapaAtual][1];
+  PW = Math.max(W, 720, Math.min(alvoH, 440) * ratio); PH = PW / ratio;
+  m.style.height = Math.min(PH, alvoH) + "px";
   pl.style.width = PW + "px"; pl.style.height = PH + "px";
   const H = m.clientHeight;
   zoom = Math.min(6, Math.max(1, zoom));
   px = Math.min(0, Math.max(W - PW * zoom, px)); py = Math.min(0, Math.max(H - PH * zoom, py));
   pl.style.transform = `translate(${px}px,${py}px) scale(${zoom})`;
   pl.style.setProperty("--k", 1 / zoom);
-  posicionarPop();
+  if (!aplicarZoom.f) aplicarZoom.f = requestAnimationFrame(() => { aplicarZoom.f = 0; rotulos(); });
 };
-const zoomEm = (f, cx, cy) => { const z0 = zoom; zoom = f ? zoom * f : 1; if (!f) { px = py = 0; } else { zoom = Math.min(6, Math.max(1, zoom)); px = cx - (cx - px) * zoom / z0; py = cy - (cy - py) * zoom / z0; } aplicarZoom(); };
-const posicionarPop = () => {
-  const pop = $("pop"), m = $("mapaBox"); if (!pop || !m) return;
-  const e = porId(pinoAberto);
-  if (!e || e.mapa?.m !== mapaAtual) { pop.hidden = true; return; }
-  const x = px + e.mapa.x / 100 * PW * zoom, y = py + e.mapa.y / 100 * PH * zoom;
-  pop.innerHTML = `${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="">` : ""}<div><span class="tipo" style="--c:${corTipo(e.tipo)};background:none;padding:0">${esc(e.tipo)}</span><h3>${esc(e.titulo)}</h3>${e.resumo ? `<p>${esc(e.resumo)}</p>` : ""}
-    <div class="acoes" style="margin-top:10px"><a class="btn peq cut" href="#e/${encodeURIComponent(e.id)}">Abrir verbete</a>${mapaEdit && mostraMestre() ? `<button class="btn perigo peq cut" type="button" data-acao="tirarPino">Tirar do mapa</button>` : ""}</div></div>`;
-  pop.hidden = false;
-  const w = pop.offsetWidth, h = pop.offsetHeight, W = m.clientWidth;
-  pop.style.left = Math.min(W - w - 8, Math.max(8, x - w / 2)) + "px";
-  pop.style.top = (y - h - 46 > 8 ? y - h - 46 : y + 14) + "px";
+// esconde nomes que ficariam um em cima do outro (aparecem ao passar o mouse ou aproximar)
+const rotulos = () => {
+  const ps = [...document.querySelectorAll(".pino:not(.apagado)")].sort((a, b) => b.classList.contains("sel") - a.classList.contains("sel")), vistos = [];
+  ps.forEach(p => {
+    p.classList.remove("semRotulo");
+    const r = p.querySelector("span").getBoundingClientRect();
+    if (vistos.some(v => r.left < v.right + 4 && r.right > v.left - 4 && r.top < v.bottom + 2 && r.bottom > v.top - 2)) p.classList.add("semRotulo"); else vistos.push(r);
+  });
+};
+const zoomEm = (f, cx, cy) => { const z0 = zoom; if (!f) { zoom = 1; px = py = 0; } else { zoom = Math.min(6, Math.max(1, zoom * f)); px = cx - (cx - px) * zoom / z0; py = cy - (cy - py) * zoom / z0; } aplicarZoom(); };
+const voar = id => {
+  const e = porId(id), m = $("mapaBox"); if (!e?.mapa || !m) return;
+  const z1 = Math.max(zoom, 2.2), x1 = m.clientWidth / 2 - e.mapa.x / 100 * PW * z1, y1 = m.clientHeight / 2 - e.mapa.y / 100 * PH * z1;
+  const z0 = zoom, x0 = px, y0 = py, t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550;
+  const passo = t => { const k = dur ? Math.min(1, (t - t0) / dur) : 1, s = 1 - Math.pow(1 - k, 3); zoom = z0 + (z1 - z0) * s; px = x0 + (x1 - x0) * s; py = y0 + (y1 - y0) * s; aplicarZoom(); if (k < 1) requestAnimationFrame(passo); };
+  requestAnimationFrame(passo);
+};
+const selecionar = (id, comVoo) => {
+  sel = id;
+  const i = $("indice"); if (i) { i.innerHTML = painelIndice(); i.scrollTop = 0; }
+  document.querySelectorAll(".pino").forEach(p => p.classList.toggle("sel", p.dataset.pino === id));
+  rotulos();
+  if (id && comVoo) voar(id);
+};
+const filtrarPinos = () => {
+  const fl = new Set(filtrados().map(e => e.id));
+  document.querySelectorAll(".pino").forEach(p => p.classList.toggle("apagado", !fl.has(p.dataset.pino)));
+  const l = $("listaIdx"); if (l) l.innerHTML = listaIndice();
+  rotulos();
 };
 const salvarPino = async (e, mapa) => {
   const o = {col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, mapa})};
@@ -716,45 +811,53 @@ const carregarFundos = async () => {
     try { const d = await api.portalDoc("mapa_" + k); if (d?.img) { imgMapa[k] = d.img; if (location.hash.startsWith("#mapa") && k === mapaAtual) { ir.mesma = true; ir(); } } } catch (err) {}
   }
 };
+const coordenada = (xp, yp) => {
+  if (mapaAtual === "terra") { const lon = xp * 3.6 - 180, lat = 84 - yp * 1.46; return `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? "L" : "O"}`; }
+  return `Setor ${String(Math.round(xp)).padStart(2, "0")} · ${String(Math.round(yp)).padStart(2, "0")}`;
+};
 
 // arrastar o mapa, arrastar pinos (mestre) e clicar para colocar
 const montarMapa = () => {
   const m = $("mapaBox"); if (!m) return;
   carregarFundos();
-  if (zoom === 1 && px === 0 && m.clientWidth < 720) px = (m.clientWidth - 720) / 2;
   aplicarZoom();
+  if (zoom === 1 && px === 0 && PW > m.clientWidth) { // começa centrado nos pinos
+    const l = pinos(), cx = l.length ? l.reduce((t, e) => t + +e.mapa.x, 0) / l.length : 50;
+    px = m.clientWidth / 2 - cx / 100 * PW; aplicarZoom();
+  }
+  if (voo) { const v = voo; voo = ""; setTimeout(() => voar(v), 80); }
   let arr = null;
   m.addEventListener("wheel", ev => { ev.preventDefault(); const r = m.getBoundingClientRect(); zoomEm(ev.deltaY < 0 ? 1.25 : .8, ev.clientX - r.left, ev.clientY - r.top); }, {passive: false});
   m.addEventListener("pointerdown", ev => {
-    if (ev.target.closest(".zoom,.pop")) return;
+    if (ev.target.closest(".zoom")) return;
     const pino = ev.target.closest(".pino");
     arr = {x: ev.clientX, y: ev.clientY, px, py, mov: false, pino: pino && mapaEdit && mostraMestre() ? pino : null, clique: pino?.dataset.pino || ""};
     m.setPointerCapture(ev.pointerId);
   });
   m.addEventListener("pointermove", ev => {
+    const r = $("plano").getBoundingClientRect(), xp = Math.min(100, Math.max(0, (ev.clientX - r.left) / r.width * 100)), yp = Math.min(100, Math.max(0, (ev.clientY - r.top) / r.height * 100));
+    const c = $("coord"); if (c) c.textContent = coordenada(xp, yp);
     if (!arr) return;
     const dx = ev.clientX - arr.x, dy = ev.clientY - arr.y;
     if (Math.abs(dx) + Math.abs(dy) > 4) arr.mov = true;
     if (!arr.mov) return;
-    if (arr.pino) { const r = $("plano").getBoundingClientRect(); arr.pino.style.left = Math.min(100, Math.max(0, (ev.clientX - r.left) / r.width * 100)) + "%"; arr.pino.style.top = Math.min(100, Math.max(0, (ev.clientY - r.top) / r.height * 100)) + "%"; return; }
+    if (arr.pino) { arr.pino.style.left = xp + "%"; arr.pino.style.top = yp + "%"; return; }
     px = arr.px + dx; py = arr.py + dy; aplicarZoom();
   });
-  const fim = async ev => {
+  m.addEventListener("pointerup", async ev => {
     if (!arr) return; const a = arr; arr = null;
-    if (a.pino && a.mov) { const e = S.entradas.find(x => x.id === a.pino.dataset.pino); if (e) { await salvarPino(e, {m: mapaAtual, x: +parseFloat(a.pino.style.left).toFixed(2), y: +parseFloat(a.pino.style.top).toFixed(2)}); pinoAberto = e.id; posicionarPop(); } return; }
+    if (a.pino && a.mov) { const e = S.entradas.find(x => x.id === a.pino.dataset.pino); if (e && await salvarPino(e, {m: mapaAtual, x: +parseFloat(a.pino.style.left).toFixed(2), y: +parseFloat(a.pino.style.top).toFixed(2)})) selecionar(e.id); return; }
     if (a.mov) return;
-    if (a.clique) { pinoAberto = pinoAberto === a.clique ? "" : a.clique; posicionarPop(); return; }
+    if (a.clique) { selecionar(a.clique); return; }
     if (colocar && mapaEdit && mostraMestre()) {
       const r = $("plano").getBoundingClientRect(), e = S.entradas.find(x => x.id === colocar);
-      if (e && await salvarPino(e, {m: mapaAtual, x: +((ev.clientX - r.left) / r.width * 100).toFixed(2), y: +((ev.clientY - r.top) / r.height * 100).toFixed(2)})) { pinoAberto = e.id; colocar = ""; toast(`${e.titulo} entrou no mapa.`); ir.mesma = true; ir(); }
-      return;
+      if (e && await salvarPino(e, {m: mapaAtual, x: +((ev.clientX - r.left) / r.width * 100).toFixed(2), y: +((ev.clientY - r.top) / r.height * 100).toFixed(2)})) { sel = e.id; colocar = ""; toast(`${e.titulo} entrou no mapa.`); ir.mesma = true; ir(); }
     }
-    pinoAberto = ""; posicionarPop();
-  };
-  m.addEventListener("pointerup", fim);
+  });
   m.addEventListener("pointercancel", () => arr = null);
 };
 addEventListener("resize", () => { if ($("mapaBox")) aplicarZoom(); });
+
 
 // ---------- mundo (mestre) ----------
 paginas.mundo = () => {
@@ -852,10 +955,12 @@ document.addEventListener("click", async e => {
   }
   if (a === "mapaEdit") { mapaEdit = !mapaEdit; colocar = ""; ir.mesma = true; ir(); }
   if (a === "zoom") { const m = $("mapaBox"); zoomEm(+b.dataset.z, m.clientWidth / 2, m.clientHeight / 2); }
-  if (a === "tirarPino") { const e = S.entradas.find(x => x.id === pinoAberto); if (e && await salvarPino(e, null)) { pinoAberto = ""; toast(`${e.titulo} saiu do mapa.`); ir.mesma = true; ir(); } }
+  if (a === "tirarPino") { const e = S.entradas.find(x => x.id === sel); if (e && await salvarPino(e, null)) { sel = ""; toast(`${e.titulo} saiu do mapa.`); ir.mesma = true; ir(); } }
+  if (a === "voltarIdx") selecionar("");
   if (a === "tirarFundo") { try { await api.salvarPortalDoc("mapa_" + mapaAtual, {img: ""}); imgMapa[mapaAtual] = ""; ir.mesma = true; ir(); } catch (err) { toast("Não consegui salvar: " + err.message, true); } }
   if (a === "sugeridos") {
-    const ops = PACOTE_INVENCIVEL.entradas.filter(p => p.mapa).map(p => [p, S.entradas.find(e => e.id === p.id && !e.mapa?.m)]).filter(([, e]) => e).map(([p, e]) => ({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, mapa: p.mapa})}));
+    const ops = PACOTE_INVENCIVEL.entradas.map(p => [p, S.entradas.find(e => e.id === p.id)]).filter(([p, e]) => e && ((p.mapa && !e.mapa?.m) || (p.local && !e.local)))
+      .map(([p, e]) => ({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, mapa: e.mapa?.m ? e.mapa : p.mapa || null, local: e.local || p.local || ""})}));
     try { await api.lote(ops); ops.forEach(aplicarLocal); toast(`${ops.length} pinos colocados.`); ir.mesma = true; ir(); } catch (err) { toast("Não consegui salvar: " + err.message, true); }
   }
   if (a === "copiar") { try { await navigator.clipboard.writeText(b.dataset.texto || $(b.dataset.de)?.value || ""); toast("Copiado."); } catch (err) { toast("Não deu para copiar. Selecione o texto e copie à mão.", true); } }
@@ -884,11 +989,16 @@ document.addEventListener("click", async e => {
 });
 document.addEventListener("click", e => {
   const cm = e.target.closest(".chip[data-mapa]");
-  if (cm) { mapaAtual = cm.dataset.mapa; zoom = 1; px = py = 0; pinoAberto = ""; colocar = ""; ir.mesma = true; ir(); return; }
+  if (cm) { mapaAtual = cm.dataset.mapa; zoom = 1; px = py = 0; sel = ""; colocar = ""; filtroPino = ""; buscaMapa = ""; ir.mesma = true; ir(); return; }
+  const fp = e.target.closest(".chip[data-fpino]");
+  if (fp) { filtroPino = fp.dataset.fpino; document.querySelectorAll(".chip[data-fpino]").forEach(c => c.setAttribute("aria-pressed", c === fp)); filtrarPinos(); return; }
+  const it = e.target.closest("[data-foco]");
+  if (it) { selecionar(it.dataset.foco, true); return; }
   const chip = e.target.closest(".chip[data-tipo]");
   if (chip) { filtroTipo = chip.dataset.tipo; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip)); desenharWiki(); }
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "mapaBusca") { buscaMapa = e.target.value; filtrarPinos(); }
   if (e.target.id === "colocar") { colocar = e.target.value; $("mapaBox")?.classList.toggle("mira", !!colocar); }
   if (e.target.id === "busca") { busca = e.target.value; desenharWiki(); }
   if (e.target.closest("#edForm")) sujo = true;
