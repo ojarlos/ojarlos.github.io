@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal do Mestre | oJarlos</title>
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="O portal da campanha de super-heróis do oJarlos: wiki do universo, linha do tempo e personagens. Cada jogador vê o que o seu herói sabe.">
+<meta property="og:title" content="Portal do Mestre | oJarlos">
+<meta property="og:description" content="Wiki do universo, linha do tempo e personagens da campanha de supers do oJarlos.">
+<meta property="og:image" content="https://ojarlos.github.io/img/compartilhar.jpg">
+<link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
+<link rel="apple-touch-icon" href="../img/icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070b14;--bg2:#0c1322;--ink:#eef2fb;--soft:#93a0bb;--blue:#4d8dff;--red:#ff4157;--gold:#f5b942;--teal:#2bb3a8;--violet:#a77bff;--line:rgba(140,170,255,.16);--panel:rgba(16,24,42,.78)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;
+  background:radial-gradient(1200px 600px at 80% -10%,rgba(77,141,255,.16),transparent 60%),radial-gradient(900px 500px at -10% 10%,rgba(255,65,87,.10),transparent 60%),
+  linear-gradient(rgba(140,170,255,.035) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(140,170,255,.035) 1px,transparent 1px) 0 0/44px 44px,var(--bg);background-attachment:fixed}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;margin:0;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.cut{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px))}
+.painel.cut,.capa.cut,.segredo.cut,.heroi.cut,.foto.cut,.card.cut{clip-path:none}
+.rot{font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.mut{color:var(--soft)}
+
+/* topo */
+header{position:sticky;top:0;z-index:9;background:rgba(7,11,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px 22px;min-height:66px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.marca{display:flex;align-items:center;gap:12px;margin-right:auto}
+.marca .selo{width:40px;height:40px;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),#b3122a);font:26px/1 "Bebas Neue",sans-serif}
+.marca b{display:block;font:28px/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.marca small{display:block;font-size:12px;color:var(--soft);font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:9px 13px;color:var(--soft);font-weight:600;font-size:15px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--gold)}
+.conta{display:flex;align-items:center;gap:10px;font-size:14px}
+.conta img{width:32px;height:32px;border-radius:50%}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:700 15px Barlow,sans-serif;color:#1a1200;background:var(--gold);padding:10px 18px}
+.btn.sec{background:rgba(140,170,255,.12);color:var(--ink)}
+.btn.perigo{background:rgba(255,65,87,.16);color:#ff8f9d}
+.btn.peq{padding:7px 12px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:wait}
+.link{background:none;border:0;color:var(--soft);font:600 14px Barlow,sans-serif;cursor:pointer;padding:4px}
+.link:hover{color:var(--ink)}
+.vercomo{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft)}
+select,input,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:#0a1120;border:1px solid var(--line);padding:9px 11px;border-radius:2px;width:100%}
+.vercomo select{width:auto;padding:6px 8px;font-size:14px}
+textarea{resize:vertical;line-height:1.5}
+main{padding:34px 0 80px}
+
+/* faixa do modo "ver como" */
+.faixa{background:rgba(167,123,255,.14);border-bottom:1px solid rgba(167,123,255,.35);color:#d9c8ff;font-size:14px;font-weight:600;text-align:center;padding:7px 12px}
+
+/* capa do mundo */
+.capa{position:relative;min-height:340px;display:flex;align-items:flex-end;overflow:hidden;border:1px solid var(--line);background:linear-gradient(135deg,#111b33,#0a0f1d)}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(7,11,20,.95))}
+.capa .txt{position:relative;z-index:1;padding:34px;max-width:760px}
+.capa h1{font-size:clamp(52px,8vw,96px);text-shadow:0 4px 30px rgba(0,0,0,.6)}
+.capa p{margin:8px 0 0;color:#cdd6ea;font-size:18px}
+.intro{margin:26px 0 0;max-width:820px;font-size:18px;color:#d4dbeb}
+
+.grade3{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.blocos{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+@media (max-width:820px){.blocos{grid-template-columns:1fr}}
+.painel{background:var(--panel);border:1px solid var(--line);padding:22px}
+.painel h2{font-size:34px;margin-bottom:12px}
+.secao{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 0 20px}
+.secao h1{font-size:clamp(44px,6vw,70px)}
+.secao p{margin:4px 0 0;color:var(--soft)}
+
+/* cartão de entrada */
+.card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);transition:transform .2s,border-color .2s;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:rgba(245,185,66,.5)}
+.card .img{aspect-ratio:16/10;background:#0e1730;position:relative;overflow:hidden}
+.card .img img{width:100%;height:100%;object-fit:cover}
+.card .img .ini{position:absolute;inset:0;display:grid;place-items:center;font:64px/1 "Bebas Neue",sans-serif;color:rgba(255,255,255,.22)}
+.card .corpo{padding:14px 16px 16px}
+.card h3{font-size:27px}
+.card .sub{color:var(--soft);font-size:14px;font-weight:600}
+.card p{margin:8px 0 0;font-size:15px;color:#c3cce0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tipo{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;background:rgba(0,0,0,.55);color:var(--c,var(--gold))}
+.card .tipo{position:absolute;top:10px;left:10px}
+.vis{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 8px;background:rgba(0,0,0,.6)}
+.card .vis{position:absolute;top:10px;right:10px}
+.v-publico{color:#7ee0a8}.v-todos{color:#8fb7ff}.v-alguns{color:var(--gold)}.v-mestre{color:#ff8f9d}
+
+/* filtros */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.filtros input{max-width:320px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--soft);font:600 14px Barlow,sans-serif;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed=true]{background:rgba(245,185,66,.14);border-color:rgba(245,185,66,.6);color:var(--ink)}
+
+/* página da entrada */
+.ent{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:34px;align-items:start}
+@media (max-width:820px){.ent{grid-template-columns:1fr}.ent .foto{aspect-ratio:16/10;max-height:240px}.ent .foto img{object-position:top}}
+.ent .foto{border:1px solid var(--line);background:#0e1730;aspect-ratio:4/5;position:relative;overflow:hidden}
+.ent .foto img{width:100%;height:100%;object-fit:cover}
+.ent .foto .ini{position:absolute;inset:0;display:grid;place-items:center;font:120px/1 "Bebas Neue",sans-serif;color:rgba(255,255,255,.18)}
+.ent h1{font-size:clamp(50px,7vw,84px)}
+.ent .sub{font-size:20px;color:var(--soft);font-weight:600;margin-top:6px}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border:1px solid var(--line);color:var(--soft)}
+.texto{font-size:18px;line-height:1.7;color:#d9e0ef;margin-top:22px}
+.texto p{margin:0 0 14px}
+.texto a.wl{color:#9cc0ff;border-bottom:1px solid rgba(77,141,255,.45)}
+.texto a.wl:hover{color:#fff}
+.texto .falta{color:#ff8f9d;border-bottom:1px dashed #ff8f9d}
+.segredo{margin-top:16px;padding:16px 18px;border:1px solid rgba(245,185,66,.45);background:linear-gradient(135deg,rgba(245,185,66,.10),rgba(245,185,66,.02))}
+.segredo .rot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.segredo h3{font-size:26px;margin:6px 0 4px}
+.segredo .texto{margin-top:6px;font-size:17px}
+.lados{margin-top:30px;display:grid;gap:12px}
+.mini{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid var(--line);background:var(--panel)}
+.mini:hover{border-color:rgba(245,185,66,.5)}
+.mini .m{width:46px;height:46px;flex:none;background:#0e1730;overflow:hidden;display:grid;place-items:center;font:24px "Bebas Neue",sans-serif;color:rgba(255,255,255,.3)}
+.mini .m img{width:100%;height:100%;object-fit:cover}
+.mini b{display:block;font-size:16px}.mini small{color:var(--soft);font-size:13px}
+
+/* linha do tempo */
+.linha{position:relative;padding-left:34px;max-width:860px}
+.linha::before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--red) 50%,var(--blue))}
+.evento{position:relative;margin-bottom:22px;display:block;padding:16px 18px;background:var(--panel);border:1px solid var(--line)}
+.evento:hover{border-color:rgba(245,185,66,.5)}
+.evento::before{content:"";position:absolute;left:-30px;top:20px;width:14px;height:14px;background:var(--bg);border:3px solid var(--c,var(--gold));transform:rotate(45deg)}
+.evento .q{font:30px/1 "Bebas Neue",sans-serif;color:var(--c,var(--gold))}
+.evento h3{font-size:26px;margin-top:4px}
+.evento p{margin:6px 0 0;color:#c3cce0;font-size:15px}
+
+/* meu herói */
+.heroi{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center;padding:18px;border:1px solid rgba(245,185,66,.45);background:linear-gradient(135deg,rgba(245,185,66,.12),rgba(16,24,42,.8));margin-bottom:26px}
+.heroi .m{width:120px;height:120px;background:#0e1730;overflow:hidden;display:grid;place-items:center;font:60px "Bebas Neue",sans-serif;color:rgba(255,255,255,.3)}
+.heroi .m img{width:100%;height:100%;object-fit:cover}
+.heroi h2{font-size:40px}
+
+/* formulários */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form .largo{grid-column:1/-1}
+@media (max-width:700px){.form{grid-template-columns:1fr}}
+.campo span{display:block;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:6px}
+.campo small{display:block;color:var(--soft);font-size:13px;margin-top:5px}
+.check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--gold)}
+.quem{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;padding:10px 12px;border:1px dashed var(--line)}
+.prev{display:flex;gap:12px;align-items:center;margin-top:8px}
+.prev img{width:90px;height:90px;object-fit:cover;border:1px solid var(--line)}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.segEd{border:1px solid rgba(245,185,66,.4);padding:16px;margin-top:12px;background:rgba(245,185,66,.04)}
+.aviso{padding:12px 16px;border-left:3px solid var(--gold);background:rgba(245,185,66,.08);margin:0 0 20px;font-size:15px}
+.aviso.erro{border-color:var(--red);background:rgba(255,65,87,.1)}
+.vazio{padding:40px 20px;text-align:center;color:var(--soft);border:1px dashed var(--line)}
+
+/* jogadores */
+.jog{display:grid;grid-template-columns:44px 1fr minmax(180px,260px) auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);background:var(--panel);margin-bottom:10px}
+.jog img,.jog .av{width:44px;height:44px;border-radius:50%;background:#1a2440;display:grid;place-items:center;font-weight:700}
+@media (max-width:700px){.jog{grid-template-columns:44px 1fr}.jog select,.jog .bts{grid-column:1/-1}}
+.jog .bts{display:flex;gap:6px}
+
+/* entrada / login */
+.porta{max-width:560px;margin:40px auto;text-align:center}
+.porta h1{font-size:60px}
+.porta p{color:#c3cce0}
+
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--soft);font-size:14px}
+footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:#c3cce0}footer a:hover{color:#fff}
+
+.teste{position:fixed;left:12px;bottom:12px;z-index:20;display:flex;gap:8px;align-items:center;background:#1b1030;border:1px solid var(--violet);padding:8px 10px;font-size:13px;color:#d9c8ff;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.teste select{width:auto;padding:4px 6px;font-size:13px}
+.toast{position:fixed;right:16px;bottom:16px;z-index:30;padding:12px 16px;background:#13203a;border:1px solid var(--line);font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.toast.erro{border-color:var(--red)}
+@media (prefers-reduced-motion:no-preference){main>*{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="marca" href="#inicio"><span class="selo cut">M</span><span><small>Portal do Mestre</small><b id="nomeMundo">Carregando…</b></span></a>
+  <nav id="nav" aria-label="Partes do portal"></nav>
+  <div class="conta" id="conta"></div>
+</div></header>
+<div class="faixa" id="faixa" hidden></div>
+<main><div class="wrap" id="app"><p class="mut">Abrindo os arquivos…</p></div></main>
+<footer><div class="wrap">
+  <span>Portal da campanha de supers do <a href="../">oJarlos</a></span>
+  <span><a href="../">← Voltar ao site</a> · <a href="../#mesas">Mesas, fichas e ideias da galera</a></span>
+</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="../firebase-config.js"></script>
+<script>
+"use strict";
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
+const CONF = typeof FIREBASE_CONFIG !== "undefined" ? FIREBASE_CONFIG : null;
+const TESTE = !CONF || new URLSearchParams(location.search).has("teste");
+
+const TIPOS = {
+  Personagem: "#ff6b7d", Lugar: "#4dd0c4", "Organização": "#8fb7ff", Evento: "#f5b942",
+  "Poder ou tecnologia": "#c59bff", Item: "#ffa564", Outro: "#93a0bb"
+};
+const VIS = {
+  publico: ["🌐", "Público", "Qualquer visitante do site vê"],
+  todos: ["⚔", "Todos os jogadores", "Só quem tem login de jogador vê"],
+  alguns: ["🔑", "Só alguns personagens", "Só os jogadores dos personagens marcados veem"],
+  mestre: ["🔒", "Só o mestre", "Rascunho: só você vê"]
+};
+const corTipo = t => TIPOS[t] || TIPOS.Outro;
+const imgOk = u => /^(data:image\/|https:\/\/)/.test(u || "");
+const iniciais = t => String(t || "?").trim().split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+const copia = o => JSON.parse(JSON.stringify(o));
+
+const toast = (msg, erro) => { const t = $("toast"); t.textContent = msg; t.className = "toast" + (erro ? " erro" : ""); t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3500); };
+
+// ===================================================================
+//  DADOS
+//  portal/mundo             nome, subtítulo, introdução e capa do universo
+//  portal_entradas/{id}     verbetes da wiki (personagens, lugares, eventos...)
+//  portal_segredos/{id}     revelações presas a um verbete, cada uma com quem sabe
+//  portal_jogadores/{uid}   quem entrou com Google, se foi liberado e qual herói joga
+//  "leitores" guarda os uids que podem ler; as regras do Firebase conferem isso,
+//  então ninguém vê o que o personagem dele não sabe, nem olhando o código.
+// ===================================================================
+const firebase = async () => {
+  const b = "https://www.gstatic.com/firebasejs/11.0.2/";
+  const [app, fs, au] = await Promise.all([import(b + "firebase-app.js"), import(b + "firebase-firestore.js"), import(b + "firebase-auth.js")]);
+  const a = app.initializeApp(CONF), db = fs.getFirestore(a), auth = au.getAuth(a);
+  const C = n => fs.collection(db, n), D = (n, id) => fs.doc(db, n, id);
+  const lista = async q => (await fs.getDocs(q)).docs.map(d => ({id: d.id, ...d.data()}));
+  const visiveis = async (col, uid) => {
+    const qs = [fs.query(C(col), fs.where("visivel", "==", "publico"))];
+    if (uid) qs.push(fs.query(C(col), fs.where("visivel", "==", "todos")), fs.query(C(col), fs.where("leitores", "array-contains", uid)));
+    const m = new Map();
+    (await Promise.all(qs.map(lista))).flat().forEach(x => m.set(x.id, x));
+    return [...m.values()];
+  };
+  return {
+    usuario: async () => { await auth.authStateReady(); const u = auth.currentUser; return u && !u.isAnonymous ? {uid: u.uid, nome: u.displayName || "", email: u.email || "", foto: u.photoURL || ""} : null; },
+    entrar: () => au.signInWithPopup(auth, new au.GoogleAuthProvider()),
+    sair: () => au.signOut(auth),
+    souMestre: async () => { try { await fs.getDocs(fs.query(C("portal_jogadores"), fs.limit(1))); return true; } catch (e) { return false; } },
+    meuCadastro: async uid => { const s = await fs.getDoc(D("portal_jogadores", uid)); return s.exists() ? {id: uid, ...s.data()} : null; },
+    pedirAcesso: (uid, d) => fs.setDoc(D("portal_jogadores", uid), d),
+    mundo: async () => { const s = await fs.getDoc(D("portal", "mundo")); return s.exists() ? s.data() : null; },
+    salvarMundo: d => fs.setDoc(D("portal", "mundo"), d),
+    tudo: async (papel, uid) => papel === "mestre"
+      ? {entradas: await lista(C("portal_entradas")), segredos: await lista(C("portal_segredos"))}
+      : {entradas: await visiveis("portal_entradas", papel === "jogador" ? uid : ""), segredos: await visiveis("portal_segredos", papel === "jogador" ? uid : "")},
+    jogadores: () => lista(C("portal_jogadores")),
+    novoId: () => fs.doc(C("portal_entradas")).id,
+    // ops: [{col, id, dados}] grava, [{col, id, apagar: true}] apaga
+    lote: async ops => {
+      for (let i = 0; i < ops.length; i += 400) {
+        const bt = fs.writeBatch(db);
+        ops.slice(i, i + 400).forEach(o => o.apagar ? bt.delete(D(o.col, o.id)) : bt.set(D(o.col, o.id), o.dados));
+        await bt.commit();
+      }
+    }
+  };
+};
+
+// modo de teste: tudo fica neste navegador, com um seletor de "quem sou eu"
+const local = () => {
+  const K = "portal-mestre-teste";
+  const ler = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
+  let db = ler();
+  if (!db) {
+    const e = (id, tipo, titulo, sub, resumo, texto, extra = {}) => ({id, tipo, titulo, subtitulo: sub, resumo, texto, imagem: "", tags: [], quando: "", ordem: null, pj: false, visivel: "todos", personagens: [], leitores: [], ...extra});
+    db = {
+      papel: "mestre",
+      mundo: {nome: "Universo de teste", subtitulo: "Um mundo de supers para experimentar o portal", intro: "Este é o modo de teste. Nada aqui vai para o site de verdade. Use o seletor lá embaixo para ver o portal como mestre, como um jogador ou como visitante.", capa: ""},
+      jogadores: [
+        {id: "u-ana", nome: "Ana", email: "ana@exemplo.com", foto: "", aprovado: true, personagem: "faisca", t: 1},
+        {id: "u-beto", nome: "Beto", email: "beto@exemplo.com", foto: "", aprovado: true, personagem: "muralha", t: 2},
+        {id: "u-caio", nome: "Caio", email: "caio@exemplo.com", foto: "", aprovado: false, personagem: "", t: 3}
+      ],
+      entradas: [
+        e("faisca", "Personagem", "Faísca", "Velocista, 17 anos", "Estudante que ganhou poderes depois do apagão.", "Descobriu os poderes no dia do **Grande Apagão**. Treina escondida no [[Porto Velho]] e quer entrar para a [[Liga Aurora]].", {pj: true, visivel: "todos", quando: "Ano 1", ordem: 1}),
+        e("muralha", "Personagem", "Muralha", "Pele de pedra", "Ex-segurança, protege o bairro.", "Trabalhou anos no [[Porto Velho]] antes de virar herói. Confia pouco na [[Liga Aurora]].", {pj: true, visivel: "todos"}),
+        e("aurora", "Organização", "Liga Aurora", "Os heróis oficiais da cidade", "A equipe que o governo mostra na TV.", "Sede no alto da cidade. Recruta jovens com poderes todo ano.", {visivel: "publico"}),
+        e("porto", "Lugar", "Porto Velho", "Zona portuária", "Galpões abandonados e muita coisa escondida.", "Onde a [[Faísca]] treina. Ninguém sabe quem é o dono dos galpões.", {visivel: "todos"}),
+        e("apagao", "Evento", "O Grande Apagão", "A noite em que tudo começou", "A cidade inteira ficou 9 horas sem luz.", "Depois daquela noite, dezenas de pessoas acordaram com poderes.", {visivel: "publico", quando: "Ano 0", ordem: 0}),
+        e("traidor", "Personagem", "Diretor Sombra", "Líder secreto", "Ninguém sabe quem ele é.", "Controla a [[Liga Aurora]] por trás dos panos.", {visivel: "alguns", personagens: ["faisca"]}),
+        e("plano", "Evento", "Operação Eclipse", "Plano do vilão", "Só o mestre sabe.", "Um segundo apagão, maior que o primeiro.", {visivel: "mestre", quando: "Ano 3", ordem: 3})
+      ],
+      segredos: [
+        {id: "s1", entrada: "aurora", titulo: "O recrutamento é uma fachada", texto: "Os jovens recrutados somem depois de seis meses.", visivel: "alguns", personagens: ["faisca"], leitores: [], ordem: 1},
+        {id: "s2", entrada: "porto", titulo: "Os galpões são da Liga", texto: "Muralha viu o símbolo da [[Liga Aurora]] num contêiner.", visivel: "alguns", personagens: ["muralha"], leitores: [], ordem: 1}
+      ]
+    };
+  }
+  const gravar = () => localStorage.setItem(K, JSON.stringify(db));
+  const col = n => n === "portal_entradas" ? db.entradas : n === "portal_segredos" ? db.segredos : db.jogadores;
+  const eu = () => db.papel.startsWith("u-") ? db.jogadores.find(j => j.id === db.papel) : null;
+  return {
+    teste: true,
+    get papelTeste() { return db.papel; },
+    set papelTeste(v) { db.papel = v; gravar(); },
+    jogadoresTeste: () => db.jogadores,
+    usuario: async () => db.papel === "visitante" ? null : db.papel === "mestre" ? {uid: "mestre", nome: "Jarlos (teste)", email: "", foto: ""} : (j => j ? {uid: j.id, nome: j.nome, email: j.email, foto: ""} : null)(eu()),
+    entrar: async () => { db.papel = "mestre"; gravar(); },
+    sair: async () => { db.papel = "visitante"; gravar(); },
+    souMestre: async () => db.papel === "mestre",
+    meuCadastro: async uid => copia(db.jogadores.find(j => j.id === uid) || null),
+    pedirAcesso: async (uid, d) => { db.jogadores.push({id: uid, ...d}); gravar(); },
+    mundo: async () => copia(db.mundo),
+    salvarMundo: async d => { db.mundo = copia(d); gravar(); },
+    tudo: async (papel, uid) => {
+      const ve = x => papel === "mestre" || x.visivel === "publico" || (papel === "jogador" && (x.visivel === "todos" || (x.leitores || []).includes(uid)));
+      return copia({entradas: db.entradas.filter(ve), segredos: db.segredos.filter(ve)});
+    },
+    jogadores: async () => copia(db.jogadores),
+    novoId: () => "t" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    lote: async ops => {
+      ops.forEach(o => {
+        const l = col(o.col), i = l.findIndex(x => x.id === o.id);
+        if (o.apagar) { if (i >= 0) l.splice(i, 1); }
+        else if (i >= 0) l[i] = {id: o.id, ...copia(o.dados)}; else l.push({id: o.id, ...copia(o.dados)});
+      });
+      gravar();
+    }
+  };
+};
+
+// ===================================================================
+//  ESTADO
+// ===================================================================
+let api = null;
+const S = {papel: "visitante", usuario: null, cadastro: null, mundo: null, entradas: [], segredos: [], jogadores: [], verComo: "", erro: ""};
+const ehMestre = () => S.papel === "mestre";
+const meuHeroi = () => S.papel === "jogador" ? S.cadastro?.personagem || "" : "";
+
+// quem pode ler um verbete ou segredo (uids), calculado pelo mestre ao salvar
+const leitoresDe = (x, ehEntrada) => {
+  if (x.visivel === "mestre" || x.visivel === "publico" || x.visivel === "todos") return [];
+  const ps = new Set(x.personagens || []);
+  if (ehEntrada) ps.add(x.id); // o jogador sempre vê o verbete do próprio herói
+  return S.jogadores.filter(j => j.aprovado && j.personagem && ps.has(j.personagem)).map(j => j.id).sort();
+};
+
+// o que um personagem sabe (usado no "ver como" do mestre; para jogadores o Firebase já filtra)
+const vePara = (x, pid, ehEntrada) => {
+  if (pid === "visitante") return x.visivel === "publico";
+  if (x.visivel === "publico" || x.visivel === "todos") return true;
+  if (x.visivel === "mestre") return false;
+  return (x.personagens || []).includes(pid) || (ehEntrada && x.id === pid);
+};
+const entradas = () => ehMestre() && S.verComo ? S.entradas.filter(x => vePara(x, S.verComo, true)) : S.entradas;
+const segredos = () => {
+  const ids = new Set(entradas().map(e => e.id));
+  return (ehMestre() && S.verComo ? S.segredos.filter(x => vePara(x, S.verComo, false)) : S.segredos).filter(s => ids.has(s.entrada));
+};
+const porId = id => entradas().find(e => e.id === id);
+const mostraMestre = () => ehMestre() && !S.verComo;
+const pjs = () => S.entradas.filter(e => e.tipo === "Personagem" && e.pj).sort((a, b) => a.titulo.localeCompare(b.titulo));
+const jogadorDe = pid => S.jogadores.find(j => j.aprovado && j.personagem === pid);
+
+// ===================================================================
+//  TEXTO: parágrafos, **negrito**, *itálico* e [[Links]] entre verbetes
+// ===================================================================
+const texto = s => {
+  const mapa = new Map(entradas().map(e => [norm(e.titulo), e]));
+  return String(s || "").trim().split(/\n\s*\n/).filter(Boolean).map(par => "<p>" + esc(par)
+    .replace(/\[\[([^\]|]+?)(?:\|([^\]]+?))?\]\]/g, (m, alvo, rot) => {
+      const e = mapa.get(norm(alvo)), r = rot || alvo;
+      if (e) return `<a class="wl" href="#e/${encodeURIComponent(e.id)}">${r}</a>`;
+      return mostraMestre() ? `<span class="falta" title="Ainda não existe um verbete com esse nome">${r}</span>` : r;
+    })
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
+    .replace(/\n/g, "<br>") + "</p>").join("");
+};
+const citaTitulo = (s, t) => { const n = norm(t); return [...String(s || "").matchAll(/\[\[([^\]|]+?)(?:\|[^\]]+?)?\]\]/g)].some(m => norm(m[1]) === n); };
+
+// ===================================================================
+//  PEDAÇOS DE TELA
+// ===================================================================
+const img = (e, cls = "img") => imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="" loading="lazy">` : `<span class="ini">${esc(iniciais(e.titulo))}</span>`;
+const selo = x => { const v = VIS[x.visivel] || VIS.mestre; const quem = x.visivel === "alguns" ? ": " + ((x.personagens || []).map(p => S.entradas.find(e => e.id === p)?.titulo).filter(Boolean).join(", ") || "ninguém ainda") : ""; return `<span class="vis v-${esc(x.visivel)}" title="${esc(v[2])}">${v[0]} ${esc(v[1] + quem)}</span>`; };
+const cartao = e => `<a class="card cut" href="#e/${encodeURIComponent(e.id)}" style="--c:${corTipo(e.tipo)}">
+  <div class="img">${img(e)}</div><span class="tipo">${esc(e.tipo)}</span>${mostraMestre() ? selo(e) : ""}
+  <div class="corpo"><h3>${esc(e.titulo)}</h3>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}${e.resumo ? `<p>${esc(e.resumo)}</p>` : ""}</div></a>`;
+const mini = (e, extra) => `<a class="mini" href="#e/${encodeURIComponent(e.id)}"><span class="m">${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="" loading="lazy">` : esc(iniciais(e.titulo))}</span><span><b>${esc(e.titulo)}</b><small>${esc(extra ?? (e.tipo + (e.subtitulo ? " · " + e.subtitulo : "")))}</small></span></a>`;
+const vazio = (msg, botao) => `<div class="vazio">${msg}${botao && mostraMestre() ? `<div class="acoes" style="justify-content:center"><a class="btn cut" href="${botao[0]}">${botao[1]}</a></div>` : ""}</div>`;
+
+// ===================================================================
+//  PÁGINAS
+// ===================================================================
+const paginas = {};
+
+paginas.inicio = () => {
+  const m = S.mundo || {};
+  const h = meuHeroi() && porId(meuHeroi());
+  const ev = linhaDoTempo().slice(-4).reverse();
+  const novos = [...entradas()].sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, 6);
+  let porta = "";
+  if (S.papel === "visitante") porta = `<div class="aviso">Você joga na mesa? <button class="link" data-acao="entrar" style="color:var(--gold);padding:0">Entre com Google</button> para ver o que o seu herói sabe.</div>`;
+  if (S.papel === "pendente") porta = `<div class="aviso">Seu pedido de acesso foi enviado. Assim que o mestre liberar e ligar você ao seu herói, os arquivos dele aparecem aqui.</div>`;
+  if (S.papel === "jogador" && !meuHeroi()) porta = `<div class="aviso">Você já tem acesso. Falta o mestre ligar você ao seu herói.</div>`;
+  return `${porta}
+  <section class="capa cut">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="">` : ""}<div class="txt"><span class="rot">Campanha de supers</span><h1>${esc(m.nome || "Meu universo")}</h1>${m.subtitulo ? `<p>${esc(m.subtitulo)}</p>` : ""}</div></section>
+  ${m.intro ? `<div class="intro texto">${texto(m.intro)}</div>` : mostraMestre() ? `<p class="intro mut">Dê um nome e uma introdução para o seu universo em <a href="#mundo" style="color:var(--gold)">Editar o mundo</a>.</p>` : ""}
+  ${h ? `<div style="margin-top:30px"><a class="heroi cut" href="#e/${encodeURIComponent(h.id)}"><span class="m">${imgOk(h.imagem) ? `<img src="${esc(h.imagem)}" alt="">` : esc(iniciais(h.titulo))}</span><span><span class="rot">Seu herói</span><h2>${esc(h.titulo)}</h2><span class="mut">${esc(h.subtitulo || "")}</span><br><span>${segredos().length ? `Você conhece ${segredos().length} ${segredos().length === 1 ? "segredo" : "segredos"} deste universo.` : "Abra a ficha do seu herói."}</span></span></a></div>` : ""}
+  <div class="blocos">
+    <div class="painel cut"><h2>Últimos acontecimentos</h2>${ev.length ? `<div class="lados" style="margin:0">${ev.map(e => mini(e, e.quando + " · " + e.tipo)).join("")}</div><div class="acoes"><a class="btn sec peq cut" href="#linha">Ver a linha do tempo</a></div>` : `<p class="mut">Nada na linha do tempo ainda.</p>`}</div>
+    <div class="painel cut"><h2>Nos arquivos</h2>${novos.length ? `<div class="lados" style="margin:0">${novos.map(e => mini(e)).join("")}</div><div class="acoes"><a class="btn sec peq cut" href="#wiki">Abrir a wiki</a></div>` : `<p class="mut">${mostraMestre() ? "A wiki está vazia. Comece criando o primeiro verbete." : "Nenhum arquivo liberado ainda."}</p>${mostraMestre() ? `<div class="acoes"><a class="btn cut" href="#editar/novo">Criar verbete</a></div>` : ""}`}</div>
+  </div>`;
+};
+
+let filtroTipo = "", busca = "";
+paginas.wiki = () => {
+  const tipos = Object.keys(TIPOS).filter(t => entradas().some(e => e.tipo === t));
+  return `<div class="secao"><div><span class="rot">Arquivos</span><h1>Wiki do universo</h1><p>Tudo o que ${S.papel === "jogador" ? "o seu herói sabe" : mostraMestre() ? "existe no seu mundo, inclusive o que ninguém sabe" : "está liberado"}.</p></div>${mostraMestre() ? `<a class="btn cut" href="#editar/novo">+ Novo verbete</a>` : ""}</div>
+  <div class="filtros"><input type="search" id="busca" placeholder="Procurar nos arquivos…" value="${esc(busca)}" aria-label="Procurar">
+  <button class="chip" data-tipo="" aria-pressed="${!filtroTipo}">Tudo</button>${tipos.map(t => `<button class="chip" data-tipo="${esc(t)}" aria-pressed="${filtroTipo === t}">${esc(t)}</button>`).join("")}</div>
+  <div class="grade3" id="gradeWiki"></div>`;
+};
+const desenharWiki = () => {
+  const q = norm(busca), l = entradas().filter(e => (!filtroTipo || e.tipo === filtroTipo) && (!q || norm([e.titulo, e.subtitulo, e.resumo, (e.tags || []).join(" ")].join(" ")).includes(q)))
+    .sort((a, b) => a.titulo.localeCompare(b.titulo));
+  $("gradeWiki").innerHTML = l.length ? l.map(cartao).join("") : `<div style="grid-column:1/-1">${vazio(entradas().length ? "Nada encontrado com esse filtro." : "Nenhum verbete por aqui ainda.", ["#editar/novo", "Criar o primeiro verbete"])}</div>`;
+};
+
+const linhaDoTempo = () => entradas().filter(e => String(e.quando || "").trim()).sort((a, b) => (+a.ordem || 0) - (+b.ordem || 0) || a.titulo.localeCompare(b.titulo));
+paginas.linha = () => {
+  const l = linhaDoTempo();
+  return `<div class="secao"><div><span class="rot">Cronologia</span><h1>Linha do tempo</h1><p>Os acontecimentos do universo, na ordem em que aconteceram.</p></div>${mostraMestre() ? `<a class="btn cut" href="#editar/novo?tipo=Evento">+ Novo evento</a>` : ""}</div>
+  ${l.length ? `<div class="linha">${l.map(e => `<a class="evento" href="#e/${encodeURIComponent(e.id)}" style="--c:${corTipo(e.tipo)}"><div class="q">${esc(e.quando)}</div><h3>${esc(e.titulo)}</h3>${e.resumo ? `<p>${esc(e.resumo)}</p>` : ""}<div class="meta"><span class="tipo" style="--c:${corTipo(e.tipo)}">${esc(e.tipo)}</span>${mostraMestre() ? selo(e) : ""}</div></a>`).join("")}</div>`
+    : vazio(mostraMestre() ? "Para um verbete aparecer aqui, preencha o campo \"Quando\" dele." : "A linha do tempo ainda está vazia.", ["#editar/novo?tipo=Evento", "Criar um evento"])}`;
+};
+
+paginas.personagens = () => {
+  const ps = entradas().filter(e => e.tipo === "Personagem").sort((a, b) => a.titulo.localeCompare(b.titulo));
+  const herois = ps.filter(e => e.pj), outros = ps.filter(e => !e.pj);
+  const bloco = (t, l, sub) => l.length ? `<h2 style="font-size:38px;margin:30px 0 4px">${t}</h2><p class="mut" style="margin:0 0 16px">${sub}</p><div class="grade3">${l.map(cartao).join("")}</div>` : "";
+  return `<div class="secao"><div><span class="rot">Elenco</span><h1>Personagens</h1></div>${mostraMestre() ? `<a class="btn cut" href="#editar/novo?tipo=Personagem">+ Novo personagem</a>` : ""}</div>
+  ${ps.length ? bloco("Heróis dos jogadores", herois, "Os personagens de quem está na mesa.") + bloco(herois.length ? "Outros personagens" : "Personagens", outros, "Aliados, vilões e todo mundo que cruzou o caminho dos heróis.") : vazio("Nenhum personagem ainda.", ["#editar/novo?tipo=Personagem", "Criar personagem"])}`;
+};
+
+paginas.e = id => {
+  const e = porId(id);
+  if (!e) return `<div class="vazio">Esse arquivo não existe ou o seu herói ainda não sabe nada sobre ele.<div class="acoes" style="justify-content:center"><a class="btn sec cut" href="#wiki">Voltar para a wiki</a></div></div>`;
+  const segs = segredos().filter(s => s.entrada === e.id).sort((a, b) => (+a.ordem || 0) - (+b.ordem || 0));
+  const citam = entradas().filter(x => x.id !== e.id && (citaTitulo(x.texto, e.titulo) || segredos().some(s => s.entrada === x.id && citaTitulo(s.texto, e.titulo))));
+  const j = e.pj && jogadorDe(e.id);
+  return `<div class="ent">
+    <div><div class="foto cut">${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="${esc(e.titulo)}">` : `<span class="ini">${esc(iniciais(e.titulo))}</span>`}</div></div>
+    <div>
+      <span class="tipo" style="--c:${corTipo(e.tipo)};background:transparent;padding:0">${esc(e.tipo)}${e.pj ? " · herói de jogador" : ""}</span>
+      <h1>${esc(e.titulo)}</h1>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
+      <div class="meta">${e.quando ? `<span class="tag">⏱ ${esc(e.quando)}</span>` : ""}${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${mostraMestre() ? selo(e) : ""}${mostraMestre() && e.pj ? `<span class="tag">🎮 ${j ? "Jogado por " + esc(j.nome) : "Sem jogador ligado"}</span>` : ""}</div>
+      ${mostraMestre() ? `<div class="acoes" style="margin-top:16px"><a class="btn cut peq" href="#editar/${encodeURIComponent(e.id)}">Editar verbete e segredos</a></div>` : ""}
+      ${e.resumo ? `<p style="font-size:20px;font-weight:600;margin:22px 0 0">${esc(e.resumo)}</p>` : ""}
+      <div class="texto">${texto(e.texto)}</div>
+      ${segs.map(s => `<div class="segredo cut"><div class="rot"><span>${mostraMestre() ? "Segredo" : S.papel === "jogador" || S.verComo ? "O que você sabe" : "Revelação"}</span>${mostraMestre() ? selo(s) : ""}</div>${s.titulo ? `<h3>${esc(s.titulo)}</h3>` : ""}<div class="texto">${texto(s.texto)}</div></div>`).join("")}
+      ${citam.length ? `<div class="lados"><span class="rot">Aparece em</span><div class="grade3" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px">${citam.map(x => mini(x)).join("")}</div></div>` : ""}
+    </div></div>`;
+};
+
+// ---------- editor de verbete (mestre) ----------
+let rasc = null;
+paginas.editar = (id, params) => {
+  if (!ehMestre()) return paginas.e(id);
+  if (!rasc || rasc._para !== id) {
+    const e = id === "novo" ? {id: "", tipo: params.get("tipo") || "Personagem", titulo: "", subtitulo: "", resumo: "", texto: "", imagem: "", tags: [], quando: "", ordem: null, pj: false, visivel: "todos", personagens: []} : S.entradas.find(x => x.id === id);
+    if (!e) return paginas.e(id);
+    rasc = {...copia(e), _para: id, _segs: copia(S.segredos.filter(s => s.entrada === e.id).sort((a, b) => (+a.ordem || 0) - (+b.ordem || 0)))};
+  }
+  const r = rasc;
+  const quem = (x, nome) => `<div class="quem" data-quem="${nome}" ${x.visivel === "alguns" ? "" : "hidden"}>${pjs().filter(p => p.id !== r.id).map(p => `<label class="check"><input type="checkbox" value="${esc(p.id)}" ${(x.personagens || []).includes(p.id) ? "checked" : ""}> ${esc(p.titulo)}${jogadorDe(p.id) ? ` <small class="mut">(${esc(jogadorDe(p.id).nome)})</small>` : ""}</label>`).join("") || `<span class="mut">Marque algum personagem como "herói de jogador" para escolher aqui.</span>`}</div>`;
+  const visSel = (x, nome) => `<select data-vis="${nome}">${Object.entries(VIS).map(([k, v]) => `<option value="${k}" ${x.visivel === k ? "selected" : ""}>${v[0]} ${v[1]}</option>`).join("")}</select>`;
+  return `<div class="secao"><div><span class="rot">${id === "novo" ? "Novo verbete" : "Editando"}</span><h1>${esc(r.titulo || "Sem título")}</h1></div>${id !== "novo" ? `<a class="btn sec cut" href="#e/${encodeURIComponent(id)}">Ver verbete</a>` : ""}</div>
+  <form id="edForm" class="painel cut" autocomplete="off">
+    <div class="form">
+      <label class="campo"><span>Tipo</span><select name="tipo">${Object.keys(TIPOS).map(t => `<option ${r.tipo === t ? "selected" : ""}>${t}</option>`).join("")}</select></label>
+      <label class="campo"><span>Nome</span><input name="titulo" required maxlength="80" value="${esc(r.titulo)}"></label>
+      <label class="campo"><span>Subtítulo</span><input name="subtitulo" maxlength="120" value="${esc(r.subtitulo)}" placeholder="Codinome, cargo, apelido…"></label>
+      <label class="campo"><span>Etiquetas</span><input name="tags" maxlength="200" value="${esc((r.tags || []).join(", "))}" placeholder="separe por vírgula"></label>
+      <label class="campo largo"><span>Resumo (uma frase)</span><input name="resumo" maxlength="220" value="${esc(r.resumo)}"></label>
+      <label class="campo largo"><span>Texto</span><textarea name="texto" rows="9">${esc(r.texto)}</textarea><small>Deixe uma linha em branco entre parágrafos. Use **negrito**, *itálico* e [[Nome de outro verbete]] para criar um link.</small></label>
+      <div class="campo largo"><span>Imagem</span><div class="form" style="gap:10px"><input name="imagem" value="${esc(r.imagem && !r.imagem.startsWith("data:") ? r.imagem : "")}" placeholder="Cole o link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqImg" hidden></label></div>
+        <div class="prev" id="prevImg">${imgOk(r.imagem) ? `<img src="${esc(r.imagem)}" alt=""><button class="link" type="button" data-acao="tirarImg">Tirar imagem</button>` : ""}</div></div>
+      <label class="campo"><span>Quando (linha do tempo)</span><input name="quando" maxlength="60" value="${esc(r.quando)}" placeholder="Ex.: Ano 2, 1987, Sessão 5"><small>Deixe vazio para não aparecer na linha do tempo.</small></label>
+      <label class="campo"><span>Ordem na linha do tempo</span><input name="ordem" type="number" step="any" value="${r.ordem ?? ""}" placeholder="Ex.: 1987"><small>Um número. Os menores vêm primeiro.</small></label>
+      <label class="check largo" data-so="Personagem" ${r.tipo === "Personagem" ? "" : "hidden"}><input type="checkbox" name="pj" ${r.pj ? "checked" : ""}> Herói de jogador (aparece na lista para ligar a um jogador)</label>
+      <div class="campo largo"><span>Quem pode ver este verbete</span>${visSel(r, "entrada")}${quem(r, "entrada")}<small>O jogador sempre vê o verbete do próprio herói, a menos que esteja como "Só o mestre".</small></div>
+    </div>
+    <h2 style="font-size:34px;margin:30px 0 4px">Segredos e revelações</h2>
+    <p class="mut" style="margin:0">Partes deste verbete que só alguns personagens sabem. Cada uma tem a sua própria lista de quem sabe.</p>
+    <div id="segs">${r._segs.map((s, i) => `<div class="segEd" data-i="${i}"><div class="form">
+      <label class="campo"><span>Título do segredo</span><input data-s="titulo" maxlength="120" value="${esc(s.titulo)}"></label>
+      <div class="campo"><span>Quem sabe</span>${visSel(s, "s" + i)}</div>
+      <div class="largo">${quem(s, "s" + i)}</div>
+      <label class="campo largo"><span>O que eles sabem</span><textarea data-s="texto" rows="4">${esc(s.texto)}</textarea></label></div>
+      <div class="acoes" style="margin-top:10px"><button class="btn perigo peq cut" type="button" data-acao="tirarSeg" data-i="${i}">Apagar segredo</button></div></div>`).join("")}</div>
+    <div class="acoes"><button class="btn sec cut" type="button" data-acao="novoSeg">+ Adicionar segredo</button></div>
+    <div class="acoes" style="border-top:1px solid var(--line);padding-top:20px;margin-top:28px">
+      <button class="btn cut" type="submit" id="btSalvar">Salvar</button><a class="btn sec cut" href="${id === "novo" ? "#wiki" : "#e/" + encodeURIComponent(id)}" data-acao="cancelar">Cancelar</a>
+      ${id !== "novo" ? `<button class="btn perigo cut" type="button" data-acao="apagar" style="margin-left:auto">Apagar verbete</button>` : ""}</div>
+  </form>`;
+};
+
+// lê o formulário de volta para o rascunho
+const lerEditor = () => {
+  const f = $("edForm"); if (!f || !rasc) return;
+  const r = rasc, v = n => f.elements[n].value;
+  Object.assign(r, {tipo: v("tipo"), titulo: v("titulo").trim(), subtitulo: v("subtitulo").trim(), resumo: v("resumo").trim(), texto: v("texto"), quando: v("quando").trim(),
+    ordem: v("ordem") === "" ? null : Number(v("ordem")), pj: v("tipo") === "Personagem" && f.elements.pj.checked,
+    tags: v("tags").split(",").map(t => t.trim()).filter(Boolean)});
+  const link = v("imagem").trim();
+  if (link) r.imagem = link; else if (!String(r.imagem).startsWith("data:")) r.imagem = "";
+  const marcados = nome => [...f.querySelectorAll(`[data-quem="${nome}"] input:checked`)].map(i => i.value);
+  r.visivel = f.querySelector('[data-vis="entrada"]').value; r.personagens = r.visivel === "alguns" ? marcados("entrada") : [];
+  r._segs.forEach((s, i) => {
+    const box = f.querySelector(`.segEd[data-i="${i}"]`);
+    s.titulo = box.querySelector('[data-s="titulo"]').value.trim(); s.texto = box.querySelector('[data-s="texto"]').value;
+    s.visivel = box.querySelector(`[data-vis="s${i}"]`).value; s.personagens = s.visivel === "alguns" ? marcados("s" + i) : [];
+  });
+};
+
+const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
+const limpaSegredo = s => ({entrada: s.entrada, titulo: s.titulo || "", texto: s.texto || "", visivel: s.visivel, personagens: s.personagens || [], leitores: leitoresDe(s, false), ordem: s.ordem ?? 0});
+
+const salvarEditor = async () => {
+  lerEditor();
+  const r = rasc;
+  if (!r.titulo) { toast("Dê um nome para o verbete.", true); return; }
+  if (S.entradas.some(e => e.id !== r.id && norm(e.titulo) === norm(r.titulo))) { toast("Já existe um verbete com esse nome.", true); return; }
+  const novo = !r.id; if (novo) r.id = api.novoId();
+  const antes = S.entradas.find(e => e.id === r.id);
+  const nome = antes && antes.titulo !== r.titulo ? [antes.titulo, r.titulo] : null;
+  const ops = [], dados = limpaEntrada(r);
+  if (JSON.stringify(dados).length > 950000) { toast("A imagem ficou grande demais. Tente uma menor.", true); if (novo) r.id = ""; return; }
+  ops.push({col: "portal_entradas", id: r.id, dados});
+  const ficam = new Set();
+  r._segs.forEach((s, i) => { if (!s.titulo && !String(s.texto).trim()) return; if (!s.id) s.id = api.novoId(); s.entrada = r.id; s.ordem = i; ficam.add(s.id); ops.push({col: "portal_segredos", id: s.id, dados: limpaSegredo(s)}); });
+  S.segredos.filter(s => s.entrada === r.id && !ficam.has(s.id)).forEach(s => ops.push({col: "portal_segredos", id: s.id, apagar: true}));
+  // ligar/desligar "herói de jogador" muda quem lê outros verbetes também
+  const bt = $("btSalvar"); bt.disabled = true;
+  try {
+    await api.lote(ops);
+    ops.forEach(o => aplicarLocal(o));
+    if (nome) await renomearLinks(nome[0], nome[1]);
+    rasc = null; sujo = false;
+    toast(novo ? "Verbete criado." : "Salvo.");
+    location.hash = "#e/" + encodeURIComponent(r.id);
+  } catch (err) { console.error(err); if (novo) r.id = ""; toast("Não consegui salvar. " + (err.code === "permission-denied" ? "Confira as regras do Firebase (veja o LEIA-ME)." : err.message), true); bt.disabled = false; }
+};
+const aplicarLocal = o => {
+  const l = o.col === "portal_entradas" ? S.entradas : S.segredos, i = l.findIndex(x => x.id === o.id);
+  if (o.apagar) { if (i >= 0) l.splice(i, 1); } else if (i >= 0) l[i] = {id: o.id, ...o.dados}; else l.push({id: o.id, ...o.dados});
+};
+// quando um verbete muda de nome, os [[links]] para ele acompanham
+const renomearLinks = async (velho, novo) => {
+  const n = norm(velho), troca = s => String(s || "").replace(/\[\[([^\]|]+?)(\|[^\]]+?)?\]\]/g, (m, a, r) => norm(a) === n ? `[[${novo}${r || ""}]]` : m);
+  const ops = [];
+  S.entradas.forEach(e => { const t = troca(e.texto); if (t !== e.texto) ops.push({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, texto: t})}); });
+  S.segredos.forEach(s => { const t = troca(s.texto); if (t !== s.texto) ops.push({col: "portal_segredos", id: s.id, dados: limpaSegredo({...s, texto: t})}); });
+  if (ops.length) { await api.lote(ops); ops.forEach(aplicarLocal); }
+};
+// recalcula quem lê o quê depois de mudar jogadores
+const recalcularLeitores = async () => {
+  const ops = [];
+  S.entradas.forEach(e => { const l = leitoresDe(e, true); if (JSON.stringify(l) !== JSON.stringify(e.leitores || [])) ops.push({col: "portal_entradas", id: e.id, dados: limpaEntrada(e)}); });
+  S.segredos.forEach(s => { const l = leitoresDe(s, false); if (JSON.stringify(l) !== JSON.stringify(s.leitores || [])) ops.push({col: "portal_segredos", id: s.id, dados: limpaSegredo(s)}); });
+  if (ops.length) { await api.lote(ops); ops.forEach(aplicarLocal); }
+};
+
+// ---------- mundo (mestre) ----------
+paginas.mundo = () => {
+  if (!ehMestre()) return paginas.inicio();
+  const m = S.mundo || {};
+  return `<div class="secao"><div><span class="rot">Configuração</span><h1>Editar o mundo</h1><p>O nome e a apresentação que aparecem na entrada do portal. Isso é público.</p></div></div>
+  <form id="mundoForm" class="painel cut"><div class="form">
+    <label class="campo"><span>Nome do universo</span><input name="nome" maxlength="60" value="${esc(m.nome || "")}" required></label>
+    <label class="campo"><span>Subtítulo</span><input name="subtitulo" maxlength="140" value="${esc(m.subtitulo || "")}"></label>
+    <label class="campo largo"><span>Introdução</span><textarea name="intro" rows="6">${esc(m.intro || "")}</textarea><small>Pode usar [[links]] para verbetes públicos.</small></label>
+    <div class="campo largo"><span>Imagem de capa</span><div class="form" style="gap:10px"><input name="capa" value="${esc(m.capa && !m.capa.startsWith("data:") ? m.capa : "")}" placeholder="Link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqCapa" hidden></label></div>
+      <div class="prev" id="prevCapa">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="" style="width:200px">` : ""}</div></div>
+  </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>`;
+};
+let capaNova = null;
+
+// ---------- jogadores (mestre) ----------
+paginas.jogadores = () => {
+  if (!ehMestre()) return paginas.inicio();
+  const pend = S.jogadores.filter(j => !j.aprovado), ok = S.jogadores.filter(j => j.aprovado);
+  const linha = j => `<div class="jog" data-uid="${esc(j.id)}">${imgOk(j.foto) ? `<img src="${esc(j.foto)}" alt="" referrerpolicy="no-referrer">` : `<span class="av">${esc(iniciais(j.nome))}</span>`}
+    <div><b>${esc(j.nome)}</b><br><small class="mut">${esc(j.email)}</small></div>
+    <select data-acao="ligar" aria-label="Herói de ${esc(j.nome)}"><option value="">Sem herói</option>${pjs().map(p => `<option value="${esc(p.id)}" ${j.personagem === p.id ? "selected" : ""}>${esc(p.titulo)}</option>`).join("")}</select>
+    <div class="bts">${j.aprovado ? "" : `<button class="btn peq cut" data-acao="aprovar">Liberar</button>`}<button class="btn perigo peq cut" data-acao="remover">${j.aprovado ? "Tirar acesso" : "Recusar"}</button></div></div>`;
+  return `<div class="secao"><div><span class="rot">Mesa</span><h1>Jogadores</h1><p>Mande o link <b>ojarlos.github.io/rpg</b> para a galera. Eles entram com Google, pedem acesso e aparecem aqui.</p></div></div>
+  ${!pjs().length ? `<div class="aviso">Para ligar um jogador a um herói, crie o personagem e marque "Herói de jogador" nele.</div>` : ""}
+  <h2 style="font-size:34px;margin:10px 0 12px">Pedidos de acesso</h2>${pend.length ? pend.map(linha).join("") : `<p class="mut">Nenhum pedido novo.</p>`}
+  <h2 style="font-size:34px;margin:30px 0 12px">Na mesa</h2>${ok.length ? ok.map(linha).join("") : `<p class="mut">Ninguém liberado ainda.</p>`}`;
+};
+
+// ---------- porta de entrada do jogador ----------
+paginas.pedir = () => `<div class="porta"><span class="rot">Primeira vez aqui</span><h1>Pedir acesso</h1>
+  <p>Você entrou como <b>${esc(S.usuario.email)}</b>. Diga como o mestre te conhece e ele libera os arquivos do seu herói.</p>
+  <form id="pedirForm" class="painel cut" style="text-align:left"><label class="campo"><span>Seu nome ou apelido</span><input name="nome" maxlength="60" required value="${esc(S.usuario.nome)}"></label>
+  <div class="acoes"><button class="btn cut" type="submit">Pedir acesso ao mestre</button><button class="link" type="button" data-acao="sair">Sair</button></div></form></div>`;
+
+// ===================================================================
+//  NAVEGAÇÃO
+// ===================================================================
+let sujo = false, voltando = false;
+const ir = () => {
+  const [rota, resto = ""] = location.hash.slice(1).split("/");
+  const [arg, qs = ""] = decodeURIComponent(resto).split("?");
+  if (rota !== "editar") rasc = null;
+  if (rota !== "mundo") capaNova = null;
+  let p = paginas[rota] ? rota : "inicio";
+  if (S.papel === "pendente" && !S.cadastro) p = "pedir";
+  const links = [["inicio", "Início"], ["wiki", "Wiki"], ["linha", "Linha do tempo"], ["personagens", "Personagens"]];
+  if (ehMestre()) links.push(["jogadores", "Jogadores" + (S.jogadores.some(j => !j.aprovado) ? " •" : "")], ["mundo", "Mundo"]);
+  $("nav").innerHTML = links.map(([k, t]) => `<a href="#${k}" ${k === p || (p === "e" && k === "wiki") ? 'aria-current="page"' : ""}>${t}</a>`).join("");
+  $("app").innerHTML = S.erro ? `<div class="aviso erro">${esc(S.erro)}</div>` + paginas[p](arg, new URLSearchParams(qs)) : paginas[p](arg, new URLSearchParams(qs));
+  if (p === "wiki") desenharWiki();
+  $("nomeMundo").textContent = S.mundo?.nome || "Meu universo";
+  document.title = (S.mundo?.nome || "Portal do Mestre") + " | oJarlos";
+  if (!ir.mesma) scrollTo(0, 0);
+  ir.mesma = false;
+};
+addEventListener("hashchange", () => {
+  if (voltando) { voltando = false; return; }
+  if (sujo && !confirm("Você tem mudanças não salvas neste verbete. Sair mesmo assim?")) { voltando = true; history.back(); return; }
+  sujo = false; ir();
+});
+addEventListener("beforeunload", e => { if (sujo) e.preventDefault(); });
+
+const desenharConta = () => {
+  const u = S.usuario;
+  let h = "";
+  if (ehMestre()) h += `<label class="vercomo">Ver como<select id="verComo"><option value="">Mestre (tudo)</option><option value="visitante" ${S.verComo === "visitante" ? "selected" : ""}>Visitante</option>${pjs().map(p => `<option value="${esc(p.id)}" ${S.verComo === p.id ? "selected" : ""}>${esc(p.titulo)}</option>`).join("")}</select></label>`;
+  h += u ? `${imgOk(u.foto) ? `<img src="${esc(u.foto)}" alt="" referrerpolicy="no-referrer">` : ""}<button class="link" data-acao="sair">Sair</button>` : `<button class="btn peq cut" data-acao="entrar">Entrar</button>`;
+  $("conta").innerHTML = h;
+  const f = $("faixa");
+  f.hidden = !(ehMestre() && S.verComo);
+  if (S.verComo) f.textContent = S.verComo === "visitante" ? "Você está vendo o portal como um visitante sem login." : `Você está vendo o portal como ${S.entradas.find(e => e.id === S.verComo)?.titulo || "esse herói"}${jogadorDe(S.verComo) ? " (" + jogadorDe(S.verComo).nome + ")" : ""} vê. Segredos dos outros ficam escondidos.`;
+};
+
+// ===================================================================
+//  EVENTOS
+// ===================================================================
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-acao]"); if (!b) return;
+  const a = b.dataset.acao;
+  if (a === "entrar") { try { await api.entrar(); await carregar(); } catch (err) { if (err.code !== "auth/popup-closed-by-user") toast("Não deu para entrar: " + err.message, true); } }
+  if (a === "sair") { await api.sair(); S.verComo = ""; await carregar(); }
+  if (a === "cancelar") { sujo = false; }
+  if (a === "novoSeg") { lerEditor(); rasc._segs.push({titulo: "", texto: "", visivel: "alguns", personagens: []}); sujo = true; ir.mesma = true; ir(); $("segs").lastElementChild?.querySelector("input")?.focus(); }
+  if (a === "tirarSeg") { lerEditor(); rasc._segs.splice(+b.dataset.i, 1); sujo = true; ir.mesma = true; ir(); }
+  if (a === "tirarImg") { lerEditor(); rasc.imagem = ""; $("edForm").elements.imagem.value = ""; $("prevImg").innerHTML = ""; sujo = true; }
+  if (a === "apagar") {
+    if (!confirm(`Apagar "${rasc.titulo}" e todos os segredos dele? Isso não tem volta.`)) return;
+    const ops = [{col: "portal_entradas", id: rasc.id, apagar: true}, ...S.segredos.filter(s => s.entrada === rasc.id).map(s => ({col: "portal_segredos", id: s.id, apagar: true}))];
+    try { await api.lote(ops); ops.forEach(aplicarLocal); sujo = false; rasc = null; toast("Verbete apagado."); location.hash = "#wiki"; } catch (err) { toast("Não consegui apagar: " + err.message, true); }
+  }
+  if (a === "aprovar" || a === "remover") {
+    const uid = b.closest("[data-uid]").dataset.uid, j = S.jogadores.find(x => x.id === uid);
+    if (a === "remover" && !confirm(`${j.aprovado ? "Tirar o acesso de" : "Recusar o pedido de"} ${j.nome}?`)) return;
+    try {
+      if (a === "aprovar") { j.aprovado = true; const {id, ...d} = j; await api.lote([{col: "portal_jogadores", id, dados: d}]); }
+      else { await api.lote([{col: "portal_jogadores", id: uid, apagar: true}]); S.jogadores = S.jogadores.filter(x => x.id !== uid); }
+      await recalcularLeitores(); toast(a === "aprovar" ? `${j.nome} liberado.` : "Feito."); ir.mesma = true; ir();
+    } catch (err) { toast("Não consegui salvar: " + err.message, true); }
+  }
+});
+document.addEventListener("click", e => {
+  const chip = e.target.closest(".chip[data-tipo]");
+  if (chip) { filtroTipo = chip.dataset.tipo; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip)); desenharWiki(); }
+});
+document.addEventListener("input", e => {
+  if (e.target.id === "busca") { busca = e.target.value; desenharWiki(); }
+  if (e.target.closest("#edForm")) sujo = true;
+});
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if (t.id === "verComo") { S.verComo = t.value; desenharConta(); ir.mesma = true; ir(); }
+  if (t.dataset.vis) { const q = t.closest("form").querySelector(`[data-quem="${t.dataset.vis}"]`); if (q) q.hidden = t.value !== "alguns"; }
+  if (t.name === "tipo" && t.closest("#edForm")) t.form.querySelector('[data-so="Personagem"]').hidden = t.value !== "Personagem";
+  if (t.dataset.acao === "ligar") {
+    const uid = t.closest("[data-uid]").dataset.uid, j = S.jogadores.find(x => x.id === uid);
+    j.personagem = t.value; const {id, ...d} = j;
+    try { await api.lote([{col: "portal_jogadores", id, dados: d}]); await recalcularLeitores(); toast(t.value ? `${j.nome} agora joga com ${S.entradas.find(x => x.id === t.value)?.titulo}.` : "Herói desligado."); }
+    catch (err) { toast("Não consegui salvar: " + err.message, true); }
+  }
+  if (t.id === "arqImg" || t.id === "arqCapa") {
+    const f = t.files[0]; if (!f) return;
+    try {
+      const u = await encolher(f, t.id === "arqCapa" ? 1600 : 900);
+      if (t.id === "arqImg") { lerEditor(); rasc.imagem = u; $("edForm").elements.imagem.value = ""; $("prevImg").innerHTML = `<img src="${u}" alt=""><button class="link" type="button" data-acao="tirarImg">Tirar imagem</button>`; sujo = true; }
+      else { capaNova = u; $("mundoForm").elements.capa.value = ""; $("prevCapa").innerHTML = `<img src="${u}" alt="" style="width:200px">`; }
+    } catch (err) { toast("Não consegui ler essa imagem.", true); }
+  }
+});
+document.addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target;
+  if (f.id === "edForm") return salvarEditor();
+  if (f.id === "mundoForm") {
+    const link = f.elements.capa.value.trim();
+    const m = {nome: f.elements.nome.value.trim(), subtitulo: f.elements.subtitulo.value.trim(), intro: f.elements.intro.value, capa: capaNova || link || (link === "" && S.mundo?.capa?.startsWith("data:") ? S.mundo.capa : "")};
+    try { await api.salvarMundo(m); S.mundo = m; capaNova = null; toast("Mundo salvo."); location.hash = "#inicio"; } catch (err) { toast("Não consegui salvar: " + err.message, true); }
+  }
+  if (f.id === "pedirForm") {
+    const nome = f.elements.nome.value.trim(); if (!nome) return;
+    const d = {nome, email: S.usuario.email, foto: String(S.usuario.foto || "").slice(0, 500), aprovado: false, personagem: "", t: Date.now()};
+    try { await api.pedirAcesso(S.usuario.uid, d); S.cadastro = {id: S.usuario.uid, ...d}; toast("Pedido enviado ao mestre."); location.hash = "#inicio"; ir(); } catch (err) { toast("Não consegui enviar: " + err.message, true); }
+  }
+});
+
+// reduz a imagem antes de guardar (o Firebase aceita até 1 MB por verbete)
+const encolher = (file, max) => new Promise((ok, falha) => {
+  const i = new Image();
+  i.onload = () => {
+    const k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement("canvas");
+    c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
+    c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
+    let u = c.toDataURL("image/webp", .8); if (!u.startsWith("data:image/webp")) u = c.toDataURL("image/jpeg", .82);
+    URL.revokeObjectURL(i.src); ok(u);
+  };
+  i.onerror = falha; i.src = URL.createObjectURL(file);
+});
+
+// ===================================================================
+//  INÍCIO
+// ===================================================================
+const carregar = async () => {
+  S.erro = "";
+  S.usuario = await api.usuario();
+  S.papel = "visitante"; S.cadastro = null; S.jogadores = [];
+  if (S.usuario) {
+    if (await api.souMestre()) { S.papel = "mestre"; S.jogadores = await api.jogadores(); }
+    else {
+      S.cadastro = await api.meuCadastro(S.usuario.uid).catch(() => null);
+      S.papel = S.cadastro?.aprovado ? "jogador" : "pendente";
+    }
+  }
+  try {
+    S.mundo = await api.mundo().catch(() => null);
+    const t = await api.tudo(S.papel === "pendente" ? "visitante" : S.papel, S.usuario?.uid);
+    S.entradas = t.entradas; S.segredos = t.segredos;
+  } catch (err) { console.error(err); S.entradas = []; S.segredos = []; S.erro = "Não consegui abrir os arquivos. Se você é o mestre, confira se colou as regras novas do Firebase (veja o LEIA-ME)."; }
+  desenharConta(); ir();
+};
+
+const barraTeste = () => {
+  const d = document.createElement("div"); d.className = "teste";
+  const opts = () => [["mestre", "Mestre"], ...api.jogadoresTeste().map(j => [j.id, `Jogador: ${j.nome}${j.aprovado ? "" : " (pendente)"}`]), ["visitante", "Visitante"]];
+  d.innerHTML = `<b>Modo de teste</b> ver como <select>${opts().map(([v, t]) => `<option value="${v}" ${api.papelTeste === v ? "selected" : ""}>${esc(t)}</option>`).join("")}</select>`;
+  d.querySelector("select").onchange = async ev => { api.papelTeste = ev.target.value; S.verComo = ""; await carregar(); };
+  document.body.append(d);
+};
+
+(async () => {
+  try { api = TESTE ? local() : await firebase(); }
+  catch (err) { console.error(err); $("app").innerHTML = `<div class="aviso erro">Não consegui conectar ao Firebase. Tente recarregar a página.</div>`; return; }
+  if (api.teste) {
+    barraTeste();
+    // calcula os leitores do exemplo uma vez, como o mestre faria ao salvar
+    const salvo = api.papelTeste; api.papelTeste = "mestre"; await carregar(); await recalcularLeitores(); api.papelTeste = salvo;
+  }
+  await carregar();
+})();
+}
+</script>
+</body>
+</html>
