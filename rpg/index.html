@@ -252,8 +252,8 @@ footer a{color:#c3cce0}footer a:hover{color:#fff}
    =================================================================== */
 @font-face{font-family:'Bangers';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/bangers-400-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Bangers';font-style:normal;font-weight:400;font-display:swap;src:url(../fontes/bangers-400-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-:root{color-scheme:light;--bg:#aee0fa;--ink:#0f2444;--soft:#43638f;--texto:#1c3458;--azul:#1b74d0;--papel:#fff;--papel2:#eef8ff;--campo:#fff;--tinta:#0a0f1c;--gold:#ffe11a;--red:#e3262f;--blue:#1b74d0;--line:#1b74d0;--panel:#fff;--wl:#0f5fb8;--ponto:rgba(255,255,255,.55);--fresta:rgba(255,255,255,.7);--hq:"Bangers","Bebas Neue",Impact,sans-serif}
-:root[data-tema=escuro]{color-scheme:dark;--bg:#071936;--ink:#f1f6ff;--soft:#9ab6dc;--texto:#dfe9fb;--azul:#4cb2ff;--papel:#0f2853;--papel2:#0b2148;--campo:#081a3a;--tinta:#000;--line:#4cb2ff;--panel:#0f2853;--wl:#ffe11a;--ponto:rgba(76,178,255,.12);--fresta:rgba(76,178,255,.18)}
+:root{color-scheme:light;--bg:#aee0fa;--ink:#0f2444;--soft:#2f4d78;--azulT:#0b4f9c;--texto:#1c3458;--azul:#1b74d0;--papel:#fff;--papel2:#eef8ff;--campo:#fff;--tinta:#0a0f1c;--gold:#ffe11a;--red:#e3262f;--blue:#1b74d0;--line:#1b74d0;--panel:#fff;--wl:#0b4f9c;--ponto:rgba(255,255,255,.55);--fresta:rgba(255,255,255,.7);--hq:"Bangers","Bebas Neue",Impact,sans-serif}
+:root[data-tema=escuro]{color-scheme:dark;--bg:#071936;--ink:#f1f6ff;--soft:#a9c2e4;--azulT:#7cc8ff;--texto:#dfe9fb;--azul:#4cb2ff;--papel:#0f2853;--papel2:#0b2148;--campo:#081a3a;--tinta:#000;--line:#4cb2ff;--panel:#0f2853;--wl:#ffe11a;--ponto:rgba(76,178,255,.12);--fresta:rgba(76,178,255,.18)}
 html,body{background:var(--bg)}
 body{color:var(--ink);background:
   linear-gradient(103deg,transparent 0 31%,var(--fresta) 31% 31.5%,transparent 31.5% 100%),
@@ -345,7 +345,7 @@ input:focus,textarea:focus,select:focus{border-color:var(--tinta)}
   radial-gradient(circle,color-mix(in srgb,var(--azul) 25%,transparent) 1.4px,transparent 1.8px) 0 0/10px 10px,var(--papel2)}
 .capa img{opacity:1}
 .capa::after{background:linear-gradient(180deg,transparent 35%,color-mix(in srgb,var(--papel) 92%,transparent))}
-.capa:not(:has(img))::after{display:none}
+.capa:not(:has(>img))::after{display:none}
 .capa h1{font-size:clamp(64px,10vw,130px);-webkit-text-stroke:3px var(--tinta);text-shadow:6px 6px 0 var(--tinta);transform:rotate(-3deg);transform-origin:left bottom}
 .capa .rot{display:inline-block;background:var(--papel);color:var(--ink);border:2px solid var(--azul);box-shadow:3px 3px 0 var(--tinta);padding:4px 12px;margin-bottom:14px;transform:rotate(-2deg)}
 .capa p{font-weight:700;font-size:19px}
@@ -401,6 +401,17 @@ footer a:hover{color:var(--ink)}
 .holo .ficha h2{font-size:40px;margin:4px 0 0;transform:none}
 .holo .tipo{color:#eef2fb}
 @media (max-width:700px){.capa{min-height:280px}.capa h1{-webkit-text-stroke:2px var(--tinta);text-shadow:4px 4px 0 var(--tinta)}.painel,.card,.evento,.jog,.capa,.ent .foto,.segredo{box-shadow:4px 4px 0 var(--tinta)}.painel h2{font-size:36px;margin-top:-52px}}
+/* textos azuis com contraste certo nos dois temas (bordas continuam no --azul) */
+.rot,.campo span,nav a,.link,header .link,.vercomo,.marca small,.chip,.tag,.card .sub,.ent .sub,footer a,.mini .m,.jog img,.jog .av,.lados .rot,.ent .rot{color:var(--azulT)}
+.chip[aria-pressed=true]{color:#000}
+nav a[aria-current=page]{color:#000}
+.btn.sec{background:#1b74d0;color:#fff}
+.heroi .m{color:#1b74d0}
+.holo .rot,.holo .link,.holo .voltar,.holo .mini .m{color:#7ff6ff}.holo .mini .m{background:#071420;border-color:rgba(62,240,255,.3)}.holo .chip{color:#bff8ff}.holo .chip[aria-pressed=true]{color:#fff}
+.logoH{transform:rotate(-2deg);transform-origin:left bottom;margin:0}
+.capa .logoH img{position:static;inset:auto;height:auto;opacity:1;object-fit:contain;display:block;width:auto;max-width:min(620px,100%);max-height:230px;filter:drop-shadow(5px 5px 0 var(--tinta))}
+.logoTopo{display:block;height:40px;width:auto;max-width:220px;filter:drop-shadow(2px 2px 0 var(--tinta))}
+.prev .logoPrev{width:auto;height:90px;max-width:260px;object-fit:contain;background:repeating-conic-gradient(#d6e4f5 0 25%,#fff 0 50%) 0 0/16px 16px;padding:6px}
 </style>
 </head>
 <body>
@@ -636,7 +647,7 @@ paginas.inicio = () => {
   if (S.papel === "pendente") porta = `<div class="aviso">Seu pedido de acesso foi enviado. Assim que o mestre liberar e ligar você ao seu herói, os arquivos dele aparecem aqui.</div>`;
   if (S.papel === "jogador" && !meuHeroi()) porta = `<div class="aviso">Você já tem acesso. Falta o mestre ligar você ao seu herói.</div>`;
   return `${porta}
-  <section class="capa cut">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="">` : ""}<div class="txt"><span class="rot">Campanha de supers</span><h1>${esc(m.nome || "Meu universo")}</h1>${m.subtitulo ? `<p>${esc(m.subtitulo)}</p>` : ""}</div></section>
+  <section class="capa cut">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="">` : ""}<div class="txt"><span class="rot">Campanha de supers</span>${imgOk(m.logo) ? `<h1 class="logoH"><img src="${esc(m.logo)}" alt="${esc(m.nome || "Meu universo")}"></h1>` : `<h1>${esc(m.nome || "Meu universo")}</h1>`}${m.subtitulo ? `<p>${esc(m.subtitulo)}</p>` : ""}</div></section>
   ${m.intro ? `<div class="intro texto">${texto(m.intro)}</div>` : mostraMestre() ? `<p class="intro mut">Dê um nome e uma introdução para o seu universo em <a href="#mundo" style="color:var(--wl);font-weight:700">Editar o mundo</a>.</p>` : ""}
   ${h ? `<div style="margin-top:30px"><a class="heroi cut" href="#e/${encodeURIComponent(h.id)}"><span class="m">${imgOk(h.imagem) ? `<img src="${esc(h.imagem)}" alt="">` : esc(iniciais(h.titulo))}</span><span><span class="rot">Seu herói</span><h2>${esc(h.titulo)}</h2><span class="mut">${esc(h.subtitulo || "")}</span><br><span>${segredos().length ? `Você conhece ${segredos().length} ${segredos().length === 1 ? "segredo" : "segredos"} deste universo.` : "Abra a ficha do seu herói."}</span></span></a></div>` : ""}
   <div class="blocos">
@@ -1044,11 +1055,14 @@ paginas.mundo = () => {
     <label class="campo largo"><span>Introdução</span><textarea name="intro" rows="6">${esc(m.intro || "")}</textarea><small>Pode usar [[links]] para verbetes públicos.</small></label>
     <div class="campo largo"><span>Imagem de capa</span><div class="form" style="gap:10px"><input name="capa" value="${esc(m.capa && !m.capa.startsWith("data:") ? m.capa : "")}" placeholder="Link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqCapa" hidden></label></div>
       <div class="prev" id="prevCapa">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="" style="width:200px"><button class="link" type="button" data-acao="tirarCapa">Tirar capa</button>` : ""}</div></div>
+    <div class="campo largo"><span>Logo do mundo</span><div class="form" style="gap:10px"><input name="logo" value="${esc(m.logo && !m.logo.startsWith("data:") ? m.logo : "")}" placeholder="Link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqLogo" hidden></label></div>
+      <small>Aparece no lugar do nome, na capa e no topo. Use PNG com fundo transparente. O nome continua valendo para buscas e para quem usa leitor de tela.</small>
+      <div class="prev" id="prevLogo">${imgOk(m.logo) ? `<img class="logoPrev" src="${esc(m.logo)}" alt=""><button class="link" type="button" data-acao="tirarLogo">Tirar logo</button>` : ""}</div></div>
   </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>
   ${(() => { const l = S.entradas.filter(e => !imgOk(e.imagem) && e.arte); return l.length ? `<div class="painel cut" style="margin-top:24px"><h2>Artes que faltam</h2><p class="mut" style="margin:0 0 12px">${l.length} verbetes ainda sem imagem. Estes são os prompts para gerar cada uma. Depois é só abrir o verbete e enviar a imagem.</p><textarea id="promptsArte" rows="8" readonly>${esc(l.map(e => prompt(e)).join("\n\n"))}</textarea><div class="acoes"><button class="btn sec cut" type="button" data-acao="copiar" data-de="promptsArte">Copiar todos</button></div></div>` : ""; })()}
   ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar">Importar universo de Invencível</button><button class="btn sec cut" type="button" data-acao="nomesOficiais">Usar nomes oficiais da dublagem</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">Já importou antes? O segundo botão troca os nomes em inglês (Teen Team, Guardiões do Globo...) pelos da dublagem brasileira em todos os verbetes e segredos.</p></div>` : ""}`;
 };
-let capaNova = null;
+let capaNova = null, logoNova = null;
 
 // ---------- jogadores (mestre) ----------
 paginas.jogadores = () => {
@@ -1078,7 +1092,7 @@ const ir = () => {
   const [rota, resto = ""] = location.hash.slice(1).split("/");
   const [arg, qs = ""] = decodeURIComponent(resto).split("?");
   if (rota !== "editar") rasc = null;
-  if (rota !== "mundo") capaNova = null;
+  if (rota !== "mundo") capaNova = logoNova = null;
   let p = paginas[rota] ? rota : "inicio";
   if (S.papel === "pendente" && !S.cadastro) p = "pedir";
   const links = [["inicio", "Início"], ["wiki", "Wiki"], ["linha", "Linha do tempo"], ["personagens", "Personagens"], ["mapa", "Mapa"]];
@@ -1087,7 +1101,7 @@ const ir = () => {
   $("app").innerHTML = S.erro ? `<div class="aviso erro">${esc(S.erro)}</div>` + paginas[p](arg, new URLSearchParams(qs)) : paginas[p](arg, new URLSearchParams(qs));
   if (p === "wiki") desenharWiki();
   if (p === "mapa") montarMapa();
-  $("nomeMundo").textContent = S.mundo?.nome || "Meu universo";
+  $("nomeMundo").innerHTML = imgOk(S.mundo?.logo) ? `<img class="logoTopo" src="${esc(S.mundo.logo)}" alt="${esc(S.mundo?.nome || "Meu universo")}">` : esc(S.mundo?.nome || "Meu universo");
   document.title = (S.mundo?.nome || "Portal do Mestre") + " | oJarlos";
   if (!ir.mesma) scrollTo(0, 0);
   ir.mesma = false;
@@ -1136,6 +1150,7 @@ document.addEventListener("click", async e => {
   if (a === "cancelar") { sujo = false; }
   if (a === "novoSeg") { lerEditor(); rasc._segs.push({titulo: "", texto: "", visivel: "alguns", personagens: []}); sujo = true; ir.mesma = true; ir(); $("segs").lastElementChild?.querySelector("input")?.focus(); }
   if (a === "tirarSeg") { lerEditor(); rasc._segs.splice(+b.dataset.i, 1); sujo = true; ir.mesma = true; ir(); }
+  if (a === "tirarLogo") { logoNova = ""; $("mundoForm").elements.logo.value = ""; $("prevLogo").innerHTML = ""; }
   if (a === "tirarCapa") { capaNova = ""; $("mundoForm").elements.capa.value = ""; $("prevCapa").innerHTML = ""; }
   if (a === "tirarImg") { lerEditor(); rasc.imagem = ""; $("edForm").elements.imagem.value = ""; $("prevImg").innerHTML = ""; sujo = true; }
   if (a === "apagar") {
@@ -1228,6 +1243,11 @@ document.addEventListener("change", async e => {
       await api.lote([o]); aplicarLocal(o); toast("Imagem salva. Se quiser, coloque o crédito em Editar."); ir.mesma = true; ir();
     } catch (err) { toast("Não consegui salvar a imagem: " + (err.message || "arquivo inválido"), true); }
   }
+  if (t.id === "arqLogo") {
+    const f = t.files[0]; if (!f) return;
+    try { logoNova = await encolher(f, 900, true); $("mundoForm").elements.logo.value = ""; $("prevLogo").innerHTML = `<img class="logoPrev" src="${logoNova}" alt=""><button class="link" type="button" data-acao="tirarLogo">Tirar logo</button>`; }
+    catch (err) { toast("Não consegui ler essa imagem.", true); }
+  }
   if (t.id === "arqImg" || t.id === "arqCapa") {
     const f = t.files[0]; if (!f) return;
     try {
@@ -1244,7 +1264,9 @@ document.addEventListener("submit", async e => {
   if (f.id === "mundoForm") {
     const link = f.elements.capa.value.trim();
     const m = {nome: f.elements.nome.value.trim(), subtitulo: f.elements.subtitulo.value.trim(), intro: f.elements.intro.value, capa: capaNova === "" ? link : capaNova || link || (link === "" && S.mundo?.capa?.startsWith("data:") ? S.mundo.capa : "")};
-    try { await api.salvarMundo(m); S.mundo = m; capaNova = null; toast("Mundo salvo."); location.hash = "#inicio"; } catch (err) { toast("Não consegui salvar: " + err.message, true); }
+    const linkLogo = f.elements.logo.value.trim();
+    m.logo = logoNova === "" ? linkLogo : logoNova || linkLogo || (linkLogo === "" && S.mundo?.logo?.startsWith("data:") ? S.mundo.logo : "");
+    try { await api.salvarMundo(m); S.mundo = m; capaNova = logoNova = null; toast("Mundo salvo."); location.hash = "#inicio"; } catch (err) { toast("Não consegui salvar: " + err.message, true); }
   }
   if (f.id === "pedirForm") {
     const nome = f.elements.nome.value.trim(); if (!nome) return;
@@ -1254,13 +1276,13 @@ document.addEventListener("submit", async e => {
 });
 
 // reduz a imagem antes de guardar (o Firebase aceita até 1 MB por verbete)
-const encolher = (file, max) => new Promise((ok, falha) => {
+const encolher = (file, max, transparente) => new Promise((ok, falha) => {
   const i = new Image();
   i.onload = () => {
     const k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement("canvas");
     c.width = Math.round(i.width * k); c.height = Math.round(i.height * k);
     c.getContext("2d").drawImage(i, 0, 0, c.width, c.height);
-    let u = c.toDataURL("image/webp", .8); if (!u.startsWith("data:image/webp")) u = c.toDataURL("image/jpeg", .82);
+    let u = c.toDataURL("image/webp", .8); if (!u.startsWith("data:image/webp")) u = transparente ? c.toDataURL("image/png") : c.toDataURL("image/jpeg", .82);
     URL.revokeObjectURL(i.src); ok(u);
   };
   i.onerror = falha; i.src = URL.createObjectURL(file);
