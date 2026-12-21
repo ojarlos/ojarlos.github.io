@@ -260,8 +260,8 @@ footer a{color:#c3cce0}footer a:hover{color:#fff}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="../firebase-config.js"></script>
-<script src="invencivel.js"></script>
-<script src="mapas.js"></script>
+<script src="invencivel.js?v=4"></script>
+<script src="mapas.js?v=2"></script>
 <script>
 "use strict";
 {
@@ -696,7 +696,7 @@ const contagem = id => { const l = aqui(id); return GRUPOS.map(([t, n, um]) => [
 
 const listaIndice = () => {
   const l = filtrados(), q = norm(buscaMapa);
-  if (!l.length) return `<p class="mut" style="margin:14px 0">${pinos().length ? "Nada encontrado com esse filtro." : mostraMestre() ? "Nenhum pino neste mapa. Clique em Editar o mapa." : "Nenhum lugar conhecido neste mapa ainda."}</p>`;
+  if (!l.length) return `<p class="mut" style="margin:14px 0">${pinos().length ? "Nada encontrado com esse filtro." : mostraMestre() ? "Nenhum pino neste mapa ainda." : "Nenhum lugar conhecido neste mapa ainda."}</p>${!pinos().length && mostraMestre() && typeof PACOTE_INVENCIVEL !== "undefined" ? opsSugeridos().length ? `<button class="btn cut" type="button" data-acao="sugeridos">Colocar os pinos de Invencível</button>` : `<p class="mut" style="font-size:14px">Para usar os lugares prontos de Invencível, importe o universo em <a href="#mundo" style="color:var(--gold)">Mundo</a>.</p>` : ""}`;
   const tipos = [...new Set(l.map(e => e.tipo))];
   return tipos.map(t => `<div class="grupoIdx"><span class="rot">${esc(t === "Planeta" ? "Planetas" : t === "Lugar" ? "Lugares" : t)} · ${l.filter(e => e.tipo === t).length}</span>
     ${l.filter(e => e.tipo === t).sort((a, b) => a.titulo.localeCompare(b.titulo)).map(e => {
@@ -725,13 +725,28 @@ const painelIndice = () => {
     ${!l.length ? `<p class="mut">${mostraMestre() ? "Ninguém ligado a este lugar ainda. No editor de um verbete, use o campo \"Onde fica\"." : "Nada registrado aqui ainda."}</p>` : ""}`;
 };
 
+// acha no portal o verbete equivalente ao do pacote (pelo id ou pelo nome, inclusive o nome antigo em inglês)
+const doPacote = p => {
+  const M = PACOTE_INVENCIVEL.nomesOficiais || [], nomes = new Set([norm(p.titulo), ...M.filter(([, para]) => norm(para) === norm(p.titulo)).map(([de]) => norm(de))]);
+  return S.entradas.find(e => e.id === p.id) || S.entradas.find(e => nomes.has(norm(e.titulo)));
+};
+const opsSugeridos = () => {
+  if (typeof PACOTE_INVENCIVEL === "undefined") return [];
+  const P = PACOTE_INVENCIVEL.entradas, ids = new Map(P.map(p => [p.id, doPacote(p)?.id]));
+  if (![...ids.values()].some(Boolean)) return []; // universo ainda não importado
+  // lugares que entraram no pacote depois da importação são criados junto
+  const novos = P.filter(p => p.mapa && !ids.get(p.id)).map(p => { ids.set(p.id, p.id); return {col: "portal_entradas", id: p.id, dados: limpaEntrada({...p, t: Date.now()})}; });
+  return [...novos, ...P.map(p => [p, doPacote(p)]).filter(([p, e]) => e && ((p.mapa && !e.mapa?.m) || (p.local && !e.local && ids.get(p.local))))
+    .map(([p, e]) => ({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, mapa: e.mapa?.m ? e.mapa : p.mapa || null, local: e.local || ids.get(p.local) || ""})}))];
+};
+
 paginas.mapa = foco => {
   if (foco) {
     const e = porId(foco), alvo = e?.mapa?.m ? e : e?.local && porId(e.local)?.mapa?.m ? porId(e.local) : null;
     if (alvo) { mapaAtual = alvo.mapa.m; sel = alvo.id; voo = alvo.id; zoom = 1; px = py = 0; }
   }
   const semPino = mostraMestre() ? S.entradas.filter(e => !e.mapa?.m).sort((a, b) => a.titulo.localeCompare(b.titulo)) : [];
-  const sugeridos = mostraMestre() && typeof PACOTE_INVENCIVEL !== "undefined" ? PACOTE_INVENCIVEL.entradas.filter(p => (p.mapa || p.local) && S.entradas.some(e => e.id === p.id && ((p.mapa && !e.mapa?.m) || (p.local && !e.local)))).length : 0;
+  const sugeridos = mostraMestre() ? opsSugeridos().length : 0;
   const fl = new Set(filtrados().map(e => e.id));
   return `<div class="secao"><div><span class="rot">Cartografia</span><h1>Mapa do universo</h1><p>${S.papel === "jogador" ? "Os lugares que o seu herói conhece e quem está em cada um." : "Escolha um lugar no mapa ou no índice para ver quem está lá."}</p></div>
     ${mostraMestre() ? `<button class="btn ${mapaEdit ? "" : "sec"} cut" type="button" data-acao="mapaEdit">${mapaEdit ? "Terminar edição" : "Editar o mapa"}</button>` : ""}</div>
@@ -741,7 +756,7 @@ paginas.mapa = foco => {
     <div class="acoes" style="margin:0">
       <label class="btn sec peq cut">${imgMapa[mapaAtual] ? "Trocar" : "Usar minha"} imagem de fundo<input type="file" accept="image/*" id="arqMapa" hidden></label>
       ${imgMapa[mapaAtual] ? `<button class="btn perigo peq cut" type="button" data-acao="tirarFundo">Voltar ao desenho padrão</button>` : ""}
-      ${sugeridos ? `<button class="btn peq cut" type="button" data-acao="sugeridos">Aplicar ${sugeridos} posições sugeridas de Invencível</button>` : ""}</div></div>` : ""}
+      ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<button class="btn peq cut" type="button" data-acao="sugeridos">Aplicar posições sugeridas de Invencível${sugeridos ? ` (${sugeridos})` : ""}</button>` : ""}</div></div>` : ""}
   <div class="holo">
     <div class="mapa holoMapa ${mapaEdit ? "editando" : ""} ${colocar ? "mira" : ""}" id="mapaBox">
       <div class="plano" id="plano">${imgMapa[mapaAtual] ? `<img src="${esc(imgMapa[mapaAtual])}" alt="" draggable="false">` : mapaAtual === "terra" ? svgTerra() : svgGalaxia()}
@@ -959,8 +974,8 @@ document.addEventListener("click", async e => {
   if (a === "voltarIdx") selecionar("");
   if (a === "tirarFundo") { try { await api.salvarPortalDoc("mapa_" + mapaAtual, {img: ""}); imgMapa[mapaAtual] = ""; ir.mesma = true; ir(); } catch (err) { toast("Não consegui salvar: " + err.message, true); } }
   if (a === "sugeridos") {
-    const ops = PACOTE_INVENCIVEL.entradas.map(p => [p, S.entradas.find(e => e.id === p.id)]).filter(([p, e]) => e && ((p.mapa && !e.mapa?.m) || (p.local && !e.local)))
-      .map(([p, e]) => ({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, mapa: e.mapa?.m ? e.mapa : p.mapa || null, local: e.local || p.local || ""})}));
+    const ops = opsSugeridos();
+    if (!ops.length) { toast("Não achei verbetes de Invencível sem posição. Importe o universo em Mundo primeiro.", true); return; }
     try { await api.lote(ops); ops.forEach(aplicarLocal); toast(`${ops.length} pinos colocados.`); ir.mesma = true; ir(); } catch (err) { toast("Não consegui salvar: " + err.message, true); }
   }
   if (a === "copiar") { try { await navigator.clipboard.writeText(b.dataset.texto || $(b.dataset.de)?.value || ""); toast("Copiado."); } catch (err) { toast("Não deu para copiar. Selecione o texto e copie à mão.", true); } }
