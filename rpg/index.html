@@ -339,7 +339,7 @@ const firebase = async () => {
 
 // modo de teste: tudo fica neste navegador, com um seletor de "quem sou eu"
 const local = () => {
-  const K = "portal-mestre-teste-inv4";
+  const K = "portal-mestre-teste-inv5";
   const ler = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
   let db = ler();
   if (!db) {
@@ -361,7 +361,7 @@ const local = () => {
       segredos: [
         ...P.segredos,
         {id: "t-s1", entrada: "inv-ev-massacre", titulo: "Algo não bate", texto: "Faísca reparou que [[Omni-Man]] chegou à base antes de qualquer alarme tocar.", visivel: "alguns", personagens: ["pj-faisca"], leitores: [], ordem: 1},
-        {id: "t-s2", entrada: "inv-cecil", titulo: "O acordo de Muralha", texto: "Cecil prometeu esconder a família de Muralha se ele vigiar os [[Novos Guardiões do Globo]].", visivel: "alguns", personagens: ["pj-muralha"], leitores: [], ordem: 2}
+        {id: "t-s2", entrada: "inv-cecil", titulo: "O acordo de Muralha", texto: "Cecil prometeu esconder a família de Muralha se ele vigiar os [[Novos Guardiões Globais]].", visivel: "alguns", personagens: ["pj-muralha"], leitores: [], ordem: 2}
       ]
     };
   }
@@ -872,7 +872,7 @@ paginas.mundo = () => {
       <div class="prev" id="prevCapa">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="" style="width:200px">` : ""}</div></div>
   </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>
   ${(() => { const l = S.entradas.filter(e => !imgOk(e.imagem) && e.arte); return l.length ? `<div class="painel cut" style="margin-top:24px"><h2>Artes que faltam</h2><p class="mut" style="margin:0 0 12px">${l.length} verbetes ainda sem imagem. Estes são os prompts para gerar cada uma. Depois é só abrir o verbete e enviar a imagem.</p><textarea id="promptsArte" rows="8" readonly>${esc(l.map(e => prompt(e)).join("\n\n"))}</textarea><div class="acoes"><button class="btn sec cut" type="button" data-acao="copiar" data-de="promptsArte">Copiar todos</button></div></div>` : ""; })()}
-  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar">Importar universo de Invencível</button></div></div>` : ""}`;
+  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar">Importar universo de Invencível</button><button class="btn sec cut" type="button" data-acao="nomesOficiais">Usar nomes oficiais da dublagem</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">Já importou antes? O segundo botão troca os nomes em inglês (Teen Team, Guardiões do Globo...) pelos da dublagem brasileira em todos os verbetes e segredos.</p></div>` : ""}`;
 };
 let capaNova = null;
 
@@ -964,6 +964,15 @@ document.addEventListener("click", async e => {
     try { await api.lote(ops); ops.forEach(aplicarLocal); toast(`${ops.length} pinos colocados.`); ir.mesma = true; ir(); } catch (err) { toast("Não consegui salvar: " + err.message, true); }
   }
   if (a === "copiar") { try { await navigator.clipboard.writeText(b.dataset.texto || $(b.dataset.de)?.value || ""); toast("Copiado."); } catch (err) { toast("Não deu para copiar. Selecione o texto e copie à mão.", true); } }
+  if (a === "nomesOficiais") {
+    const M = PACOTE_INVENCIVEL.nomesOficiais || [], er = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const troca = t => M.reduce((s, [de, para]) => s.replace(new RegExp("(?<![\\wÀ-ÿ])" + er(de) + "(?![\\wÀ-ÿ])", "g"), para), String(t || ""));
+    const ops = [];
+    S.entradas.forEach(e => { const n = {...e, titulo: troca(e.titulo), subtitulo: troca(e.subtitulo), resumo: troca(e.resumo), texto: troca(e.texto), tags: (e.tags || []).map(troca)}; if (JSON.stringify(n) !== JSON.stringify(e)) ops.push({col: "portal_entradas", id: e.id, dados: limpaEntrada(n)}); });
+    S.segredos.forEach(x => { const n = {...x, titulo: troca(x.titulo), texto: troca(x.texto)}; if (JSON.stringify(n) !== JSON.stringify(x)) ops.push({col: "portal_segredos", id: x.id, dados: limpaSegredo(n)}); });
+    if (!ops.length) { toast("Tudo já está com os nomes oficiais."); return; }
+    try { await api.lote(ops); ops.forEach(aplicarLocal); toast(`${ops.length} verbetes e segredos atualizados.`); } catch (err) { toast("Não consegui salvar: " + err.message, true); }
+  }
   if (a === "importar") {
     const P = PACOTE_INVENCIVEL, ids = new Set(S.entradas.map(e => e.id)), nomes = new Set(S.entradas.map(e => norm(e.titulo)));
     const novas = P.entradas.filter(e => !ids.has(e.id) && !nomes.has(norm(e.titulo))), entram = new Set(novas.map(e => e.id));
