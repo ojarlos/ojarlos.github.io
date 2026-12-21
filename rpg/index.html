@@ -107,6 +107,7 @@ main{padding:34px 0 80px}
 .ent .foto{border:1px solid var(--line);background:#0e1730;aspect-ratio:4/5;position:relative;overflow:hidden}
 .ent .foto img{width:100%;height:100%;object-fit:cover}
 .ent .foto .ini{position:absolute;inset:0;display:grid;place-items:center;font:120px/1 "Bebas Neue",sans-serif;color:rgba(255,255,255,.18)}
+.credito{font-size:13px;color:var(--soft);margin:8px 0 0}
 .ent h1{font-size:clamp(50px,7vw,84px)}
 .ent .sub{font-size:20px;color:var(--soft);font-weight:600;margin-top:6px}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
@@ -455,13 +456,15 @@ paginas.e = id => {
   const citam = entradas().filter(x => x.id !== e.id && (citaTitulo(x.texto, e.titulo) || segredos().some(s => s.entrada === x.id && citaTitulo(s.texto, e.titulo))));
   const j = e.pj && jogadorDe(e.id);
   return `<div class="ent">
-    <div><div class="foto cut">${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="${esc(e.titulo)}">` : `<span class="ini">${esc(iniciais(e.titulo))}</span>`}</div></div>
+    <div><div class="foto cut">${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="${esc(e.titulo)}">` : `<span class="ini">${esc(iniciais(e.titulo))}</span>`}</div>
+      ${e.credito && imgOk(e.imagem) ? `<p class="credito">Arte: ${esc(e.credito)}</p>` : ""}
+      ${mostraMestre() ? `<label class="btn sec peq cut" style="margin-top:10px">${imgOk(e.imagem) ? "Trocar imagem" : "Subir imagem"}<input type="file" accept="image/*" id="arqRapido" data-id="${esc(e.id)}" hidden></label>` : ""}</div>
     <div>
       <span class="tipo" style="--c:${corTipo(e.tipo)};background:transparent;padding:0">${esc(e.tipo)}${e.pj ? " · herói de jogador" : ""}</span>
       <h1>${esc(e.titulo)}</h1>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
       <div class="meta">${e.quando ? `<span class="tag">⏱ ${esc(e.quando)}</span>` : ""}${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${mostraMestre() ? selo(e) : ""}${mostraMestre() && e.pj ? `<span class="tag">🎮 ${j ? "Jogado por " + esc(j.nome) : "Sem jogador ligado"}</span>` : ""}</div>
       ${mostraMestre() ? `<div class="acoes" style="margin-top:16px"><a class="btn cut peq" href="#editar/${encodeURIComponent(e.id)}">Editar verbete e segredos</a></div>` : ""}
-      ${mostraMestre() && !imgOk(e.imagem) && e.arte ? `<div class="aviso" style="margin-top:18px"><b>Sem imagem ainda.</b> Prompt para gerar a arte:<p style="margin:6px 0 10px" class="prompt">${esc(prompt(e))}</p><button class="btn sec peq cut" type="button" data-acao="copiar" data-texto="${esc(prompt(e))}">Copiar prompt</button> <a class="btn sec peq cut" href="#editar/${encodeURIComponent(e.id)}">Enviar imagem</a></div>` : ""}
+      ${mostraMestre() && !imgOk(e.imagem) && e.arte ? `<div class="aviso" style="margin-top:18px"><b>Sem imagem ainda.</b> Prompt para gerar a arte:<p style="margin:6px 0 10px" class="prompt">${esc(prompt(e))}</p><button class="btn sec peq cut" type="button" data-acao="copiar" data-texto="${esc(prompt(e))}">Copiar prompt</button> <a class="btn sec peq cut" href="#editar/${encodeURIComponent(e.id)}">Editar imagem e crédito</a></div>` : ""}
       ${e.resumo ? `<p style="font-size:20px;font-weight:600;margin:22px 0 0">${esc(e.resumo)}</p>` : ""}
       <div class="texto">${texto(e.texto)}</div>
       ${segs.map(s => `<div class="segredo cut"><div class="rot"><span>${mostraMestre() ? "Segredo" : S.papel === "jogador" || S.verComo ? "O que você sabe" : "Revelação"}</span>${mostraMestre() ? selo(s) : ""}</div>${s.titulo ? `<h3>${esc(s.titulo)}</h3>` : ""}<div class="texto">${texto(s.texto)}</div></div>`).join("")}
@@ -492,6 +495,7 @@ paginas.editar = (id, params) => {
       <label class="campo largo"><span>Texto</span><textarea name="texto" rows="9">${esc(r.texto)}</textarea><small>Deixe uma linha em branco entre parágrafos. Use **negrito**, *itálico* e [[Nome de outro verbete]] para criar um link.</small></label>
       <div class="campo largo"><span>Imagem</span><div class="form" style="gap:10px"><input name="imagem" value="${esc(r.imagem && !r.imagem.startsWith("data:") ? r.imagem : "")}" placeholder="Cole o link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqImg" hidden></label></div>
         <div class="prev" id="prevImg">${imgOk(r.imagem) ? `<img src="${esc(r.imagem)}" alt=""><button class="link" type="button" data-acao="tirarImg">Tirar imagem</button>` : ""}</div></div>
+      <label class="campo largo"><span>Crédito da imagem</span><input name="credito" maxlength="160" value="${esc(r.credito || "")}" placeholder="Ex.: Arte de Fulano (link ou @), fonte"></label>
       <label class="campo largo"><span>Descrição para gerar a arte</span><input name="arte" maxlength="400" value="${esc(r.arte || "")}" placeholder="Como é a imagem deste verbete (usada no prompt de arte)"></label>
       <label class="campo"><span>Quando (linha do tempo)</span><input name="quando" maxlength="60" value="${esc(r.quando)}" placeholder="Ex.: Ano 2, 1987, Sessão 5"><small>Deixe vazio para não aparecer na linha do tempo.</small></label>
       <label class="campo"><span>Ordem na linha do tempo</span><input name="ordem" type="number" step="any" value="${r.ordem ?? ""}" placeholder="Ex.: 1987"><small>Um número. Os menores vêm primeiro.</small></label>
@@ -517,7 +521,7 @@ paginas.editar = (id, params) => {
 const lerEditor = () => {
   const f = $("edForm"); if (!f || !rasc) return;
   const r = rasc, v = n => f.elements[n].value;
-  Object.assign(r, {arte: v("arte").trim(), tipo: v("tipo"), titulo: v("titulo").trim(), subtitulo: v("subtitulo").trim(), resumo: v("resumo").trim(), texto: v("texto"), quando: v("quando").trim(),
+  Object.assign(r, {credito: v("credito").trim(), arte: v("arte").trim(), tipo: v("tipo"), titulo: v("titulo").trim(), subtitulo: v("subtitulo").trim(), resumo: v("resumo").trim(), texto: v("texto"), quando: v("quando").trim(),
     ordem: v("ordem") === "" ? null : Number(v("ordem")), pj: v("tipo") === "Personagem" && f.elements.pj.checked,
     tags: v("tags").split(",").map(t => t.trim()).filter(Boolean)});
   const link = v("imagem").trim();
@@ -531,7 +535,7 @@ const lerEditor = () => {
   });
 };
 
-const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], arte: e.arte || "", quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
+const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], arte: e.arte || "", credito: e.credito || "", quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
 const limpaSegredo = s => ({entrada: s.entrada, titulo: s.titulo || "", texto: s.texto || "", visivel: s.visivel, personagens: s.personagens || [], leitores: leitoresDe(s, false), ordem: s.ordem ?? 0});
 
 const salvarEditor = async () => {
@@ -714,6 +718,14 @@ document.addEventListener("change", async e => {
     j.personagem = t.value; const {id, ...d} = j;
     try { await api.lote([{col: "portal_jogadores", id, dados: d}]); await recalcularLeitores(); toast(t.value ? `${j.nome} agora joga com ${S.entradas.find(x => x.id === t.value)?.titulo}.` : "Herói desligado."); }
     catch (err) { toast("Não consegui salvar: " + err.message, true); }
+  }
+  if (t.id === "arqRapido") {
+    const f = t.files[0], e0 = S.entradas.find(x => x.id === t.dataset.id); if (!f || !e0) return;
+    try {
+      const u = await encolher(f, 900), credito = e0.credito || "";
+      const o = {col: "portal_entradas", id: e0.id, dados: limpaEntrada({...e0, imagem: u, credito})};
+      await api.lote([o]); aplicarLocal(o); toast("Imagem salva. Se quiser, coloque o crédito em Editar."); ir.mesma = true; ir();
+    } catch (err) { toast("Não consegui salvar a imagem: " + (err.message || "arquivo inválido"), true); }
   }
   if (t.id === "arqImg" || t.id === "arqCapa") {
     const f = t.files[0]; if (!f) return;
