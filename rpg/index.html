@@ -6,15 +6,28 @@
 <title>Portal do Mestre | oJarlos</title>
 <meta name="theme-color" content="#070b14">
 <meta name="description" content="O portal da campanha de super-heróis do oJarlos: wiki do universo, linha do tempo e personagens. Cada jogador vê o que o seu herói sabe.">
+<link rel="canonical" href="https://ojarlos.github.io/rpg/">
 <meta property="og:title" content="Portal do Mestre | oJarlos">
 <meta property="og:description" content="Wiki do universo, linha do tempo e personagens da campanha de supers do oJarlos.">
 <meta property="og:image" content="https://ojarlos.github.io/img/compartilhar.jpg">
 <link rel="icon" type="image/png" sizes="64x64" href="../img/favicon-64.png">
 <link rel="apple-touch-icon" href="../img/icone-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="../fontes/bebasneue-400-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="../fontes/barlow-400-latin.woff2" crossorigin>
 <style>
+/* fontes guardadas no próprio site (abre mais rápido que buscar no Google) */
+@font-face{font-family: 'Barlow';font-style: italic;font-weight: 400;font-display: swap;src: url(../fontes/barlow-400i-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} 
+@font-face{font-family: 'Barlow';font-style: italic;font-weight: 400;font-display: swap;src: url(../fontes/barlow-400i-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} 
+@font-face{font-family: 'Barlow';font-style: normal;font-weight: 400;font-display: swap;src: url(../fontes/barlow-400-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} 
+@font-face{font-family: 'Barlow';font-style: normal;font-weight: 400;font-display: swap;src: url(../fontes/barlow-400-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} 
+@font-face{font-family: 'Barlow';font-style: normal;font-weight: 500;font-display: swap;src: url(../fontes/barlow-500-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} 
+@font-face{font-family: 'Barlow';font-style: normal;font-weight: 500;font-display: swap;src: url(../fontes/barlow-500-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} 
+@font-face{font-family: 'Barlow';font-style: normal;font-weight: 600;font-display: swap;src: url(../fontes/barlow-600-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} 
+@font-face{font-family: 'Barlow';font-style: normal;font-weight: 600;font-display: swap;src: url(../fontes/barlow-600-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} 
+@font-face{font-family: 'Barlow';font-style: normal;font-weight: 700;font-display: swap;src: url(../fontes/barlow-700-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} 
+@font-face{font-family: 'Barlow';font-style: normal;font-weight: 700;font-display: swap;src: url(../fontes/barlow-700-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;} 
+@font-face{font-family: 'Bebas Neue';font-style: normal;font-weight: 400;font-display: swap;src: url(../fontes/bebasneue-400-latin-ext.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;} 
+@font-face{font-family: 'Bebas Neue';font-style: normal;font-weight: 400;font-display: swap;src: url(../fontes/bebasneue-400-latin.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 :root{color-scheme:dark;--bg:#070b14;--bg2:#0c1322;--ink:#eef2fb;--soft:#93a0bb;--blue:#4d8dff;--red:#ff4157;--gold:#f5b942;--teal:#2bb3a8;--violet:#a77bff;--line:rgba(140,170,255,.16);--panel:rgba(16,24,42,.78)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}

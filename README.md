@@ -68,8 +68,18 @@ O painel de admin fica em `seusite/#admin` (tem um link "Área do Jarlos" no rod
            && request.resource.data.titulo is string && request.resource.data.titulo.size() > 0 && request.resource.data.titulo.size() <= 120
            && request.resource.data.texto is string && request.resource.data.texto.size() <= 500
            && request.resource.data.nome is string && request.resource.data.nome.size() <= 60
-           && request.resource.data.t is int;
+           && request.resource.data.t is int
+           // anti-spam: o envio tem que vir junto com o carimbo do visitante (ver "limites" abaixo)
+           && getAfter(/databases/$(database)/documents/limites/$(request.auth.uid)).data.t == request.time;
          allow read, delete: if souEu();
+       }
+       // anti-spam: cada visitante só consegue mandar 1 sugestão (ou fan art) por minuto
+       match /limites/{uid} {
+         allow create: if request.auth != null && request.auth.uid == uid
+           && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t == request.time;
+         allow update: if request.auth != null && request.auth.uid == uid
+           && request.resource.data.keys().hasOnly(['t']) && request.resource.data.t == request.time
+           && request.time > resource.data.t + duration.value(60, 's');
        }
        // ===== portal do mestre (ojarlos.github.io/rpg) =====
        match /portal/{doc} {
