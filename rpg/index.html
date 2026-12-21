@@ -120,6 +120,26 @@ main{padding:34px 0 80px}
 .ent .foto{border:1px solid var(--line);background:#0e1730;aspect-ratio:4/5;position:relative;overflow:hidden}
 .ent .foto img{width:100%;height:100%;object-fit:cover}
 .ent .foto .ini{position:absolute;inset:0;display:grid;place-items:center;font:120px/1 "Bebas Neue",sans-serif;color:rgba(255,255,255,.18)}
+/* mapa */
+.mapa{position:relative;overflow:hidden;border:1px solid var(--line);background:#04070f;touch-action:none;cursor:grab;user-select:none;max-height:78vh;width:100%}
+.mapa:active{cursor:grabbing}
+.mapa.mira{cursor:crosshair}
+.plano{position:absolute;left:0;top:0;transform-origin:0 0;--k:1}
+.plano>svg,.plano>img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
+.pino{position:absolute;padding:0;border:0;background:none;cursor:pointer;transform:translate(-50%,-100%) scale(var(--k));transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;color:var(--ink);font:700 13px Barlow,sans-serif}
+.pino i{order:2;width:16px;height:16px;background:var(--c);border:3px solid #050a14;box-shadow:0 0 0 2px var(--c),0 0 16px var(--c);transform:rotate(45deg);margin-bottom:4px}
+.pino span{order:1;white-space:nowrap;padding:2px 8px;margin-bottom:6px;background:rgba(5,10,20,.85);border:1px solid rgba(255,255,255,.12)}
+.pino:hover span,.pino:focus-visible span{border-color:var(--c)}
+.editando .pino{cursor:move}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:4px}
+.zoom button{width:40px;height:40px;border:1px solid var(--line);background:rgba(7,11,20,.85);color:var(--ink);font:700 20px Barlow,sans-serif;cursor:pointer}
+.pop{position:absolute;z-index:3;width:min(300px,85%);display:flex;gap:12px;padding:12px;background:rgba(10,16,30,.96);border:1px solid rgba(245,185,66,.5);box-shadow:0 12px 40px rgba(0,0,0,.6);cursor:default}
+.pop img{width:70px;height:88px;object-fit:cover;flex:none}
+.pop h3{font-size:26px;margin:2px 0}
+.pop p{margin:0;font-size:14px;color:#c3cce0}
+.mapaVazio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:12px 18px;background:rgba(7,11,20,.85);border:1px dashed var(--line);color:var(--soft);text-align:center;pointer-events:none}
+.edMapa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end;margin-bottom:14px}
+@media (max-width:760px){.edMapa{grid-template-columns:1fr}.pino{font-size:12px}}
 .credito{font-size:13px;color:var(--soft);margin:8px 0 0}
 .ent h1{font-size:clamp(50px,7vw,84px)}
 .ent .sub{font-size:20px;color:var(--soft);font-weight:600;margin-top:6px}
@@ -212,6 +232,7 @@ footer a{color:#c3cce0}footer a:hover{color:#fff}
 
 <script src="../firebase-config.js"></script>
 <script src="invencivel.js"></script>
+<script src="mapas.js"></script>
 <script>
 "use strict";
 {
@@ -269,6 +290,8 @@ const firebase = async () => {
     pedirAcesso: (uid, d) => fs.setDoc(D("portal_jogadores", uid), d),
     mundo: async () => { const s = await fs.getDoc(D("portal", "mundo")); return s.exists() ? s.data() : null; },
     salvarMundo: d => fs.setDoc(D("portal", "mundo"), d),
+    portalDoc: async id => { const s = await fs.getDoc(D("portal", id)); return s.exists() ? s.data() : null; },
+    salvarPortalDoc: (id, d) => fs.setDoc(D("portal", id), d),
     tudo: async (papel, uid) => papel === "mestre"
       ? {entradas: await lista(C("portal_entradas")), segredos: await lista(C("portal_segredos"))}
       : {entradas: await visiveis("portal_entradas", papel === "jogador" ? uid : ""), segredos: await visiveis("portal_segredos", papel === "jogador" ? uid : "")},
@@ -287,7 +310,7 @@ const firebase = async () => {
 
 // modo de teste: tudo fica neste navegador, com um seletor de "quem sou eu"
 const local = () => {
-  const K = "portal-mestre-teste-inv2";
+  const K = "portal-mestre-teste-inv3";
   const ler = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
   let db = ler();
   if (!db) {
@@ -329,6 +352,8 @@ const local = () => {
     pedirAcesso: async (uid, d) => { db.jogadores.push({id: uid, ...d}); gravar(); },
     mundo: async () => copia(db.mundo),
     salvarMundo: async d => { db.mundo = copia(d); gravar(); },
+    portalDoc: async id => copia((db.docs || {})[id] || null),
+    salvarPortalDoc: async (id, d) => { db.docs = db.docs || {}; db.docs[id] = copia(d); try { gravar(); } catch (e) { delete db.docs[id]; throw new Error("imagem grande demais para o modo de teste"); } },
     tudo: async (papel, uid) => {
       const ve = x => papel === "mestre" || x.visivel === "publico" || (papel === "jogador" && (x.visivel === "todos" || (x.leitores || []).includes(uid)));
       return copia({entradas: db.entradas.filter(ve), segredos: db.segredos.filter(ve)});
@@ -475,7 +500,7 @@ paginas.e = id => {
     <div>
       <span class="tipo" style="--c:${corTipo(e.tipo)};background:transparent;padding:0">${esc(e.tipo)}${e.pj ? " · herói de jogador" : ""}</span>
       <h1>${esc(e.titulo)}</h1>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
-      <div class="meta">${e.quando ? `<span class="tag">⏱ ${esc(e.quando)}</span>` : ""}${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${mostraMestre() ? selo(e) : ""}${mostraMestre() && e.pj ? `<span class="tag">🎮 ${j ? "Jogado por " + esc(j.nome) : "Sem jogador ligado"}</span>` : ""}</div>
+      <div class="meta">${e.mapa?.m ? `<a class="tag" href="#mapa/${encodeURIComponent(e.id)}" style="color:var(--gold)">📍 Ver no mapa</a>` : ""}${e.quando ? `<span class="tag">⏱ ${esc(e.quando)}</span>` : ""}${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${mostraMestre() ? selo(e) : ""}${mostraMestre() && e.pj ? `<span class="tag">🎮 ${j ? "Jogado por " + esc(j.nome) : "Sem jogador ligado"}</span>` : ""}</div>
       ${mostraMestre() ? `<div class="acoes" style="margin-top:16px"><a class="btn cut peq" href="#editar/${encodeURIComponent(e.id)}">Editar verbete e segredos</a></div>` : ""}
       ${mostraMestre() && !imgOk(e.imagem) && e.arte ? `<div class="aviso" style="margin-top:18px"><b>Sem imagem ainda.</b> Prompt para gerar a arte:<p style="margin:6px 0 10px" class="prompt">${esc(prompt(e))}</p><button class="btn sec peq cut" type="button" data-acao="copiar" data-texto="${esc(prompt(e))}">Copiar prompt</button> <a class="btn sec peq cut" href="#editar/${encodeURIComponent(e.id)}">Editar imagem e crédito</a></div>` : ""}
       ${e.resumo ? `<p style="font-size:20px;font-weight:600;margin:22px 0 0">${esc(e.resumo)}</p>` : ""}
@@ -548,7 +573,7 @@ const lerEditor = () => {
   });
 };
 
-const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], arte: e.arte || "", credito: e.credito || "", quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
+const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], mapa: e.mapa?.m ? {m: e.mapa.m, x: +e.mapa.x, y: +e.mapa.y} : null, arte: e.arte || "", credito: e.credito || "", quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
 const limpaSegredo = s => ({entrada: s.entrada, titulo: s.titulo || "", texto: s.texto || "", visivel: s.visivel, personagens: s.personagens || [], leitores: leitoresDe(s, false), ordem: s.ordem ?? 0});
 
 const salvarEditor = async () => {
@@ -595,6 +620,141 @@ const recalcularLeitores = async () => {
   S.segredos.forEach(s => { const l = leitoresDe(s, false); if (JSON.stringify(l) !== JSON.stringify(s.leitores || [])) ops.push({col: "portal_segredos", id: s.id, dados: limpaSegredo(s)}); });
   if (ops.length) { await api.lote(ops); ops.forEach(aplicarLocal); }
 };
+
+// ---------- mapa interativo ----------
+// Cada verbete pode ter um pino: e.mapa = {m: "terra" | "galaxia", x, y} (x e y em % do mapa).
+// Os pinos vêm só dos verbetes que a pessoa pode ver, então o mapa respeita o que cada herói sabe.
+const MAPAS = {terra: ["Terra", 1000 / 460], galaxia: ["Galáxia", 16 / 9]};
+let mapaAtual = "terra", zoom = 1, px = 0, py = 0, mapaEdit = false, pinoAberto = "", colocar = "";
+const imgMapa = {}; // imagem enviada pelo mestre (substitui o desenho padrão)
+
+const svgTerra = () => `<svg viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true"><defs><radialGradient id="oc" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#0d2547"/><stop offset="1" stop-color="#050c1a"/></radialGradient></defs>
+  <rect width="1000" height="460" fill="url(#oc)"/>
+  <g stroke="rgba(120,160,255,.09)" stroke-width="1">${Array.from({length: 11}, (_, i) => `<line x1="${i * 100}" y1="0" x2="${i * 100}" y2="460"/>`).join("")}${Array.from({length: 6}, (_, i) => `<line x1="0" y1="${i * 92}" x2="1000" y2="${i * 92}"/>`).join("")}</g>
+  <path d="${typeof MAPA_TERRA !== "undefined" ? MAPA_TERRA : ""}" fill="#1a2b4d" stroke="#4d74c4" stroke-width="1.1" stroke-linejoin="round"/></svg>`;
+const svgGalaxia = (() => {
+  let cache = "";
+  return () => {
+    if (cache) return cache;
+    let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const W = 1600, H = 900, cx = W / 2, cy = H / 2, est = [];
+    for (let i = 0; i < 2400; i++) { // estrelas nos braços da espiral
+      const braco = i % 3, t = Math.pow(r(), .8) * 3.4, a = t + braco * 2.094 + (r() - .5) * (.9 - t * .12), d = 20 + t * 150 + (r() - .5) * (120 - t * 20);
+      est.push([cx + Math.cos(a) * d * 1.25, cy + Math.sin(a) * d * .62, r() * 2 + .4, .3 + r() * .7]);
+    }
+    for (let i = 0; i < 260; i++) est.push([r() * W, r() * H, r() * 1.1 + .2, .2 + r() * .4]);
+    cache = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs>
+      <radialGradient id="nucleo"><stop offset="0" stop-color="#ffe9b8" stop-opacity=".9"/><stop offset=".25" stop-color="#f5b942" stop-opacity=".35"/><stop offset="1" stop-color="#4d8dff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="neb1"><stop offset="0" stop-color="#a77bff" stop-opacity=".28"/><stop offset="1" stop-color="#a77bff" stop-opacity="0"/></radialGradient>
+      <radialGradient id="neb2"><stop offset="0" stop-color="#ff4157" stop-opacity=".2"/><stop offset="1" stop-color="#ff4157" stop-opacity="0"/></radialGradient></defs>
+      <rect width="${W}" height="${H}" fill="#04070f"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="640" ry="330" fill="url(#neb1)"/><ellipse cx="420" cy="250" rx="300" ry="170" fill="url(#neb2)"/><ellipse cx="1220" cy="650" rx="280" ry="160" fill="url(#neb1)"/>
+      <ellipse cx="${cx}" cy="${cy}" rx="230" ry="130" fill="url(#nucleo)"/>
+      <g fill="#dfe8ff">${est.map(([x, y, rr, o]) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr.toFixed(2)}" opacity="${o.toFixed(2)}"/>`).join("")}</g></svg>`;
+    return cache;
+  };
+})();
+
+paginas.mapa = foco => {
+  if (foco) { const e = porId(foco); if (e?.mapa?.m) { mapaAtual = e.mapa.m; pinoAberto = e.id; zoom = 1; px = py = 0; } }
+  const noMapa = entradas().filter(e => e.mapa?.m === mapaAtual);
+  const semPino = mostraMestre() ? S.entradas.filter(e => !e.mapa?.m).sort((a, b) => a.titulo.localeCompare(b.titulo)) : [];
+  const sugeridos = mostraMestre() && typeof PACOTE_INVENCIVEL !== "undefined" ? PACOTE_INVENCIVEL.entradas.filter(p => p.mapa && S.entradas.some(e => e.id === p.id && !e.mapa?.m)).length : 0;
+  return `<div class="secao"><div><span class="rot">Cartografia</span><h1>Mapa do universo</h1><p>${S.papel === "jogador" ? "Os lugares que o seu herói conhece." : "Clique num pino para abrir o verbete."}</p></div>
+    ${mostraMestre() ? `<button class="btn ${mapaEdit ? "" : "sec"} cut" type="button" data-acao="mapaEdit">${mapaEdit ? "Terminar edição" : "Editar o mapa"}</button>` : ""}</div>
+  <div class="filtros">${Object.entries(MAPAS).map(([k, [t]]) => `<button class="chip" data-mapa="${k}" aria-pressed="${k === mapaAtual}">${t} <small class="mut">${entradas().filter(e => e.mapa?.m === k).length}</small></button>`).join("")}</div>
+  ${mapaEdit && mostraMestre() ? `<div class="painel cut edMapa">
+    <label class="campo"><span>Colocar no mapa</span><select id="colocar"><option value="">Escolha um verbete…</option>${semPino.map(e => `<option value="${esc(e.id)}" ${colocar === e.id ? "selected" : ""}>${esc(e.titulo)} (${esc(e.tipo)})</option>`).join("")}</select><small>Escolha e clique no lugar do mapa. Para mudar um pino de lugar, arraste.</small></label>
+    <div class="acoes" style="margin:0">
+      <label class="btn sec peq cut">${imgMapa[mapaAtual] ? "Trocar" : "Usar minha"} imagem de fundo<input type="file" accept="image/*" id="arqMapa" hidden></label>
+      ${imgMapa[mapaAtual] ? `<button class="btn perigo peq cut" type="button" data-acao="tirarFundo">Voltar ao desenho padrão</button>` : ""}
+      ${sugeridos ? `<button class="btn peq cut" type="button" data-acao="sugeridos">Colocar ${sugeridos} pinos sugeridos de Invencível</button>` : ""}</div></div>` : ""}
+  <div class="mapa ${mapaEdit ? "editando" : ""} ${colocar ? "mira" : ""}" id="mapaBox">
+    <div class="plano" id="plano">${imgMapa[mapaAtual] ? `<img src="${esc(imgMapa[mapaAtual])}" alt="" draggable="false">` : mapaAtual === "terra" ? svgTerra() : svgGalaxia()}
+      ${noMapa.map(e => `<button class="pino" type="button" data-pino="${esc(e.id)}" style="left:${+e.mapa.x}%;top:${+e.mapa.y}%;--c:${corTipo(e.tipo)}" aria-label="${esc(e.titulo)}"><i></i><span>${esc(e.titulo)}</span></button>`).join("")}</div>
+    <div class="zoom"><button type="button" data-acao="zoom" data-z="1.5" aria-label="Aproximar">+</button><button type="button" data-acao="zoom" data-z="0.667" aria-label="Afastar">−</button><button type="button" data-acao="zoom" data-z="0" aria-label="Ver o mapa inteiro">⤢</button></div>
+    <div class="pop" id="pop" hidden></div>
+    ${!noMapa.length ? `<div class="mapaVazio">${mostraMestre() ? "Nenhum pino aqui ainda. Clique em Editar o mapa para colocar." : "Nenhum lugar conhecido neste mapa ainda."}</div>` : ""}
+  </div>`;
+};
+
+// no celular o mapa fica mais largo que a tela e dá para arrastar para os lados
+let PW = 0, PH = 0;
+const aplicarZoom = () => {
+  const m = $("mapaBox"), pl = $("plano"); if (!m || !pl) return;
+  const W = m.clientWidth;
+  PW = Math.max(W, 720); PH = PW / MAPAS[mapaAtual][1];
+  m.style.height = Math.min(PH, innerHeight * .78) + "px";
+  pl.style.width = PW + "px"; pl.style.height = PH + "px";
+  const H = m.clientHeight;
+  zoom = Math.min(6, Math.max(1, zoom));
+  px = Math.min(0, Math.max(W - PW * zoom, px)); py = Math.min(0, Math.max(H - PH * zoom, py));
+  pl.style.transform = `translate(${px}px,${py}px) scale(${zoom})`;
+  pl.style.setProperty("--k", 1 / zoom);
+  posicionarPop();
+};
+const zoomEm = (f, cx, cy) => { const z0 = zoom; zoom = f ? zoom * f : 1; if (!f) { px = py = 0; } else { zoom = Math.min(6, Math.max(1, zoom)); px = cx - (cx - px) * zoom / z0; py = cy - (cy - py) * zoom / z0; } aplicarZoom(); };
+const posicionarPop = () => {
+  const pop = $("pop"), m = $("mapaBox"); if (!pop || !m) return;
+  const e = porId(pinoAberto);
+  if (!e || e.mapa?.m !== mapaAtual) { pop.hidden = true; return; }
+  const x = px + e.mapa.x / 100 * PW * zoom, y = py + e.mapa.y / 100 * PH * zoom;
+  pop.innerHTML = `${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="">` : ""}<div><span class="tipo" style="--c:${corTipo(e.tipo)};background:none;padding:0">${esc(e.tipo)}</span><h3>${esc(e.titulo)}</h3>${e.resumo ? `<p>${esc(e.resumo)}</p>` : ""}
+    <div class="acoes" style="margin-top:10px"><a class="btn peq cut" href="#e/${encodeURIComponent(e.id)}">Abrir verbete</a>${mapaEdit && mostraMestre() ? `<button class="btn perigo peq cut" type="button" data-acao="tirarPino">Tirar do mapa</button>` : ""}</div></div>`;
+  pop.hidden = false;
+  const w = pop.offsetWidth, h = pop.offsetHeight, W = m.clientWidth;
+  pop.style.left = Math.min(W - w - 8, Math.max(8, x - w / 2)) + "px";
+  pop.style.top = (y - h - 46 > 8 ? y - h - 46 : y + 14) + "px";
+};
+const salvarPino = async (e, mapa) => {
+  const o = {col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, mapa})};
+  try { await api.lote([o]); aplicarLocal(o); return true; } catch (err) { toast("Não consegui salvar o pino: " + err.message, true); return false; }
+};
+const carregarFundos = async () => {
+  for (const k of Object.keys(MAPAS)) if (!(k in imgMapa)) {
+    imgMapa[k] = "";
+    try { const d = await api.portalDoc("mapa_" + k); if (d?.img) { imgMapa[k] = d.img; if (location.hash.startsWith("#mapa") && k === mapaAtual) { ir.mesma = true; ir(); } } } catch (err) {}
+  }
+};
+
+// arrastar o mapa, arrastar pinos (mestre) e clicar para colocar
+const montarMapa = () => {
+  const m = $("mapaBox"); if (!m) return;
+  carregarFundos();
+  if (zoom === 1 && px === 0 && m.clientWidth < 720) px = (m.clientWidth - 720) / 2;
+  aplicarZoom();
+  let arr = null;
+  m.addEventListener("wheel", ev => { ev.preventDefault(); const r = m.getBoundingClientRect(); zoomEm(ev.deltaY < 0 ? 1.25 : .8, ev.clientX - r.left, ev.clientY - r.top); }, {passive: false});
+  m.addEventListener("pointerdown", ev => {
+    if (ev.target.closest(".zoom,.pop")) return;
+    const pino = ev.target.closest(".pino");
+    arr = {x: ev.clientX, y: ev.clientY, px, py, mov: false, pino: pino && mapaEdit && mostraMestre() ? pino : null, clique: pino?.dataset.pino || ""};
+    m.setPointerCapture(ev.pointerId);
+  });
+  m.addEventListener("pointermove", ev => {
+    if (!arr) return;
+    const dx = ev.clientX - arr.x, dy = ev.clientY - arr.y;
+    if (Math.abs(dx) + Math.abs(dy) > 4) arr.mov = true;
+    if (!arr.mov) return;
+    if (arr.pino) { const r = $("plano").getBoundingClientRect(); arr.pino.style.left = Math.min(100, Math.max(0, (ev.clientX - r.left) / r.width * 100)) + "%"; arr.pino.style.top = Math.min(100, Math.max(0, (ev.clientY - r.top) / r.height * 100)) + "%"; return; }
+    px = arr.px + dx; py = arr.py + dy; aplicarZoom();
+  });
+  const fim = async ev => {
+    if (!arr) return; const a = arr; arr = null;
+    if (a.pino && a.mov) { const e = S.entradas.find(x => x.id === a.pino.dataset.pino); if (e) { await salvarPino(e, {m: mapaAtual, x: +parseFloat(a.pino.style.left).toFixed(2), y: +parseFloat(a.pino.style.top).toFixed(2)}); pinoAberto = e.id; posicionarPop(); } return; }
+    if (a.mov) return;
+    if (a.clique) { pinoAberto = pinoAberto === a.clique ? "" : a.clique; posicionarPop(); return; }
+    if (colocar && mapaEdit && mostraMestre()) {
+      const r = $("plano").getBoundingClientRect(), e = S.entradas.find(x => x.id === colocar);
+      if (e && await salvarPino(e, {m: mapaAtual, x: +((ev.clientX - r.left) / r.width * 100).toFixed(2), y: +((ev.clientY - r.top) / r.height * 100).toFixed(2)})) { pinoAberto = e.id; colocar = ""; toast(`${e.titulo} entrou no mapa.`); ir.mesma = true; ir(); }
+      return;
+    }
+    pinoAberto = ""; posicionarPop();
+  };
+  m.addEventListener("pointerup", fim);
+  m.addEventListener("pointercancel", () => arr = null);
+};
+addEventListener("resize", () => { if ($("mapaBox")) aplicarZoom(); });
 
 // ---------- mundo (mestre) ----------
 paginas.mundo = () => {
@@ -644,11 +804,12 @@ const ir = () => {
   if (rota !== "mundo") capaNova = null;
   let p = paginas[rota] ? rota : "inicio";
   if (S.papel === "pendente" && !S.cadastro) p = "pedir";
-  const links = [["inicio", "Início"], ["wiki", "Wiki"], ["linha", "Linha do tempo"], ["personagens", "Personagens"]];
+  const links = [["inicio", "Início"], ["wiki", "Wiki"], ["linha", "Linha do tempo"], ["personagens", "Personagens"], ["mapa", "Mapa"]];
   if (ehMestre()) links.push(["jogadores", "Jogadores" + (S.jogadores.some(j => !j.aprovado) ? " •" : "")], ["mundo", "Mundo"]);
   $("nav").innerHTML = links.map(([k, t]) => `<a href="#${k}" ${k === p || (p === "e" && k === "wiki") ? 'aria-current="page"' : ""}>${t}</a>`).join("");
   $("app").innerHTML = S.erro ? `<div class="aviso erro">${esc(S.erro)}</div>` + paginas[p](arg, new URLSearchParams(qs)) : paginas[p](arg, new URLSearchParams(qs));
   if (p === "wiki") desenharWiki();
+  if (p === "mapa") montarMapa();
   $("nomeMundo").textContent = S.mundo?.nome || "Meu universo";
   document.title = (S.mundo?.nome || "Portal do Mestre") + " | oJarlos";
   if (!ir.mesma) scrollTo(0, 0);
@@ -689,6 +850,14 @@ document.addEventListener("click", async e => {
     const ops = [{col: "portal_entradas", id: rasc.id, apagar: true}, ...S.segredos.filter(s => s.entrada === rasc.id).map(s => ({col: "portal_segredos", id: s.id, apagar: true}))];
     try { await api.lote(ops); ops.forEach(aplicarLocal); sujo = false; rasc = null; toast("Verbete apagado."); location.hash = "#wiki"; } catch (err) { toast("Não consegui apagar: " + err.message, true); }
   }
+  if (a === "mapaEdit") { mapaEdit = !mapaEdit; colocar = ""; ir.mesma = true; ir(); }
+  if (a === "zoom") { const m = $("mapaBox"); zoomEm(+b.dataset.z, m.clientWidth / 2, m.clientHeight / 2); }
+  if (a === "tirarPino") { const e = S.entradas.find(x => x.id === pinoAberto); if (e && await salvarPino(e, null)) { pinoAberto = ""; toast(`${e.titulo} saiu do mapa.`); ir.mesma = true; ir(); } }
+  if (a === "tirarFundo") { try { await api.salvarPortalDoc("mapa_" + mapaAtual, {img: ""}); imgMapa[mapaAtual] = ""; ir.mesma = true; ir(); } catch (err) { toast("Não consegui salvar: " + err.message, true); } }
+  if (a === "sugeridos") {
+    const ops = PACOTE_INVENCIVEL.entradas.filter(p => p.mapa).map(p => [p, S.entradas.find(e => e.id === p.id && !e.mapa?.m)]).filter(([, e]) => e).map(([p, e]) => ({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, mapa: p.mapa})}));
+    try { await api.lote(ops); ops.forEach(aplicarLocal); toast(`${ops.length} pinos colocados.`); ir.mesma = true; ir(); } catch (err) { toast("Não consegui salvar: " + err.message, true); }
+  }
   if (a === "copiar") { try { await navigator.clipboard.writeText(b.dataset.texto || $(b.dataset.de)?.value || ""); toast("Copiado."); } catch (err) { toast("Não deu para copiar. Selecione o texto e copie à mão.", true); } }
   if (a === "importar") {
     const P = PACOTE_INVENCIVEL, ids = new Set(S.entradas.map(e => e.id)), nomes = new Set(S.entradas.map(e => norm(e.titulo)));
@@ -714,10 +883,13 @@ document.addEventListener("click", async e => {
   }
 });
 document.addEventListener("click", e => {
+  const cm = e.target.closest(".chip[data-mapa]");
+  if (cm) { mapaAtual = cm.dataset.mapa; zoom = 1; px = py = 0; pinoAberto = ""; colocar = ""; ir.mesma = true; ir(); return; }
   const chip = e.target.closest(".chip[data-tipo]");
   if (chip) { filtroTipo = chip.dataset.tipo; document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === chip)); desenharWiki(); }
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "colocar") { colocar = e.target.value; $("mapaBox")?.classList.toggle("mira", !!colocar); }
   if (e.target.id === "busca") { busca = e.target.value; desenharWiki(); }
   if (e.target.closest("#edForm")) sujo = true;
 });
@@ -731,6 +903,13 @@ document.addEventListener("change", async e => {
     j.personagem = t.value; const {id, ...d} = j;
     try { await api.lote([{col: "portal_jogadores", id, dados: d}]); await recalcularLeitores(); toast(t.value ? `${j.nome} agora joga com ${S.entradas.find(x => x.id === t.value)?.titulo}.` : "Herói desligado."); }
     catch (err) { toast("Não consegui salvar: " + err.message, true); }
+  }
+  if (t.id === "arqMapa") {
+    const f = t.files[0]; if (!f) return;
+    try {
+      let u = await encolher(f, 2400); if (u.length > 900000) u = await encolher(f, 1600);
+      await api.salvarPortalDoc("mapa_" + mapaAtual, {img: u}); imgMapa[mapaAtual] = u; toast("Imagem do mapa salva."); ir.mesma = true; ir();
+    } catch (err) { toast("Não consegui salvar a imagem: " + (err.message || "arquivo inválido"), true); }
   }
   if (t.id === "arqRapido") {
     const f = t.files[0], e0 = S.entradas.find(x => x.id === t.dataset.id); if (!f || !e0) return;
