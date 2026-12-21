@@ -207,7 +207,7 @@ const CONF = typeof FIREBASE_CONFIG !== "undefined" ? FIREBASE_CONFIG : null;
 const TESTE = !CONF || new URLSearchParams(location.search).has("teste");
 
 const TIPOS = {
-  Personagem: "#ff6b7d", Lugar: "#4dd0c4", "Organização": "#8fb7ff", Evento: "#f5b942",
+  Personagem: "#ff6b7d", Planeta: "#5fb4ff", "Raça": "#7ee0a8", Lugar: "#4dd0c4", "Organização": "#8fb7ff", Evento: "#f5b942",
   "Poder ou tecnologia": "#c59bff", Item: "#ffa564", Outro: "#93a0bb"
 };
 const VIS = {
@@ -273,7 +273,7 @@ const firebase = async () => {
 
 // modo de teste: tudo fica neste navegador, com um seletor de "quem sou eu"
 const local = () => {
-  const K = "portal-mestre-teste-inv";
+  const K = "portal-mestre-teste-inv2";
   const ler = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
   let db = ler();
   if (!db) {
@@ -379,6 +379,8 @@ const texto = s => {
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
     .replace(/\n/g, "<br>") + "</p>").join("");
 };
+const ESTILO = typeof PACOTE_INVENCIVEL !== "undefined" ? PACOTE_INVENCIVEL.estiloArte : "Ilustração em estilo anime de super-heróis, cores vivas, formato vertical 4:5, sem texto.";
+const prompt = e => `${ESTILO} ${e.titulo}${e.subtitulo ? " (" + e.subtitulo + ")" : ""}: ${e.arte}`;
 const citaTitulo = (s, t) => { const n = norm(t); return [...String(s || "").matchAll(/\[\[([^\]|]+?)(?:\|[^\]]+?)?\]\]/g)].some(m => norm(m[1]) === n); };
 
 // ===================================================================
@@ -459,6 +461,7 @@ paginas.e = id => {
       <h1>${esc(e.titulo)}</h1>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
       <div class="meta">${e.quando ? `<span class="tag">⏱ ${esc(e.quando)}</span>` : ""}${(e.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}${mostraMestre() ? selo(e) : ""}${mostraMestre() && e.pj ? `<span class="tag">🎮 ${j ? "Jogado por " + esc(j.nome) : "Sem jogador ligado"}</span>` : ""}</div>
       ${mostraMestre() ? `<div class="acoes" style="margin-top:16px"><a class="btn cut peq" href="#editar/${encodeURIComponent(e.id)}">Editar verbete e segredos</a></div>` : ""}
+      ${mostraMestre() && !imgOk(e.imagem) && e.arte ? `<div class="aviso" style="margin-top:18px"><b>Sem imagem ainda.</b> Prompt para gerar a arte:<p style="margin:6px 0 10px" class="prompt">${esc(prompt(e))}</p><button class="btn sec peq cut" type="button" data-acao="copiar" data-texto="${esc(prompt(e))}">Copiar prompt</button> <a class="btn sec peq cut" href="#editar/${encodeURIComponent(e.id)}">Enviar imagem</a></div>` : ""}
       ${e.resumo ? `<p style="font-size:20px;font-weight:600;margin:22px 0 0">${esc(e.resumo)}</p>` : ""}
       <div class="texto">${texto(e.texto)}</div>
       ${segs.map(s => `<div class="segredo cut"><div class="rot"><span>${mostraMestre() ? "Segredo" : S.papel === "jogador" || S.verComo ? "O que você sabe" : "Revelação"}</span>${mostraMestre() ? selo(s) : ""}</div>${s.titulo ? `<h3>${esc(s.titulo)}</h3>` : ""}<div class="texto">${texto(s.texto)}</div></div>`).join("")}
@@ -489,6 +492,7 @@ paginas.editar = (id, params) => {
       <label class="campo largo"><span>Texto</span><textarea name="texto" rows="9">${esc(r.texto)}</textarea><small>Deixe uma linha em branco entre parágrafos. Use **negrito**, *itálico* e [[Nome de outro verbete]] para criar um link.</small></label>
       <div class="campo largo"><span>Imagem</span><div class="form" style="gap:10px"><input name="imagem" value="${esc(r.imagem && !r.imagem.startsWith("data:") ? r.imagem : "")}" placeholder="Cole o link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqImg" hidden></label></div>
         <div class="prev" id="prevImg">${imgOk(r.imagem) ? `<img src="${esc(r.imagem)}" alt=""><button class="link" type="button" data-acao="tirarImg">Tirar imagem</button>` : ""}</div></div>
+      <label class="campo largo"><span>Descrição para gerar a arte</span><input name="arte" maxlength="400" value="${esc(r.arte || "")}" placeholder="Como é a imagem deste verbete (usada no prompt de arte)"></label>
       <label class="campo"><span>Quando (linha do tempo)</span><input name="quando" maxlength="60" value="${esc(r.quando)}" placeholder="Ex.: Ano 2, 1987, Sessão 5"><small>Deixe vazio para não aparecer na linha do tempo.</small></label>
       <label class="campo"><span>Ordem na linha do tempo</span><input name="ordem" type="number" step="any" value="${r.ordem ?? ""}" placeholder="Ex.: 1987"><small>Um número. Os menores vêm primeiro.</small></label>
       <label class="check largo" data-so="Personagem" ${r.tipo === "Personagem" ? "" : "hidden"}><input type="checkbox" name="pj" ${r.pj ? "checked" : ""}> Herói de jogador (aparece na lista para ligar a um jogador)</label>
@@ -513,7 +517,7 @@ paginas.editar = (id, params) => {
 const lerEditor = () => {
   const f = $("edForm"); if (!f || !rasc) return;
   const r = rasc, v = n => f.elements[n].value;
-  Object.assign(r, {tipo: v("tipo"), titulo: v("titulo").trim(), subtitulo: v("subtitulo").trim(), resumo: v("resumo").trim(), texto: v("texto"), quando: v("quando").trim(),
+  Object.assign(r, {arte: v("arte").trim(), tipo: v("tipo"), titulo: v("titulo").trim(), subtitulo: v("subtitulo").trim(), resumo: v("resumo").trim(), texto: v("texto"), quando: v("quando").trim(),
     ordem: v("ordem") === "" ? null : Number(v("ordem")), pj: v("tipo") === "Personagem" && f.elements.pj.checked,
     tags: v("tags").split(",").map(t => t.trim()).filter(Boolean)});
   const link = v("imagem").trim();
@@ -527,7 +531,7 @@ const lerEditor = () => {
   });
 };
 
-const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
+const limpaEntrada = e => ({tipo: e.tipo, titulo: e.titulo, subtitulo: e.subtitulo || "", resumo: e.resumo || "", texto: e.texto || "", imagem: e.imagem || "", tags: e.tags || [], arte: e.arte || "", quando: e.quando || "", ordem: e.ordem ?? null, pj: !!e.pj, visivel: e.visivel, personagens: e.personagens || [], leitores: leitoresDe(e, true), t: e.t || Date.now()});
 const limpaSegredo = s => ({entrada: s.entrada, titulo: s.titulo || "", texto: s.texto || "", visivel: s.visivel, personagens: s.personagens || [], leitores: leitoresDe(s, false), ordem: s.ordem ?? 0});
 
 const salvarEditor = async () => {
@@ -587,7 +591,8 @@ paginas.mundo = () => {
     <div class="campo largo"><span>Imagem de capa</span><div class="form" style="gap:10px"><input name="capa" value="${esc(m.capa && !m.capa.startsWith("data:") ? m.capa : "")}" placeholder="Link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqCapa" hidden></label></div>
       <div class="prev" id="prevCapa">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="" style="width:200px">` : ""}</div></div>
   </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>
-  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (personagens, grupos, lugares e a linha do tempo do começo da história) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar">Importar universo de Invencível</button></div></div>` : ""}`;
+  ${(() => { const l = S.entradas.filter(e => !imgOk(e.imagem) && e.arte); return l.length ? `<div class="painel cut" style="margin-top:24px"><h2>Artes que faltam</h2><p class="mut" style="margin:0 0 12px">${l.length} verbetes ainda sem imagem. Estes são os prompts para gerar cada uma. Depois é só abrir o verbete e enviar a imagem.</p><textarea id="promptsArte" rows="8" readonly>${esc(l.map(e => prompt(e)).join("\n\n"))}</textarea><div class="acoes"><button class="btn sec cut" type="button" data-acao="copiar" data-de="promptsArte">Copiar todos</button></div></div>` : ""; })()}
+  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar">Importar universo de Invencível</button></div></div>` : ""}`;
 };
 let capaNova = null;
 
@@ -667,6 +672,7 @@ document.addEventListener("click", async e => {
     const ops = [{col: "portal_entradas", id: rasc.id, apagar: true}, ...S.segredos.filter(s => s.entrada === rasc.id).map(s => ({col: "portal_segredos", id: s.id, apagar: true}))];
     try { await api.lote(ops); ops.forEach(aplicarLocal); sujo = false; rasc = null; toast("Verbete apagado."); location.hash = "#wiki"; } catch (err) { toast("Não consegui apagar: " + err.message, true); }
   }
+  if (a === "copiar") { try { await navigator.clipboard.writeText(b.dataset.texto || $(b.dataset.de)?.value || ""); toast("Copiado."); } catch (err) { toast("Não deu para copiar. Selecione o texto e copie à mão.", true); } }
   if (a === "importar") {
     const P = PACOTE_INVENCIVEL, ids = new Set(S.entradas.map(e => e.id)), nomes = new Set(S.entradas.map(e => norm(e.titulo)));
     const novas = P.entradas.filter(e => !ids.has(e.id) && !nomes.has(norm(e.titulo))), entram = new Set(novas.map(e => e.id));
