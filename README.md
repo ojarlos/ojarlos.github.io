@@ -36,6 +36,12 @@ O painel de admin fica em `seusite/#admin` (tem um link "Área do Jarlos" no rod
            && request.auth.token.email == "SEU-EMAIL@gmail.com"
            && request.auth.token.email_verified == true;
        }
+       // portal do mestre: jogador liberado por você
+       function jogador() {
+         return request.auth != null
+           && exists(/databases/$(database)/documents/portal_jogadores/$(request.auth.uid))
+           && get(/databases/$(database)/documents/portal_jogadores/$(request.auth.uid)).data.aprovado == true;
+       }
        match /site/conteudo {
          allow read: if true;
          allow write: if souEu();
@@ -64,6 +70,35 @@ O painel de admin fica em `seusite/#admin` (tem um link "Área do Jarlos" no rod
            && request.resource.data.nome is string && request.resource.data.nome.size() <= 60
            && request.resource.data.t is int;
          allow read, delete: if souEu();
+       }
+       // ===== portal do mestre (ojarlos.github.io/rpg) =====
+       match /portal/{doc} {
+         allow read: if true;
+         allow write: if souEu();
+       }
+       // cada jogador entra com Google e pede acesso; só você libera e escolhe o herói
+       match /portal_jogadores/{uid} {
+         allow read: if souEu() || (request.auth != null && request.auth.uid == uid);
+         allow create: if request.auth != null && request.auth.uid == uid
+           && request.auth.token.email_verified == true
+           && request.resource.data.keys().hasOnly(['nome', 'email', 'foto', 'aprovado', 'personagem', 't'])
+           && request.resource.data.aprovado == false && request.resource.data.personagem == ''
+           && request.resource.data.nome is string && request.resource.data.nome.size() > 0 && request.resource.data.nome.size() <= 60
+           && request.resource.data.email == request.auth.token.email
+           && request.resource.data.foto is string && request.resource.data.foto.size() <= 500
+           && request.resource.data.t is int;
+         allow update, delete: if souEu();
+       }
+       // verbetes e segredos: o jogador só lê o que o herói dele sabe
+       match /portal_entradas/{id} {
+         allow read: if resource.data.visivel == 'publico' || souEu()
+           || (jogador() && (resource.data.visivel == 'todos' || request.auth.uid in resource.data.leitores));
+         allow write: if souEu();
+       }
+       match /portal_segredos/{id} {
+         allow read: if resource.data.visivel == 'publico' || souEu()
+           || (jogador() && (resource.data.visivel == 'todos' || request.auth.uid in resource.data.leitores));
+         allow write: if souEu();
        }
      }
    }
@@ -118,6 +153,30 @@ Se quiser usar só uma plataforma, é só não criar os segredos da outra.
 **Jogos sem platina:** no painel, na caixa Steam e PlayStation, cada jogo recente tem uma lista "Fim da história". Escolha a conquista ou troféu que você ganha ao terminar a história e salve. Quando você ganhar, o jogo aparece como zerado pra confirmar.
 
 **Zerou a missão atual?** Se o jogo da missão atual for zerado (platina, 100% ou a conquista de fim da história), ele vai sozinho para "Missões cumpridas" e o primeiro da fila vira a missão atual. O site já mostra a troca na hora e, quando você abrir o painel, ela fica salva.
+
+## Parte 4: portal do mestre (aba RPG)
+
+A aba **RPG** do site leva para `https://ojarlos.github.io/rpg/`, o portal da sua campanha: wiki do universo, linha do tempo e personagens. As mesas, fichas e ideias da galera continuam no site, em `https://ojarlos.github.io/#mesas` (tem link no rodapé do portal).
+
+**Ligar (uma vez só):** no Firebase, abra **Firestore Database > Regras**, cole as regras da Parte 2 inteiras (elas já incluem o portal), troque `SEU-EMAIL@gmail.com` pelo seu e-mail e clique em **Publicar**.
+
+**Como você usa (mestre)**
+1. Entre em `ojarlos.github.io/rpg` e clique em **Entrar** com a mesma conta Google do painel. Você vê tudo e ganha as abas **Jogadores** e **Mundo**.
+2. Em **Mundo**, dê nome, introdução e capa para o universo.
+3. Na **Wiki**, crie verbetes (personagem, lugar, organização, evento, poder, item). Escreva `[[Nome de outro verbete]]` no texto para criar um link. Preencha **Quando** e **Ordem** para o verbete entrar na linha do tempo.
+4. Nos heróis da mesa, marque **Herói de jogador**.
+5. Em cada verbete escolha quem vê: **Público** (qualquer visitante), **Todos os jogadores**, **Só alguns personagens** ou **Só o mestre** (rascunho).
+6. Use **Segredos e revelações** para partes que só alguns heróis sabem. Cada segredo tem a sua lista de quem sabe.
+7. No topo, **Ver como** mostra o portal exatamente como um herói (ou um visitante) vê.
+
+**Como os jogadores entram**
+1. Mande o link `ojarlos.github.io/rpg`. O jogador clica em **Entrar** com Google e pede acesso.
+2. Em **Jogadores**, clique em **Liberar** e escolha o herói dele.
+3. Pronto: ele vê o que é de todos os jogadores, o verbete do próprio herói e os segredos que o herói dele sabe. O resto fica protegido pelas regras do Firebase, então nem olhando o código dá para ver.
+
+**Testar sem mexer em nada:** abra `ojarlos.github.io/rpg/?teste`. Aparece um universo de exemplo salvo só no seu navegador, com um seletor para ver como mestre, jogador ou visitante.
+
+---
 
 ## Dicas
 

@@ -483,7 +483,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 <header><div class="wrap">
   <a class="logo" href="#inicio" id="logo">JARLOS<span>.</span></a>
   <nav aria-label="Seções" id="nav">
-    <a href="#inicio">Início</a><a href="#fila">Fila</a><a href="#zerados">Zerados</a><a href="#resident">Resident Evil</a><a href="#rpg">Mesas de RPG</a><a href="#recomendacoes">Recomendações</a><a href="#cupons" id="navCupons" hidden>Cupons</a>
+    <a href="#inicio">Início</a><a href="#fila">Fila</a><a href="#zerados">Zerados</a><a href="#resident">Resident Evil</a><a href="rpg/">RPG</a><a href="#recomendacoes">Recomendações</a><a href="#cupons" id="navCupons" hidden>Cupons</a>
   </nav>
 </div></header>
 
@@ -549,7 +549,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <div id="reJogo"></div>
   </div></section>
 
-  <section class="view pag" id="v-rpg" hidden><div class="wrap">
+  <section class="view pag" id="v-mesas" hidden><div class="wrap">
     <div class="cab mestre"><img class="cut" id="avatarMestre" src="img/avatar.webp" alt="Avatar de Jarlos como super-herói"><div><span class="rot">Mesas de RPG</span><h2>O quartel-general</h2><p>Campanhas de supers e outras que eu mestro ou jogo, as fichas dos heróis e as ideias da galera para a mesa.</p></div></div>
     <div class="tabs" id="rpgTabs" role="toolbar" aria-label="Partes do quartel-general"></div>
     <div class="rpgParte" data-parte="mestre"><div class="mesas" id="mesasMestre"></div></div>
@@ -810,7 +810,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     const q = b.dataset.quiz;
     if (q === "denovo") { quizPasso = 0; quizPontos = {}; return desenharQuiz(); }
     if (q === "compartilhar") {
-      const txt = `Fiz o quiz do oJarlos e eu seria ${b.dataset.h}! E você?`, url = "https://ojarlos.github.io/#rpg";
+      const txt = `Fiz o quiz do oJarlos e eu seria ${b.dataset.h}! E você?`, url = "https://ojarlos.github.io/#mesas";
       try { if (navigator.share) await navigator.share({title: "Qual herói você seria?", text: txt, url}); else { await navigator.clipboard.writeText(`${txt} ${url}`); $("quiz").querySelector(".qMsg").textContent = "Copiado! É só colar onde quiser."; } } catch (er) {}
       return;
     }
@@ -821,7 +821,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
   // ---------- quartel-general: partes ----------
   const pdfLink = v => { v = String(v || "").trim(); if (!v) return "";
-    if (/^(pdf:|data:application\/pdf)/.test(v)) return `<a class="verFicha" href="#rpg" data-pdf="${esc(v)}">Ver ficha completa (PDF) ↗</a>`;
+    if (/^(pdf:|data:application\/pdf)/.test(v)) return `<a class="verFicha" href="#mesas" data-pdf="${esc(v)}">Ver ficha completa (PDF) ↗</a>`;
     return seguro(v) ? `<a class="verFicha" href="${esc(seguro(v))}" target="_blank" rel="noopener">Ver ficha completa ↗</a>` : ""; };
   const COR_IDEIA = {"História": "var(--blue)", "Personagem": "var(--gold)", "Vilão": "var(--red)", "Plot": "var(--teal)"};
   let rpgAtual = "mestre"; try { rpgAtual = localStorage.getItem("jarlos-rpg") || "mestre"; } catch (e) {}
@@ -1529,8 +1529,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   const hot = window.claude?.hot;
 
   // ---------- navegação por abas ----------
-  const views = ["inicio", "fila", "zerados", "resident", "rpg", "recomendacoes", "cupons", "admin"];
+  const views = ["inicio", "fila", "zerados", "resident", "mesas", "recomendacoes", "cupons", "admin"];
   const ir = () => {
+    if (location.hash === "#rpg") { location.replace("rpg/"); return; } // a aba RPG agora é o portal do mestre
     const v = views.includes(location.hash.slice(1)) ? location.hash.slice(1) : "inicio";
     views.forEach(x => $("v-" + x).hidden = x !== v);
     if (v === "admin" && (usuario || (!CONF && rasc))) { carregarSugs(); if (backups === null) carregarBackups(); }
