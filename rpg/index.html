@@ -197,6 +197,7 @@ footer a{color:#c3cce0}footer a:hover{color:#fff}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="../firebase-config.js"></script>
+<script src="invencivel.js"></script>
 <script>
 "use strict";
 {
@@ -272,31 +273,29 @@ const firebase = async () => {
 
 // modo de teste: tudo fica neste navegador, com um seletor de "quem sou eu"
 const local = () => {
-  const K = "portal-mestre-teste";
+  const K = "portal-mestre-teste-inv";
   const ler = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
   let db = ler();
   if (!db) {
-    const e = (id, tipo, titulo, sub, resumo, texto, extra = {}) => ({id, tipo, titulo, subtitulo: sub, resumo, texto, imagem: "", tags: [], quando: "", ordem: null, pj: false, visivel: "todos", personagens: [], leitores: [], ...extra});
+    const P = typeof PACOTE_INVENCIVEL !== "undefined" ? copia(PACOTE_INVENCIVEL) : {mundo: {nome: "Universo de teste"}, entradas: [], segredos: []};
+    const base = {imagem: "", tags: [], quando: "", ordem: null, pj: false, personagens: [], leitores: []};
     db = {
       papel: "mestre",
-      mundo: {nome: "Universo de teste", subtitulo: "Um mundo de supers para experimentar o portal", intro: "Este é o modo de teste. Nada aqui vai para o site de verdade. Use o seletor lá embaixo para ver o portal como mestre, como um jogador ou como visitante.", capa: ""},
+      mundo: {...P.mundo, intro: P.mundo.intro + "\n\n*Prévia de teste: as mudanças ficam salvas só neste navegador. Use o seletor lá embaixo para ver como mestre, jogador ou visitante.*"},
       jogadores: [
-        {id: "u-ana", nome: "Ana", email: "ana@exemplo.com", foto: "", aprovado: true, personagem: "faisca", t: 1},
-        {id: "u-beto", nome: "Beto", email: "beto@exemplo.com", foto: "", aprovado: true, personagem: "muralha", t: 2},
+        {id: "u-ana", nome: "Ana", email: "ana@exemplo.com", foto: "", aprovado: true, personagem: "pj-faisca", t: 1},
+        {id: "u-beto", nome: "Beto", email: "beto@exemplo.com", foto: "", aprovado: true, personagem: "pj-muralha", t: 2},
         {id: "u-caio", nome: "Caio", email: "caio@exemplo.com", foto: "", aprovado: false, personagem: "", t: 3}
       ],
       entradas: [
-        e("faisca", "Personagem", "Faísca", "Velocista, 17 anos", "Estudante que ganhou poderes depois do apagão.", "Descobriu os poderes no dia do **Grande Apagão**. Treina escondida no [[Porto Velho]] e quer entrar para a [[Liga Aurora]].", {pj: true, visivel: "todos", quando: "Ano 1", ordem: 1}),
-        e("muralha", "Personagem", "Muralha", "Pele de pedra", "Ex-segurança, protege o bairro.", "Trabalhou anos no [[Porto Velho]] antes de virar herói. Confia pouco na [[Liga Aurora]].", {pj: true, visivel: "todos"}),
-        e("aurora", "Organização", "Liga Aurora", "Os heróis oficiais da cidade", "A equipe que o governo mostra na TV.", "Sede no alto da cidade. Recruta jovens com poderes todo ano.", {visivel: "publico"}),
-        e("porto", "Lugar", "Porto Velho", "Zona portuária", "Galpões abandonados e muita coisa escondida.", "Onde a [[Faísca]] treina. Ninguém sabe quem é o dono dos galpões.", {visivel: "todos"}),
-        e("apagao", "Evento", "O Grande Apagão", "A noite em que tudo começou", "A cidade inteira ficou 9 horas sem luz.", "Depois daquela noite, dezenas de pessoas acordaram com poderes.", {visivel: "publico", quando: "Ano 0", ordem: 0}),
-        e("traidor", "Personagem", "Diretor Sombra", "Líder secreto", "Ninguém sabe quem ele é.", "Controla a [[Liga Aurora]] por trás dos panos.", {visivel: "alguns", personagens: ["faisca"]}),
-        e("plano", "Evento", "Operação Eclipse", "Plano do vilão", "Só o mestre sabe.", "Um segundo apagão, maior que o primeiro.", {visivel: "mestre", quando: "Ano 3", ordem: 3})
+        ...P.entradas.map(e => ({...base, ...e})),
+        {...base, id: "pj-faisca", tipo: "Personagem", titulo: "Faísca", subtitulo: "Velocista, 17 anos (exemplo)", resumo: "Recruta novata da GDA.", texto: "Ganhou poderes há poucos meses e foi recrutada pela [[Agência de Defesa Global]]. É fã declarada de [[Omni-Man]].", pj: true, visivel: "todos", t: 9},
+        {...base, id: "pj-muralha", tipo: "Personagem", titulo: "Muralha", subtitulo: "Pele de pedra (exemplo)", resumo: "Ex-segurança, agora herói de bairro.", texto: "Não confia muito na [[Agência de Defesa Global]], mas aceitou trabalhar com [[Cecil Stedman]] em troca de proteção para a família.", pj: true, visivel: "todos", t: 8}
       ],
       segredos: [
-        {id: "s1", entrada: "aurora", titulo: "O recrutamento é uma fachada", texto: "Os jovens recrutados somem depois de seis meses.", visivel: "alguns", personagens: ["faisca"], leitores: [], ordem: 1},
-        {id: "s2", entrada: "porto", titulo: "Os galpões são da Liga", texto: "Muralha viu o símbolo da [[Liga Aurora]] num contêiner.", visivel: "alguns", personagens: ["muralha"], leitores: [], ordem: 1}
+        ...P.segredos,
+        {id: "t-s1", entrada: "inv-ev-massacre", titulo: "Algo não bate", texto: "Faísca reparou que [[Omni-Man]] chegou à base antes de qualquer alarme tocar.", visivel: "alguns", personagens: ["pj-faisca"], leitores: [], ordem: 1},
+        {id: "t-s2", entrada: "inv-cecil", titulo: "O acordo de Muralha", texto: "Cecil prometeu esconder a família de Muralha se ele vigiar os [[Novos Guardiões do Globo]].", visivel: "alguns", personagens: ["pj-muralha"], leitores: [], ordem: 2}
       ]
     };
   }
@@ -587,7 +586,8 @@ paginas.mundo = () => {
     <label class="campo largo"><span>Introdução</span><textarea name="intro" rows="6">${esc(m.intro || "")}</textarea><small>Pode usar [[links]] para verbetes públicos.</small></label>
     <div class="campo largo"><span>Imagem de capa</span><div class="form" style="gap:10px"><input name="capa" value="${esc(m.capa && !m.capa.startsWith("data:") ? m.capa : "")}" placeholder="Link de uma imagem (https://…)"><label class="btn sec cut" style="justify-content:center">Enviar do computador<input type="file" accept="image/*" id="arqCapa" hidden></label></div>
       <div class="prev" id="prevCapa">${imgOk(m.capa) ? `<img src="${esc(m.capa)}" alt="" style="width:200px">` : ""}</div></div>
-  </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>`;
+  </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>
+  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (personagens, grupos, lugares e a linha do tempo do começo da história) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar">Importar universo de Invencível</button></div></div>` : ""}`;
 };
 let capaNova = null;
 
@@ -666,6 +666,19 @@ document.addEventListener("click", async e => {
     if (!confirm(`Apagar "${rasc.titulo}" e todos os segredos dele? Isso não tem volta.`)) return;
     const ops = [{col: "portal_entradas", id: rasc.id, apagar: true}, ...S.segredos.filter(s => s.entrada === rasc.id).map(s => ({col: "portal_segredos", id: s.id, apagar: true}))];
     try { await api.lote(ops); ops.forEach(aplicarLocal); sujo = false; rasc = null; toast("Verbete apagado."); location.hash = "#wiki"; } catch (err) { toast("Não consegui apagar: " + err.message, true); }
+  }
+  if (a === "importar") {
+    const P = PACOTE_INVENCIVEL, ids = new Set(S.entradas.map(e => e.id)), nomes = new Set(S.entradas.map(e => norm(e.titulo)));
+    const novas = P.entradas.filter(e => !ids.has(e.id) && !nomes.has(norm(e.titulo))), entram = new Set(novas.map(e => e.id));
+    const segs = P.segredos.filter(x => entram.has(x.entrada) && !S.segredos.some(y => y.id === x.id));
+    if (!novas.length) { toast("Esses verbetes já estão no seu portal."); return; }
+    const ops = [...novas.map((e, i) => ({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, t: Date.now() - i})})), ...segs.map(x => ({col: "portal_segredos", id: x.id, dados: limpaSegredo(x)}))];
+    b.disabled = true;
+    try {
+      await api.lote(ops); ops.forEach(aplicarLocal);
+      if (!S.mundo?.nome) { await api.salvarMundo(P.mundo); S.mundo = copia(P.mundo); }
+      toast(`${novas.length} verbetes e ${segs.length} segredos importados.`); location.hash = "#wiki";
+    } catch (err) { b.disabled = false; toast("Não consegui importar: " + err.message, true); }
   }
   if (a === "aprovar" || a === "remover") {
     const uid = b.closest("[data-uid]").dataset.uid, j = S.jogadores.find(x => x.id === uid);
