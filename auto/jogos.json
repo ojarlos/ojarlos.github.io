@@ -1,15 +1,492 @@
 {
-  "atualizado": "2026-12-21T00:24:16.736Z",
+  "atualizado": "2026-12-21T10:37:44.905Z",
   "steamVarrido": true,
   "recentes": [
+    {
+      "id": "steam:924970",
+      "titulo": "Back 4 Blood",
+      "plataforma": "PC",
+      "horas": 2,
+      "capa": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/924970/header.jpg",
+      "progresso": 12,
+      "conquistas": "11/93",
+      "ultimaVez": "2026-12-21T03:09:47.000Z",
+      "lista": [
+        {
+          "id": "Achievement_GrabBag_001",
+          "nome": "Boas-vindas ao apocalipse",
+          "ok": true
+        },
+        {
+          "id": "Achievement_Campaign_001",
+          "nome": "Pagando o preço",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_002",
+          "nome": "Por minha conta",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_003",
+          "nome": "O café da manhã pode esperar",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_004",
+          "nome": "Nossos inimigos serão exter-MINA-dos",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_005",
+          "nome": "Recruta do ato 1",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_006",
+          "nome": "Veterano do ato 1",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_007",
+          "nome": "Sentinela do ato 1",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_008",
+          "nome": "Dando uma mãozinha",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_009",
+          "nome": "Ralo abaixo",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_010",
+          "nome": "Proporções bíblicas",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_012",
+          "nome": "Recruta do ato 2",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_013",
+          "nome": "Veterano do ato 2",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_014",
+          "nome": "Sentinela do ato 2",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_011",
+          "nome": "Não vai devorar o meu vizinho",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_015",
+          "nome": "Pavimentado com intestinos",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_017",
+          "nome": "Recruta do ato 3",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_018",
+          "nome": "Veterano do ato 3",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_019",
+          "nome": "Sentinela do ato 3",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_021",
+          "nome": "Recruta do ato 4",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_022",
+          "nome": "Veterano do ato 4",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Campaign_023",
+          "nome": "Sentinela do ato 4",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Enemy_001",
+          "nome": "Limpeza Contagiante!",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Enemy_003",
+          "nome": "Boca fechada não entra mosquito",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Enemy_015",
+          "nome": "Festa Destruidora",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Enemy_016",
+          "nome": "Autodestruição",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Enemy_017",
+          "nome": "Força bruta",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_003",
+          "nome": "Sem tempo para soneca",
+          "ok": true
+        },
+        {
+          "id": "Achievement_GrabBag_004",
+          "nome": "Orgulho de Hipócrates",
+          "ok": true
+        },
+        {
+          "id": "Achievement_GrabBag_005",
+          "nome": "Carga compartilhada",
+          "ok": true
+        },
+        {
+          "id": "Achievement_GrabBag_006",
+          "nome": "Não pergunte…",
+          "ok": true
+        },
+        {
+          "id": "Achievement_GrabBag_010",
+          "nome": "Esquadrão de limpeza",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_012",
+          "nome": "Expandindo o arsenal",
+          "ok": true
+        },
+        {
+          "id": "Achievement_GrabBag_013",
+          "nome": "Éramos oito",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_016",
+          "nome": "Em formação",
+          "ok": true
+        },
+        {
+          "id": "Achievement_GrabBag_017",
+          "nome": "Pacifista do apocalipse",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_018",
+          "nome": "Quieto demais",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_020",
+          "nome": "Cartas sobre a mesa",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_021",
+          "nome": "Herói da jukebox",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_023",
+          "nome": "Nêmesis",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Weapon_009",
+          "nome": "Caído, mas não acabado",
+          "ok": true
+        },
+        {
+          "id": "Achievement_Weapon_011",
+          "nome": "Risca-faca",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Weapon_012",
+          "nome": "Smörgåsbord",
+          "ok": false
+        },
+        {
+          "id": "Achievement_Weapon_017",
+          "nome": "Braço armado",
+          "ok": false
+        },
+        {
+          "id": "Achievement_PvP_004",
+          "nome": "Enxameou",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_002",
+          "nome": "Mala sem alça",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_028",
+          "nome": "Mensageiro",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_029",
+          "nome": "Limpador de superfícies",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_030",
+          "nome": "De raiz",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_031",
+          "nome": "Cheio de cobre",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_032",
+          "nome": "Perigoso de ir sozinho",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_033",
+          "nome": "Criptozoologista",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_034",
+          "nome": "Noite da cerca viva",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_035",
+          "nome": "Crédito extra",
+          "ok": false
+        },
+        {
+          "id": "Achievement_GrabBag_036",
+          "nome": "Cuidado onde pisa",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_001",
+          "nome": "Mestre Espeleólogo",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_002",
+          "nome": "Poder esmagador",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_003",
+          "nome": "Mestre dos Totens",
+          "ok": true
+        },
+        {
+          "id": "Achievement_DLC1_004",
+          "nome": "Usando o cabeção",
+          "ok": true
+        },
+        {
+          "id": "Achievement_DLC1_005",
+          "nome": "Seleção não-natural",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_006",
+          "nome": "Ventrículo esquerdo",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_007",
+          "nome": "Não Restará Pedra Sobre Pedra",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_008",
+          "nome": "Graal profano",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_009",
+          "nome": "Elevação precária",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_010",
+          "nome": "Retornar",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_011",
+          "nome": "Ao redor do rio",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC1_012",
+          "nome": "Sonho impossível",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_001",
+          "nome": "Recruta do Ato 5",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_002",
+          "nome": "Veterano do Ato 5",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_003",
+          "nome": "Sentinela do Ato 5",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_004",
+          "nome": "Ás do Ato 5",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_005",
+          "nome": "Sem saída à esquerda",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_006",
+          "nome": "Joga o jarro na cabeça",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_007",
+          "nome": "Garras de força maior",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_008",
+          "nome": "Quem atira nos Atiradores?",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_009",
+          "nome": "Arcou os custos",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_011",
+          "nome": "Cortina de fumaça",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_012",
+          "nome": "É uma cilada",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_013",
+          "nome": "De sacola cheia",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC2_014",
+          "nome": "Refeição balanceada",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_001",
+          "nome": "Recruta do ato 6",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_002",
+          "nome": "Veterano do ato 6",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_003",
+          "nome": "Sentinela do ato 6",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_004",
+          "nome": "Ás do ato 6",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_005",
+          "nome": "Esconderijo Secreto",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_006",
+          "nome": "Justiça Feita",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_007",
+          "nome": "Tá Tudo Ótimo",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_008",
+          "nome": "Um Verme Daqueles",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_009",
+          "nome": "Tudo Ou Nada",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_010",
+          "nome": "Caminho Para a Glória",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_011",
+          "nome": "Vigilância Constante",
+          "ok": true
+        },
+        {
+          "id": "Achievement_DLC3_012",
+          "nome": "Cozido",
+          "ok": false
+        },
+        {
+          "id": "Achievement_DLC3_013",
+          "nome": "LAW e Aperitivo",
+          "ok": false
+        }
+      ]
+    },
     {
       "id": "psn:NPWR13567_00",
       "titulo": "LEGO® MARVEL Super Heroes 2",
       "plataforma": "PS4",
-      "horas": 64,
+      "horas": 65,
       "progresso": 80,
       "conquistas": "56/76",
-      "ultimaVez": "2026-12-20T04:43:23.970000Z",
+      "ultimaVez": "2026-12-21T01:32:52.780000Z",
       "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202010/2921/laWnxVU5DltzFjuE1FC9aJJc.jpg",
       "lista": [
         {
