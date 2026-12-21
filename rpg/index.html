@@ -431,7 +431,8 @@ nav a[aria-current=page]{color:#000}
 
 <script src="../firebase-config.js"></script>
 <script src="invencivel.js?v=4"></script>
-<script src="mapas.js?v=2"></script>
+<script src="brasil.js?v=1"></script>
+<script src="mapas.js?v=3"></script>
 <script>
 "use strict";
 {
@@ -509,11 +510,12 @@ const firebase = async () => {
 
 // modo de teste: tudo fica neste navegador, com um seletor de "quem sou eu"
 const local = () => {
-  const K = "portal-mestre-teste-inv5";
+  const K = "portal-mestre-teste-inv6";
   const ler = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
   let db = ler();
   if (!db) {
     const P = typeof PACOTE_INVENCIVEL !== "undefined" ? copia(PACOTE_INVENCIVEL) : {mundo: {nome: "Universo de teste"}, entradas: [], segredos: []};
+    if (typeof PACOTE_BRASIL !== "undefined") { P.entradas.push(...copia(PACOTE_BRASIL.entradas)); P.segredos.push(...copia(PACOTE_BRASIL.segredos)); P.mundo = {...P.mundo, nome: PACOTE_BRASIL.mundo.nome, intro: PACOTE_BRASIL.mundo.intro}; }
     const base = {imagem: "", tags: [], quando: "", ordem: null, pj: false, personagens: [], leitores: []};
     db = {
       papel: "mestre",
@@ -825,7 +827,7 @@ const recalcularLeitores = async () => {
 // Pinos: e.mapa = {m: "terra" | "galaxia", x, y} (em % do mapa).
 // Quem está num lugar: e.local = id do verbete com pino (personagens, grupos, eventos...).
 // Tudo sai de entradas(), então o mapa só mostra o que a pessoa pode ver.
-const MAPAS = {terra: ["Terra", 1000 / 460], galaxia: ["Galáxia", 16 / 9]};
+const MAPAS = {terra: ["Terra", 1000 / 460], brasil: ["Brasil", 1], galaxia: ["Galáxia", 16 / 9]};
 let mapaAtual = "terra", zoom = 1, px = 0, py = 0, mapaEdit = false, sel = "", colocar = "", filtroPino = "", buscaMapa = "", voo = "";
 const imgMapa = {}; // imagem de fundo enviada pelo mestre (substitui o desenho padrão)
 const GRUPOS = [["Personagem", "Personagens", "personagem"], ["Organização", "Organizações", "organização"], ["Raça", "Raças", "raça"], ["Evento", "Acontecimentos", "acontecimento"], ["*", "Outros", "outro"]];
@@ -835,6 +837,13 @@ const svgTerra = () => `<svg viewBox="0 0 1000 460" preserveAspectRatio="none" a
   <pattern id="pontos" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r=".9" fill="rgba(62,240,255,.35)"/></pattern></defs>
   <g stroke="rgba(62,240,255,.10)" stroke-width=".8">${Array.from({length: 13}, (_, i) => `<line x1="${i * 1000 / 12}" y1="0" x2="${i * 1000 / 12}" y2="460"/>`).join("")}${Array.from({length: 7}, (_, i) => `<line x1="0" y1="${i * 460 / 6}" x2="1000" y2="${i * 460 / 6}"/>`).join("")}</g>
   <path d="${typeof MAPA_TERRA !== "undefined" ? MAPA_TERRA : ""}" fill="url(#pontos)" stroke="#3ef0ff" stroke-width=".9" stroke-linejoin="round" filter="url(#brilho)"/></svg>`;
+const svgBrasil = () => { const B = typeof MAPA_BRASIL !== "undefined" ? MAPA_BRASIL : {}; return `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><defs>
+  <filter id="brilhoBr" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="pontosBr" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1" fill="rgba(62,240,255,.38)"/></pattern></defs>
+  <g stroke="rgba(62,240,255,.10)" stroke-width=".8">${Array.from({length: 11}, (_, i) => `<line x1="${i * 100}" y1="0" x2="${i * 100}" y2="1000"/><line x1="0" y1="${i * 100}" x2="1000" y2="${i * 100}"/>`).join("")}</g>
+  <path d="${B.vizinhos || ""}" fill="rgba(62,240,255,.04)" stroke="rgba(62,240,255,.32)" stroke-width="1" stroke-linejoin="round"/>
+  <path d="${B.pais || ""}" fill="url(#pontosBr)" stroke="#3ef0ff" stroke-width="1.6" stroke-linejoin="round" filter="url(#brilhoBr)"/>
+  <path d="${B.estados || ""}" fill="none" stroke="rgba(62,240,255,.38)" stroke-width=".8" stroke-linejoin="round"/></svg>`; };
 const svgGalaxia = (() => {
   let cache = "";
   return () => {
@@ -883,26 +892,28 @@ const painelIndice = () => {
       ${tipos.length > 1 ? `<div class="chipsIdx"><button class="chip" data-fpino="" aria-pressed="${!filtroPino}">Tudo</button>${tipos.map(t => `<button class="chip" data-fpino="${esc(t)}" aria-pressed="${filtroPino === t}">${esc(t)}</button>`).join("")}</div>` : ""}</div>
       <div id="listaIdx">${listaIndice()}</div>`;
   }
-  const l = aqui(e.id), terra = mapaAtual === "galaxia" && norm(e.titulo) === "terra" && pinos("terra").length;
+  const l = aqui(e.id), terra = mapaAtual === "galaxia" && norm(e.titulo) === "terra" && pinos("terra").length ? ["terra", "Ver mapa da Terra"] : mapaAtual === "terra" && norm(e.titulo) === "brasil" && pinos("brasil").length ? ["brasil", "Ver mapa do Brasil"] : null;
   return `<button class="link voltar" type="button" data-acao="voltarIdx">← Todos os lugares</button>
     <div class="ficha" style="--c:${corTipo(e.tipo)}">
       ${imgOk(e.imagem) ? `<img src="${esc(e.imagem)}" alt="">` : ""}
       <span class="tipo" style="background:none;padding:0;border:0;box-shadow:none;transform:none">${esc(e.tipo)}</span><h2>${esc(e.titulo)}</h2>${e.subtitulo ? `<div class="sub">${esc(e.subtitulo)}</div>` : ""}
       ${e.resumo ? `<p>${esc(e.resumo)}</p>` : ""}
-      <div class="acoes" style="margin-top:12px"><a class="btn peq cut" href="#e/${encodeURIComponent(e.id)}">Abrir verbete</a>${terra ? `<button class="btn sec peq cut" type="button" data-mapa="terra">Ver mapa da Terra</button>` : ""}${mapaEdit && mostraMestre() ? `<button class="btn perigo peq cut" type="button" data-acao="tirarPino">Tirar do mapa</button>` : ""}</div>
+      <div class="acoes" style="margin-top:12px"><a class="btn peq cut" href="#e/${encodeURIComponent(e.id)}">Abrir verbete</a>${terra ? `<button class="btn sec peq cut" type="button" data-mapa="${terra[0]}">${terra[1]}</button>` : ""}${mapaEdit && mostraMestre() ? `<button class="btn perigo peq cut" type="button" data-acao="tirarPino">Tirar do mapa</button>` : ""}</div>
     </div>
     ${GRUPOS.map(([t, n]) => { const g = l.filter(x => t === "*" ? !GRUPOS.some(gg => gg[0] === x.tipo) : x.tipo === t).sort((a, b) => t === "Evento" ? (+a.ordem || 0) - (+b.ordem || 0) : a.titulo.localeCompare(b.titulo)); return g.length ? `<div class="grupoIdx"><span class="rot">${n} · ${g.length}</span>${g.map(x => mini(x, t === "Evento" && x.quando ? x.quando : undefined)).join("")}</div>` : ""; }).join("")}
     ${!l.length ? `<p class="mut">${mostraMestre() ? "Ninguém ligado a este lugar ainda. No editor de um verbete, use o campo \"Onde fica\"." : "Nada registrado aqui ainda."}</p>` : ""}`;
 };
 
 // acha no portal o verbete equivalente ao do pacote (pelo id ou pelo nome, inclusive o nome antigo em inglês)
+const PACOTES = () => ({inv: typeof PACOTE_INVENCIVEL !== "undefined" ? PACOTE_INVENCIVEL : null, br: typeof PACOTE_BRASIL !== "undefined" ? PACOTE_BRASIL : null});
 const doPacote = p => {
-  const M = PACOTE_INVENCIVEL.nomesOficiais || [], nomes = new Set([norm(p.titulo), ...M.filter(([, para]) => norm(para) === norm(p.titulo)).map(([de]) => norm(de))]);
+  const M = PACOTES().inv?.nomesOficiais || [], nomes = new Set([norm(p.titulo), ...M.filter(([, para]) => norm(para) === norm(p.titulo)).map(([de]) => norm(de))]);
   return S.entradas.find(e => e.id === p.id) || S.entradas.find(e => nomes.has(norm(e.titulo)));
 };
 const opsSugeridos = () => {
-  if (typeof PACOTE_INVENCIVEL === "undefined") return [];
-  const P = PACOTE_INVENCIVEL.entradas, ids = new Map(P.map(p => [p.id, doPacote(p)?.id]));
+  const P = Object.values(PACOTES()).filter(Boolean).flatMap(x => x.entradas);
+  if (!P.length) return [];
+  const ids = new Map(P.map(p => [p.id, doPacote(p)?.id]));
   if (![...ids.values()].some(Boolean)) return []; // universo ainda não importado
   // lugares que entraram no pacote depois da importação são criados junto
   const novos = P.filter(p => p.mapa && !ids.get(p.id)).map(p => { ids.set(p.id, p.id); return {col: "portal_entradas", id: p.id, dados: limpaEntrada({...p, t: Date.now()})}; });
@@ -926,14 +937,14 @@ paginas.mapa = foco => {
     <div class="acoes" style="margin:0">
       <label class="btn sec peq cut">${imgMapa[mapaAtual] ? "Trocar" : "Usar minha"} imagem de fundo<input type="file" accept="image/*" id="arqMapa" hidden></label>
       ${imgMapa[mapaAtual] ? `<button class="btn perigo peq cut" type="button" data-acao="tirarFundo">Voltar ao desenho padrão</button>` : ""}
-      ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<button class="btn peq cut" type="button" data-acao="sugeridos">Aplicar posições sugeridas de Invencível${sugeridos ? ` (${sugeridos})` : ""}</button>` : ""}</div></div>` : ""}
+      ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<button class="btn peq cut" type="button" data-acao="sugeridos">Aplicar posições sugeridas${sugeridos ? ` (${sugeridos})` : ""}</button>` : ""}</div></div>` : ""}
   <div class="holo">
     <div class="mapa holoMapa ${mapaEdit ? "editando" : ""} ${colocar ? "mira" : ""}" id="mapaBox">
-      <div class="plano" id="plano">${imgMapa[mapaAtual] ? `<img src="${esc(imgMapa[mapaAtual])}" alt="" draggable="false">` : mapaAtual === "terra" ? svgTerra() : svgGalaxia()}
+      <div class="plano" id="plano">${imgMapa[mapaAtual] ? `<img src="${esc(imgMapa[mapaAtual])}" alt="" draggable="false">` : mapaAtual === "terra" ? svgTerra() : mapaAtual === "brasil" ? svgBrasil() : svgGalaxia()}
         ${pinos().map(e => `<button class="pino ${fl.has(e.id) ? "" : "apagado"} ${sel === e.id ? "sel" : ""}" type="button" data-pino="${esc(e.id)}" style="left:${+e.mapa.x}%;top:${+e.mapa.y}%;--c:${corTipo(e.tipo)}" aria-label="${esc(e.titulo)}"><i></i><span>${esc(e.titulo)}</span></button>`).join("")}</div>
       <div class="scan"></div><div class="radar"></div>
       <div class="hud"><b class="c1"></b><b class="c2"></b><b class="c3"></b><b class="c4"></b>
-        <span class="hudTit">Projeção holográfica · ${MAPAS[mapaAtual][0]}</span><span class="hudCoord" id="coord">${mapaAtual === "terra" ? "00.0°N 00.0°L" : "Setor 00 · 00"}</span></div>
+        <span class="hudTit">Projeção holográfica · ${MAPAS[mapaAtual][0]}</span><span class="hudCoord" id="coord">${mapaAtual === "galaxia" ? "Setor 00 · 00" : "00.0°N 00.0°L"}</span></div>
       <div class="zoom"><button type="button" data-acao="zoom" data-z="1.5" aria-label="Aproximar">+</button><button type="button" data-acao="zoom" data-z="0.667" aria-label="Afastar">−</button><button type="button" data-acao="zoom" data-z="0" aria-label="Ver o mapa inteiro">⤢</button></div>
     </div>
     <aside class="indice" id="indice">${painelIndice()}</aside>
@@ -997,7 +1008,7 @@ const carregarFundos = async () => {
   }
 };
 const coordenada = (xp, yp) => {
-  if (mapaAtual === "terra") { const lon = xp * 3.6 - 180, lat = 84 - yp * 1.46; return `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? "L" : "O"}`; }
+  if (mapaAtual !== "galaxia") { const br = mapaAtual === "brasil", lon = br ? -74.5 + xp * .405 : xp * 3.6 - 180, lat = br ? 5.5 - yp * .395 : 84 - yp * 1.46; return `${Math.abs(lat).toFixed(1)}°${lat >= 0 ? "N" : "S"} ${Math.abs(lon).toFixed(1)}°${lon >= 0 ? "L" : "O"}`; }
   return `Setor ${String(Math.round(xp)).padStart(2, "0")} · ${String(Math.round(yp)).padStart(2, "0")}`;
 };
 
@@ -1060,7 +1071,8 @@ paginas.mundo = () => {
       <div class="prev" id="prevLogo">${imgOk(m.logo) ? `<img class="logoPrev" src="${esc(m.logo)}" alt=""><button class="link" type="button" data-acao="tirarLogo">Tirar logo</button>` : ""}</div></div>
   </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>
   ${(() => { const l = S.entradas.filter(e => !imgOk(e.imagem) && e.arte); return l.length ? `<div class="painel cut" style="margin-top:24px"><h2>Artes que faltam</h2><p class="mut" style="margin:0 0 12px">${l.length} verbetes ainda sem imagem. Estes são os prompts para gerar cada uma. Depois é só abrir o verbete e enviar a imagem.</p><textarea id="promptsArte" rows="8" readonly>${esc(l.map(e => prompt(e)).join("\n\n"))}</textarea><div class="acoes"><button class="btn sec cut" type="button" data-acao="copiar" data-de="promptsArte">Copiar todos</button></div></div>` : ""; })()}
-  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar">Importar universo de Invencível</button><button class="btn sec cut" type="button" data-acao="nomesOficiais">Usar nomes oficiais da dublagem</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">Já importou antes? O segundo botão troca os nomes em inglês (Teen Team, Guardiões do Globo...) pelos da dublagem brasileira em todos os verbetes e segredos.</p></div>` : ""}`;
+  ${typeof PACOTE_BRASIL !== "undefined" ? (() => { const P = PACOTE_BRASIL, falta = P.entradas.filter(p => !doPacote(p)).length; return `<div class="painel cut" style="margin-top:24px"><h2>Invencível Brasil</h2><p class="mut" style="margin:0">O seu cenário: ${P.entradas.length} verbetes (DEX, Sentinelas, vilões, Encante, lugares no mapa do Brasil, linha do tempo e regras da mesa) e ${P.segredos.length} segredos do mestre, que entram como "Só o mestre". Só entra o que está aprovado. ${falta ? `Faltam ${falta} no seu portal.` : "Tudo já está no seu portal."}</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar" data-pacote="br" ${falta ? "" : "disabled"}>Importar Invencível Brasil</button><button class="btn sec cut" type="button" data-acao="mundoBrasil">Usar a apresentação do cenário no Início</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">O segundo botão troca o nome do mundo para "Invencível Brasil" e a introdução pela premissa do cenário. Capa, logo e subtítulo ficam como estão.</p></div>`; })() : ""}
+  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar" data-pacote="inv">Importar universo de Invencível</button><button class="btn sec cut" type="button" data-acao="nomesOficiais">Usar nomes oficiais da dublagem</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">Já importou antes? O segundo botão troca os nomes em inglês (Teen Team, Guardiões do Globo...) pelos da dublagem brasileira em todos os verbetes e segredos.</p></div>` : ""}`;
 };
 let capaNova = null, logoNova = null;
 
@@ -1179,7 +1191,7 @@ document.addEventListener("click", async e => {
     try { await api.lote(ops); ops.forEach(aplicarLocal); toast(`${ops.length} verbetes e segredos atualizados.`); } catch (err) { toast("Não consegui salvar: " + err.message, true); }
   }
   if (a === "importar") {
-    const P = PACOTE_INVENCIVEL, ids = new Set(S.entradas.map(e => e.id)), nomes = new Set(S.entradas.map(e => norm(e.titulo)));
+    const P = PACOTES()[b.dataset.pacote || "inv"], ids = new Set(S.entradas.map(e => e.id)), nomes = new Set(S.entradas.map(e => norm(e.titulo)));
     const novas = P.entradas.filter(e => !ids.has(e.id) && !nomes.has(norm(e.titulo))), entram = new Set(novas.map(e => e.id));
     const segs = P.segredos.filter(x => entram.has(x.entrada) && !S.segredos.some(y => y.id === x.id));
     if (!novas.length) { toast("Esses verbetes já estão no seu portal."); return; }
@@ -1187,9 +1199,13 @@ document.addEventListener("click", async e => {
     b.disabled = true;
     try {
       await api.lote(ops); ops.forEach(aplicarLocal);
-      if (!S.mundo?.nome) { await api.salvarMundo(P.mundo); S.mundo = copia(P.mundo); }
+      if (!S.mundo?.nome) { await api.salvarMundo({subtitulo: "", capa: "", ...P.mundo}); S.mundo = copia({subtitulo: "", capa: "", ...P.mundo}); }
       toast(`${novas.length} verbetes e ${segs.length} segredos importados.`); location.hash = "#wiki";
     } catch (err) { b.disabled = false; toast("Não consegui importar: " + err.message, true); }
+  }
+  if (a === "mundoBrasil") {
+    const m = {...(S.mundo || {}), nome: PACOTE_BRASIL.mundo.nome, intro: PACOTE_BRASIL.mundo.intro};
+    try { await api.salvarMundo(m); S.mundo = m; toast("Apresentação do Invencível Brasil aplicada."); location.hash = "#inicio"; } catch (err) { toast("Não consegui salvar: " + err.message, true); }
   }
   if (a === "aprovar" || a === "remover") {
     const uid = b.closest("[data-uid]").dataset.uid, j = S.jogadores.find(x => x.id === uid);
