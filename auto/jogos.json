@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-21T21:05:03.480Z",
+  "atualizado": "2026-12-22T02:41:43.115Z",
   "steamVarrido": true,
   "recentes": [
     {
@@ -1903,17 +1903,6 @@
           "ok": false
         }
       ]
-    },
-    {
-      "id": "psn:NPWR10793_00",
-      "titulo": "Batman: Return to Arkham",
-      "plataforma": "PS",
-      "horas": 0,
-      "progresso": 100,
-      "conquistas": "48/48",
-      "ultimaVez": "2026-12-08T01:53:08.040000Z",
-      "capa": "https://image.api.playstation.com/vulcan/ap/rnd/202010/2822/uZRKxtYmR20dl372YaOmJDdW.png",
-      "lista": []
     }
   ],
   "zerados": [
