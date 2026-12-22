@@ -15,7 +15,7 @@ const PACOTE_BRASIL = (() => {
   return {
     mundo: {
       nome: "Invencível Brasil",
-      intro: "O cenário começa poucas semanas depois do fim da 4ª temporada. [[Viltrum]] foi destruído. Os [[Guardiões Globais]] estão desfalcados, porque [[Robô]] e [[Garota Monstro]] ficaram presos na [[Dimensão Flaxan|dimensão flaxana]]. A [[Agência de Defesa Global|ADG]] está sobrecarregada.\n\nO [[Brasil]] assistiu a tudo pela TV. Não foi atacado na [[A Guerra Invencível|Guerra Invencível]] e não perdeu nenhuma cidade, mas também não ganhou proteção. Hoje o país tem uma agência civil sem verba, o [[DEX]]; uma lei que criminaliza todo super sem registro, o [[Estatuto do Extraordinário]]; uma única equipe de heróis para o país inteiro, os [[Sentinelas]]; e um governo que não confia em ninguém de fora.\n\nOs personagens são pessoas comuns que ganham poderes por acidente. A primeira pergunta que o Estado faz a eles é: \"vocês vão se registrar?\""
+      intro: "O cenário começa poucas semanas depois do fim da 4ª temporada. [[Viltrum]] foi destruído. Os [[Guardiões Globais]] estão desfalcados, porque [[Robô]] e [[Menina-Monstro]] ficaram presos na [[Dimensão Flaxan|dimensão flaxana]]. A [[Agência de Defesa Global|ADG]] está sobrecarregada.\n\nO [[Brasil]] assistiu a tudo pela TV. Não foi atacado na [[A Guerra Invencível|Guerra Invencível]] e não perdeu nenhuma cidade, mas também não ganhou proteção. Hoje o país tem uma agência civil sem verba, o [[DEX]]; uma lei que criminaliza todo super sem registro, o [[Estatuto do Extraordinário]]; uma única equipe de heróis para o país inteiro, os [[Sentinelas]]; e um governo que não confia em ninguém de fora.\n\nOs personagens são pessoas comuns que ganham poderes por acidente. A primeira pergunta que o Estado faz a eles é: \"vocês vão se registrar?\""
     },
     entradas: [
       // =============== O PAÍS ===============
@@ -140,6 +140,33 @@ const PACOTE_BRASIL = (() => {
         "Fonte de poder criada para o cenário, dos herdeiros do [[Encante]]. Quem a recebe ganha parte da força de um ser antigo e uma dívida com ele.",
         {tags: ["Folclore", "Fonte de poder"]}),
 
+      E("br-curupira", "Personagem", "Curupira", "Ser antigo do Encante", "Guardião das matas, de pés virados para trás.",
+        "Um dos seres antigos do [[Encante]]. Existe de verdade, tem vontade própria e regras que nenhum humano entende por inteiro. No folclore, é o guardião das matas, de cabelo de fogo e pés virados para trás.",
+        {tags: ["Folclore", "Ser antigo"], local: "br-encante", arte: "Menino de cabelo em chamas e pés virados para trás, de pé numa clareira escura, olhos brilhando."}),
+      E("br-iara", "Personagem", "Iara", "Ser antigo do Encante", "A senhora dos rios.",
+        "Um dos seres antigos do [[Encante]]. Existe de verdade, tem vontade própria e regras que nenhum humano entende por inteiro. No folclore, é a mulher dos rios que encanta com o canto.",
+        {tags: ["Folclore", "Ser antigo"], local: "br-encante", arte: "Mulher de cabelos longos e escuros emergindo de um rio ao luar, cauda de peixe brilhando sob a água."}),
+      E("br-boitata", "Personagem", "Boitatá", "Ser antigo do Encante", "A serpente de fogo.",
+        "Um dos seres antigos do [[Encante]]. Existe de verdade, tem vontade própria e regras que nenhum humano entende por inteiro. No folclore, é a serpente de fogo que protege os campos.",
+        {tags: ["Folclore", "Ser antigo"], local: "br-encante", arte: "Serpente gigante feita de fogo azul serpenteando sobre um campo à noite."}),
+      E("br-set", "Personagem", "Set", "Líder da Ordem", "Comanda a organização criminosa mundial.",
+        "Líder da [[A Ordem|Ordem]], a organização criminosa mundial que tinha o [[Olho Vermelho]] no comando da América do Sul.",
+        {tags: ["Vilão", "Cânone"]}),
+      E("br-pj-edson", "Personagem", "Edson Ferreira", "Personagem pronto (nome provisório)", "Turno da noite do DEX.",
+        "Funcionário do turno da noite do [[DEX]] e personagem pronto da aventura [[Arquivo Morto]]. O nome é provisório.",
+        {...M, tags: ["Arquivo Morto", "Personagem pronto"], local: "br-brasilia"}),
+      E("br-pj-luzia", "Personagem", "Luzia Ribeiro", "Personagem pronto (nome provisório)", "Turno da noite do DEX.",
+        "Funcionário do turno da noite do [[DEX]] e personagem pronto da aventura [[Arquivo Morto]]. O nome é provisório.",
+        {...M, tags: ["Arquivo Morto", "Personagem pronto"], local: "br-brasilia"}),
+      E("br-pj-bianca", "Personagem", "Bianca Tavares", "Personagem pronto (nome provisório)", "Turno da noite do DEX.",
+        "Funcionário do turno da noite do [[DEX]] e personagem pronto da aventura [[Arquivo Morto]]. O nome é provisório.",
+        {...M, tags: ["Arquivo Morto", "Personagem pronto"], local: "br-brasilia"}),
+      E("br-pj-thiago", "Personagem", "Thiago Nunes", "Personagem pronto (nome provisório)", "Turno da noite do DEX.",
+        "Funcionário do turno da noite do [[DEX]] e personagem pronto da aventura [[Arquivo Morto]]. O nome é provisório.",
+        {...M, tags: ["Arquivo Morto", "Personagem pronto"], local: "br-brasilia"}),
+      E("br-pj-wesley", "Personagem", "Wesley Lopes", "Personagem pronto (nome provisório)", "Turno da noite do DEX.",
+        "Funcionário do turno da noite do [[DEX]] e personagem pronto da aventura [[Arquivo Morto]]. O nome é provisório.",
+        {...M, tags: ["Arquivo Morto", "Personagem pronto"], local: "br-brasilia"}),
       // =============== LINHA DO TEMPO ===============
       E("br-ev-rio", "Evento", "A Ordem ataca o Rio", "O único golpe direto no país", "A Ordem ataca o Rio de Janeiro.",
         "[[A Ordem]] ataca o [[Rio de Janeiro]]. Foi o único golpe direto no Brasil. Naquela noite, um bombeiro ganha poderes e vira o [[Guardião]]. O [[Projeto Cruzeiro]] funciona nessa época.",
@@ -151,7 +178,7 @@ const PACOTE_BRASIL = (() => {
         "Fica claro que a [[Agência de Defesa Global|ADG]] protege primeiro os EUA: a proteção química dela só foi aplicada lá. O Brasil limita a ADG em seu território.",
         {...P, quando: "2ª temporada", ordem: 5.5, local: "br-brasilia"}),
       E("br-ev-guerra", "Evento", "A Guerra Invencível", "O Brasil assiste pela TV", "O Brasil não é atacado, assiste a tudo pela TV e se divide.",
-        "Mark rompe com [[Cecil Stedman|Cecil]] e acontece a Guerra Invencível. [[Conquest]] quase mata Mark e [[Eve Atômica|Eve]]. O [[Brasil]] não é atacado. Assiste a tudo pela TV, e o país se divide.",
+        "Mark rompe com [[Cecil Stedman|Cecil]] e acontece a Guerra Invencível. [[Conquista]] quase mata Mark e [[Eve Atômica|Eve]]. O [[Brasil]] não é atacado. Assiste a tudo pela TV, e o país se divide.",
         {...P, quando: "3ª temporada", ordem: 6.5, local: "br-brasil"}),
       E("br-ev-viltrum", "Evento", "Viltrum é destruído", "4ª temporada", "Ninguém de fora vem ajudar o Brasil.",
         "[[Viltrum]] é destruído. No Brasil, ninguém de fora vem ajudar.",
@@ -183,7 +210,10 @@ const PACOTE_BRASIL = (() => {
       S("br-s-otavio", "br-otavio", "O passado de Otávio", "Otávio Prado é ex-cientista do [[Projeto Cruzeiro]]. Conhece os segredos enterrados porque ajudou a enterrá-los."),
       S("br-s-brasa", "br-brasa", "O que Brasa sabe", "Brasa é a única dos [[Sentinelas]] que sabe o que há nos arquivos do [[Projeto Cruzeiro]]."),
       S("br-s-corposeco", "br-corposeco", "Quem ele foi", "O Corpo-Seco é o antigo coordenador do [[Projeto Cruzeiro]], que tratou os voluntários como cobaias. Morreu, mas a terra recusou o corpo dele."),
-      S("br-s-bianca", "br-arquivomorto", "Bianca Tavares", "Bianca Tavares é filha de Sérgio Tavares, voluntário 14 do [[Projeto Cruzeiro]], morto no projeto.")
+      S("br-s-bianca", "br-pj-bianca", "Bianca Tavares", "Bianca Tavares é filha de Sérgio Tavares, voluntário 14 do [[Projeto Cruzeiro]], morto no projeto.")
     ]
   };
 })();
+
+// textos de versões anteriores do pacote (para o botão "Atualizar" saber o que você não editou)
+PACOTE_BRASIL.antigos = {"br-brasil":["1xvqp5o"],"br-brasilia":["14up6pu"],"br-rio":["stqefg"],"br-abismo":["lqu504"],"br-itabira":["fpm16b"],"br-pantanal":["aabp10"],"br-laje":["rfnz6w"],"br-xingu":["ix4yd8"],"br-amazonas":["onqkph"],"br-dex":["btbuut"],"br-estatuto":["1nubacp"],"br-cruzeiro":["11x6kcx"],"br-sentinelas":["s3uoyl"],"br-capasltda":["b7iwjv"],"br-rede":["1yympw0"],"br-jacare":["1fvl2in"],"br-cacadores":["ab0xho"],"br-atlantes":["1yz2udk"],"br-ordem":["t7b1lq"],"br-capassa":["x58xqz"],"br-magmanitas":["1mr78r4"],"br-guardiao":["lkmfns"],"br-uiara":["194tyrf"],"br-brasa":["1augpo0"],"br-minerio":["15p7xhy"],"br-vigia":["1j12u5t"],"br-otavio":["1s9k7cx"],"br-celia":["39z0cw"],"br-desertor":["fp773l"],"br-olho":["sapf1h"],"br-maresia":["qcf4rv"],"br-sucuri":["rcphar"],"br-corposeco":["hh5l8m"],"br-ondina":["kbql2h"],"br-ipupiara":["maq4b0"],"br-encante":["j7id9e"],"br-encanto":["ivhntj"],"br-ev-rio":["dm2dx"],"br-ev-estatuto":["1svsttr"],"br-ev-adg":["14nu9oc"],"br-ev-guerra":["mcq4zx","zsofq8"],"br-ev-viltrum":["pjp1tr"],"br-ev-acordo":["hdm1iq"],"br-ev-agora":["pxbpft"],"br-criando":["8yirbq"],"br-siglas":["146pt4v"],"br-arquivomorto":["hsi3pc"],"br-s-acordo":["cp0344"],"br-s-viltrumita":["1fkuh3r"],"br-s-setor":["18x9x7k"],"br-s-poroes":["1o2ambp"],"br-s-herdeiro":["qnz2lr"],"br-s-otavio":["rqw6wq"],"br-s-brasa":["19pto9r"],"br-s-corposeco":["1sz17a3"],"br-s-bianca":["gyiw4i"]};

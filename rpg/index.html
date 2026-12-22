@@ -434,8 +434,8 @@ nav a[aria-current=page]{color:#000}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="../firebase-config.js"></script>
-<script src="invencivel.js?v=4"></script>
-<script src="brasil.js?v=1"></script>
+<script src="invencivel.js?v=5"></script>
+<script src="brasil.js?v=2"></script>
 <script src="mapas.js?v=3"></script>
 <script>
 "use strict";
@@ -514,7 +514,7 @@ const firebase = async () => {
 
 // modo de teste: tudo fica neste navegador, com um seletor de "quem sou eu"
 const local = () => {
-  const K = "portal-mestre-teste-inv6";
+  const K = "portal-mestre-teste-inv7";
   const ler = () => { try { return JSON.parse(localStorage.getItem(K)); } catch (e) { return null; } };
   let db = ler();
   if (!db) {
@@ -1076,7 +1076,7 @@ paginas.mundo = () => {
   </div><div class="acoes"><button class="btn cut" type="submit">Salvar</button></div></form>
   ${(() => { const l = S.entradas.filter(e => !imgOk(e.imagem) && e.arte); return l.length ? `<div class="painel cut" style="margin-top:24px"><h2>Artes que faltam</h2><p class="mut" style="margin:0 0 12px">${l.length} verbetes ainda sem imagem. Estes são os prompts para gerar cada uma. Depois é só abrir o verbete e enviar a imagem.</p><textarea id="promptsArte" rows="8" readonly>${esc(l.map(e => prompt(e)).join("\n\n"))}</textarea><div class="acoes"><button class="btn sec cut" type="button" data-acao="copiar" data-de="promptsArte">Copiar todos</button></div></div>` : ""; })()}
   ${typeof PACOTE_BRASIL !== "undefined" ? (() => { const P = PACOTE_BRASIL, falta = P.entradas.filter(p => !doPacote(p)).length; return `<div class="painel cut" style="margin-top:24px"><h2>Invencível Brasil</h2><p class="mut" style="margin:0">O seu cenário: ${P.entradas.length} verbetes (DEX, Sentinelas, vilões, Encante, lugares no mapa do Brasil, linha do tempo e regras da mesa) e ${P.segredos.length} segredos do mestre, que entram como "Só o mestre". Só entra o que está aprovado. ${falta ? `Faltam ${falta} no seu portal.` : "Tudo já está no seu portal."}</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar" data-pacote="br" ${falta ? "" : "disabled"}>Importar Invencível Brasil</button><button class="btn sec cut" type="button" data-acao="mundoBrasil">Usar a apresentação do cenário no Início</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">O segundo botão troca o nome do mundo para "Invencível Brasil" e a introdução pela premissa do cenário. Capa, logo e subtítulo ficam como estão.</p></div>`; })() : ""}
-  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar" data-pacote="inv">Importar universo de Invencível</button><button class="btn sec cut" type="button" data-acao="nomesOficiais">Usar nomes oficiais da dublagem</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">Já importou antes? O segundo botão troca os nomes em inglês (Teen Team, Guardiões do Globo...) pelos da dublagem brasileira em todos os verbetes e segredos.</p></div>` : ""}`;
+  ${typeof PACOTE_INVENCIVEL !== "undefined" ? `<div class="painel cut" style="margin-top:24px"><h2>Universo de Invencível</h2><p class="mut" style="margin:0">Traz ${PACOTE_INVENCIVEL.entradas.length} verbetes prontos (heróis, vilões, raças, planetas, organizações, poderes e a linha do tempo) e ${PACOTE_INVENCIVEL.segredos.length} segredos. As grandes revelações entram como "Só o mestre", para você liberar quando quiser. O que você já tem não é apagado nem duplicado.</p><div class="acoes"><button class="btn cut" type="button" data-acao="importar" data-pacote="inv">Importar universo de Invencível</button><button class="btn sec cut" type="button" data-acao="nomesOficiais">Usar nomes oficiais da dublagem</button><button class="btn sec cut" type="button" data-acao="atualizarPacotes">Atualizar verbetes até a 4ª temporada</button></div><p class="mut" style="margin:10px 0 0;font-size:14px">Já importou antes? Clique em "Importar" de novo para trazer só o que é novo (personagens, acontecimentos e segredos da 3ª e 4ª temporadas). Depois, "Usar nomes oficiais" troca os nomes antigos pelos da dublagem em tudo, e "Atualizar verbetes" põe os textos em dia. O que você escreveu do seu jeito não é mexido.</p></div>` : ""}`;
 };
 let capaNova = null, logoNova = null;
 
@@ -1196,9 +1196,11 @@ document.addEventListener("click", async e => {
   }
   if (a === "importar") {
     const P = PACOTES()[b.dataset.pacote || "inv"], ids = new Set(S.entradas.map(e => e.id)), nomes = new Set(S.entradas.map(e => norm(e.titulo)));
-    const novas = P.entradas.filter(e => !ids.has(e.id) && !nomes.has(norm(e.titulo))), entram = new Set(novas.map(e => e.id));
-    const segs = P.segredos.filter(x => entram.has(x.entrada) && !S.segredos.some(y => y.id === x.id));
-    if (!novas.length) { toast("Esses verbetes já estão no seu portal."); return; }
+    const novas = P.entradas.filter(e => !doPacote(e)), entram = new Set(novas.map(e => e.id));
+    // segredos novos também entram em verbetes que você já tinha
+    const alvo = x => entram.has(x.entrada) ? x.entrada : doPacote(P.entradas.find(p => p.id === x.entrada) || {id: x.entrada})?.id;
+    const segs = P.segredos.filter(x => !S.segredos.some(y => y.id === x.id) && alvo(x)).map(x => ({...x, entrada: alvo(x)}));
+    if (!novas.length && !segs.length) { toast("Esses verbetes já estão no seu portal."); return; }
     const ops = [...novas.map((e, i) => ({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, t: Date.now() - i})})), ...segs.map(x => ({col: "portal_segredos", id: x.id, dados: limpaSegredo(x)}))];
     b.disabled = true;
     try {
@@ -1206,6 +1208,20 @@ document.addEventListener("click", async e => {
       if (!S.mundo?.nome) { await api.salvarMundo({subtitulo: "", capa: "", ...P.mundo}); S.mundo = copia({subtitulo: "", capa: "", ...P.mundo}); }
       toast(`${novas.length} verbetes e ${segs.length} segredos importados.`); location.hash = "#wiki";
     } catch (err) { b.disabled = false; toast("Não consegui importar: " + err.message, true); }
+  }
+  if (a === "atualizarPacotes") {
+    // só troca o texto de verbetes que você não editou (o texto ainda é igual a uma versão anterior do pacote)
+    const hs = t => { let x = 5381; for (const c of String(t || "")) x = ((x * 33) ^ c.codePointAt(0)) >>> 0; return x.toString(36); };
+    const ops = [], seus = [];
+    for (const P of Object.values(PACOTES()).filter(Boolean)) for (const p of P.entradas) {
+      const e = doPacote(p); if (!e || (e.texto === p.texto && e.titulo === p.titulo && (e.subtitulo || "") === (p.subtitulo || ""))) continue;
+      if (e.texto !== p.texto && !(P.antigos?.[p.id] || []).includes(hs(e.texto))) { seus.push(e.titulo); continue; }
+      ops.push({col: "portal_entradas", id: e.id, dados: limpaEntrada({...e, titulo: p.titulo, subtitulo: p.subtitulo, resumo: p.resumo, texto: p.texto})});
+    }
+    if (!ops.length) { toast(seus.length ? `Nada para atualizar. ${seus.length === 1 ? "1 verbete tem texto seu e ficou como está" : seus.length + " verbetes têm texto seu e ficaram como estão"}.` : "Tudo já está atualizado."); return; }
+    b.disabled = true;
+    try { await api.lote(ops); ops.forEach(aplicarLocal); toast(`${ops.length} verbetes atualizados.${seus.length ? ` Com texto seu, ficaram como estão: ${seus.slice(0, 6).join(", ")}${seus.length > 6 ? "…" : ""}.` : ""}`); ir.mesma = true; ir(); }
+    catch (err) { b.disabled = false; toast("Não consegui atualizar: " + err.message, true); }
   }
   if (a === "mundoBrasil") {
     const m = {...(S.mundo || {}), nome: PACOTE_BRASIL.mundo.nome, intro: PACOTE_BRASIL.mundo.intro};
